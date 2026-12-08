@@ -1,0 +1,355 @@
+% ==============================================================================
+% appendices/app_c_keyword_matrix_and_syllabus.tex
+% Appendix C: Controlled Keyword Matrix and Eight-Week Self-Directed Syllabus
+% ==============================================================================
+
+\chapter{Controlled Keyword Matrix and Eight-Week Self-Directed Syllabus}\label{app:syllabus}
+
+\section{Master Controlled Keyword Cross-Reference Matrix}\label{sec:keyword-crosswalk}
+
+Building directly upon the four-pillar vocabulary introduced in \cref{tab:controlled-keyword-taxonomy} (Robotics, Artificial Intelligence, Intellectual Property, and United Kingdom Law), \cref{tab:keyword-crosswalk} provides a twenty-eight-term operational cross-reference matrix. Each controlled keyword is anchored to its primary monograph chapters, binding UK statutory provisions or judicial authorities, and an immediate engineering or legal-governance action item for self-directed learners and robotics teams.
+
+{\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\renewcommand{\arraystretch}{1.22}
+\begin{longtable}{@{}%
+  >{\raggedright\arraybackslash}p{0.16\textwidth}%
+  >{\raggedright\arraybackslash}p{0.10\textwidth}%
+  >{\raggedright\arraybackslash}p{0.10\textwidth}%
+  >{\raggedright\arraybackslash}p{0.27\textwidth}%
+  >{\raggedright\arraybackslash}p{0.26\textwidth}@{}}
+\caption{Master Controlled Keyword Cross-Reference Matrix Across the Four Taxonomic Pillars.}
+\label{tab:keyword-crosswalk} \\
+\toprule
+\textbf{Controlled Keyword} & \textbf{Pillar} & \textbf{Primary Chapters} & \textbf{UK Statutory Sections / Cases} & \textbf{Practical Action Item} \\
+\midrule
+\endfirsthead
+\multicolumn{5}{@{}l}{\textit{Table \thetable\ (continued): Master Controlled Keyword Cross-Reference Matrix}} \\
+\toprule
+\textbf{Controlled Keyword} & \textbf{Pillar} & \textbf{Primary Chapters} & \textbf{UK Statutory Sections / Cases} & \textbf{Practical Action Item} \\
+\midrule
+\endhead
+\midrule
+\multicolumn{5}{@{}r}{\textit{Continued on next page}} \\
+\endfoot
+\bottomrule
+\endlastfoot
+
+% ------------------------------------------------------------------------------
+% PILLAR 1: ROBOTICS
+% ------------------------------------------------------------------------------
+\multicolumn{5}{@{}l}{\textbf{\color{oxfordblue}Pillar 1: Robotics}} \\
+\midrule
+
+\gls{embodied_ai} ($\mathcal{R}$) &
+Robotics &
+Ch.\,1, 2, 7 &
+\statute{PA 1977} \sectionsref{1--3} \cite{pa1977}; \case{Emotional Perception AI} [2026] UKSC~3 \cite{uksc2026_epai} &
+Decompose every system into the five-layer tuple $\robottuple$ before filing or licensing. \\
+\addlinespace[3pt]
+
+Mechatronics \& Kinematics ($\mathcal{H}$) &
+Robotics &
+Ch.\,2, 4 &
+\statute{PA 1977} \sectionref{1} \cite{pa1977}; \statute{RDA 1949} \sectionsref{1B, 2} \cite{rda1949}; \statute{CDPA 1988} \sectionref{213} \cite{cdpa1988} &
+Log CAD revisions, designer identities, and first-marketing dates for \gls{rda} and \gls{udr} tracking. \\
+\addlinespace[3pt]
+
+\gls{ros} \& DDS Middleware ($\mathcal{S}$) &
+Robotics &
+Ch.\,2, 5 &
+\statute{CDPA 1988} \sectionref{3(1)(b)} \cite{cdpa1988}; \cite{macenski2022ros2} &
+Run automated SBOM licence scans across all \gls{ros} nodes and isolate \gls{gpl} processes via DDS/IPC. \\
+\addlinespace[3pt]
+
+Hard RTOS \& Safety Loops ($\mathcal{S}$) &
+Robotics &
+Ch.\,2, 4 &
+\statute{CDPA 1988} \sectionref{3(1)(b)} \cite{cdpa1988}; \statute{PA 1977} \sectionref{1(2)(c)} \cite{pa1977}; \cite{uksc2026_epai} &
+Document deterministic timing constraints and physical safety interlocks to evidence technical character. \\
+\addlinespace[3pt]
+
+SLAM \& Sensor Fusion ($\mathcal{S}/\mathcal{M}$) &
+Robotics &
+Ch.\,2, 4 &
+\statute{PA 1977} \sectionsref{1--3} \cite{pa1977}; \cite{uksc2026_epai,ukipo2026_epai_remittal} &
+Anchor SLAM claims to LiDAR/IMU sensor calibration and physical state estimation, not abstract geometry. \\
+\addlinespace[3pt]
+
+Sim-to-Real \& Domain Randomisation ($\mathcal{D}$) &
+Robotics &
+Ch.\,2, 4 &
+\statute{PA 1977} \sectionref{1(2)} \cite{pa1977}; \statute{SI 2018/597} reg.\,2 \cite{si2018_597}; \cite{uksc2026_epai} &
+Protect domain-randomisation parameter distributions as \glspl{trade_secret} unless tied to physical transfer effects. \\
+\addlinespace[3pt]
+
+\gls{vla} Actuation \& Behaviour ($\mathcal{B}$) &
+Robotics &
+Ch.\,2, 3, 4 &
+\case{THJ Systems} [2023] EWCA Civ~1354 \cite{ewca2023_thj}; \cite{contractor2022behavioral} &
+Audit upstream \gls{vla} licences for field-of-use bans on physical actuation and safety-critical robotics. \\
+
+% ------------------------------------------------------------------------------
+% PILLAR 2: ARTIFICIAL INTELLIGENCE
+% ------------------------------------------------------------------------------
+\midrule
+\multicolumn{5}{@{}l}{\textbf{\color{oxfordblue}Pillar 2: Artificial Intelligence}} \\
+\midrule
+
+\glspl{ann} &
+AI &
+Ch.\,2, 4 &
+\statute{PA 1977} \sectionref{1(2)(c)} \cite{pa1977}; \case{Emotional Perception AI} [2026] UKSC~3 \cite{uksc2026_epai} &
+Recognise \glspl{ann} as ``programs for a computer'' and build physical-effect evidence for Step~2 filtering. \\
+\addlinespace[3pt]
+
+\gls{model_weights} \& Checkpoints &
+AI &
+Ch.\,2, 3, 4 &
+\case{Getty Images v Stability AI} [2025] EWHC~2863 (Ch) \cite{ewhc2025_getty}; \statute{CDPA 1988} \sectionsref{22--27} \cite{cdpa1988}; \statute{SI 2018/597} \cite{si2018_597} &
+Protect checkpoints via encryption, RBAC, and \glspl{nda}; test weights against memorisation of training copies. \\
+\addlinespace[3pt]
+
+RL Reward Functions &
+AI &
+Ch.\,2, 3, 4 &
+\statute{CDPA 1988} \sectionref{3(1)} \cite{cdpa1988}; \statute{SI 2018/597} reg.\,2 \cite{si2018_597}; \case{Coco v A N Clark} \cite{ewhc1968_coco} &
+Keep proprietary reward shaping confidential and record human authorship choices in the provenance ledger. \\
+\addlinespace[3pt]
+
+Foundation Models \& Fine-Tuning &
+AI &
+Ch.\,2, 3, 5 &
+\statute{CDPA 1988} \sectionsref{29A, 90} \cite{cdpa1988}; \cite{contractor2022behavioral} &
+Segregate fine-tuning datasets and verify downstream commercial rights before productising base weights. \\
+\addlinespace[3pt]
+
+\gls{tdm} &
+AI &
+Ch.\,3, 5 &
+\statute{CDPA 1988} \sectionref{29A} \cite{cdpa1988}; \statute{DUAA 2025} \sectionsref{135--137} \cite{duaa2025}; \cite{ukgov2026_copyright_ai} &
+Never rely on s.\,29A (non-commercial research) for commercial robotics training; obtain dataset licences. \\
+\addlinespace[3pt]
+
+Memorisation \& Watermarks &
+AI &
+Ch.\,3, 7 &
+\case{Getty Images v Stability AI} [2025] EWHC~2863 (Ch) \cite{ewhc2025_getty}; \statute{TMA 1994} \sectionref{10} \cite{tma1994} &
+Run adversarial output checks to block verbatim copying or synthetic third-party watermark reproduction. \\
+\addlinespace[3pt]
+
+\gls{rag} \& \gls{hallucination} &
+AI &
+Ch.\,6, App.\,B &
+\case{R (Ayinde) v Haringey} [2025] EWHC~1383 (Admin) \cite{ewhc2025_ayinde_dc}; \cite{dahl2024large,magesh2025hallucination} &
+Mandate \gls{giracv} verification against primary UK repositories for every AI-generated legal proposition. \\
+
+% ------------------------------------------------------------------------------
+% PILLAR 3: INTELLECTUAL PROPERTY
+% ------------------------------------------------------------------------------
+\midrule
+\multicolumn{5}{@{}l}{\textbf{\color{oxfordblue}Pillar 3: Intellectual Property}} \\
+\midrule
+
+\gls{originality} &
+IP &
+Ch.\,3, 5 &
+\statute{CDPA 1988} \sectionsref{1, 3} \cite{cdpa1988}; \case{THJ Systems} [2023] EWCA Civ~1354 \cite{ewca2023_thj} &
+Document human engineers' free and creative choices in code, GUIs, and schemas to sustain copyright. \\
+\addlinespace[3pt]
+
+\gls{cgw} &
+IP &
+Ch.\,3 &
+\statute{CDPA 1988} \sectionsref{9(3), 178} \cite{cdpa1988}; \cite{guadamuz2017androids,ukgov2026_copyright_ai} &
+Do not rely on s.\,9(3) for core assets; maintain substantive human editorial control over AI outputs. \\
+\addlinespace[3pt]
+
+\gls{inventive_step} \& \gls{technical_contribution} &
+IP &
+Ch.\,4 &
+\statute{PA 1977} \sectionsref{1(1)(b), 3} \cite{pa1977}; \case{Emotional Perception AI} [2026] UKSC~3 \cite{uksc2026_epai}; \cite{ukipo2026_epai_remittal} &
+Frame technical disclosures around measurable physical improvements in actuation, sensing, or compute efficiency. \\
+\addlinespace[3pt]
+
+\gls{any_hardware} &
+IP &
+Ch.\,4 &
+\case{Emotional Perception AI} [2026] UKSC~3 \cite{uksc2026_epai}; \statute{PA 1977} \sectionref{1(2)} \cite{pa1977} &
+Treat hardware inclusion merely as clearing Step~1; concentrate drafting evidence on Step~2 technical effect. \\
+\addlinespace[3pt]
+
+\gls{sui_generis_db} &
+IP &
+Ch.\,4, 5 &
+\statute{SI 1997/3032} reg.\,13 \cite{si1997_3032}; \case{British Horseracing Board} Case C-203/02 \cite{cjeu2004_bhb} &
+Record investment in obtaining, verifying, and presenting sensor corpora separately from raw data creation. \\
+\addlinespace[3pt]
+
+\gls{trade_secret} &
+IP &
+Ch.\,4, 7 &
+\statute{SI 2018/597} reg.\,2 \cite{si2018_597}; \case{Coco v A N Clark} [1969] RPC~41 \cite{ewhc1968_coco} &
+Maintain a Trade Secret Register, tiered access controls, and enforceable \glspl{nda} before any disclosure. \\
+\addlinespace[3pt]
+
+\gls{copyleft} / \gls{oss} &
+IP &
+Ch.\,5, App.\,A &
+\statute{CDPA 1988} \sectionsref{3(1)(b), 90} \cite{cdpa1988}; \cite{macenski2022ros2,contractor2022behavioral} &
+Enforce inbound \glspl{cla} and quarantine \gls{gpl}/AGPL libraries from proprietary commercial firmware. \\
+
+% ------------------------------------------------------------------------------
+% PILLAR 4: UNITED KINGDOM LAW
+% ------------------------------------------------------------------------------
+\midrule
+\multicolumn{5}{@{}l}{\textbf{\color{oxfordblue}Pillar 4: United Kingdom Law}} \\
+\midrule
+
+\gls{cdpa} \& Written \glspl{assignment} &
+UK Law &
+Ch.\,3, 5 &
+\statute{CDPA 1988} \sectionsref{11(2), 90(3), 91} \cite{cdpa1988}; \cite{bently2022ip} &
+Execute signed written deeds for all pre-incorporation, contractor, and third-party copyright transfers. \\
+\addlinespace[3pt]
+
+\statute{Patents Act 1977} \& Employee Inventions &
+UK Law &
+Ch.\,4, 5 &
+\statute{PA 1977} \sectionsref{2(2), 30(6), 39} \cite{pa1977}; \statute{SI 2004/2357} \cite{si2004_2357}; \cite{aplin2021ip} &
+Audit employee R\&D duty clauses, avoid pre-filing \gls{novelty_destruction}, and comply with s.\,30(6) signing rules. \\
+\addlinespace[3pt]
+
+\case{Emotional Perception AI} [2026] UKSC~3 &
+UK Law &
+Ch.\,4, 7 &
+\cite{uksc2026_epai}; UKIPO BL O/0894/26 \cite{ukipo2026_epai_remittal} &
+Apply the overruled-\case{Aerotel} two-stage G~1/19 test to all AI-robotics patent evaluations. \\
+\addlinespace[3pt]
+
+\case{Getty Images v Stability AI} [2025] EWHC~2863 (Ch) &
+UK Law &
+Ch.\,3, 7 &
+\cite{ewhc2025_getty}; \statute{CDPA 1988} \sectionsref{22--27} \cite{cdpa1988}; \statute{TMA 1994} \sectionref{10} \cite{tma1994} &
+Separate secondary-infringement analysis of weights from primary training reproduction and trade mark risk. \\
+\addlinespace[3pt]
+
+\case{Thaler} [2023] UKSC~49 &
+UK Law &
+Ch.\,4, 5 &
+\cite{uksc2023_thaler}; \statute{PA 1977} \sectionsref{7, 13} \cite{pa1977}; \cite{abbott2020reasonable} &
+Designate named human devisers on every \gls{ukipo} patent application; never list an AI tool as inventor. \\
+\addlinespace[3pt]
+
+\case{Robin Ray} [1998] FSR~622 \& \gls{joint_authorship} &
+UK Law &
+Ch.\,5, App.\,A &
+\cite{ewhc1998_robinray}; \case{Kogan v Martin} [2019] EWCA Civ~1645 \cite{ewca2019_kogan}; \statute{CDPA 1988} \sectionref{10} \cite{cdpa1988} &
+Never rely on payment invoices to acquire contractor IP; secure explicit signed assignments from all co-authors. \\
+\addlinespace[3pt]
+
+\gls{duaa} \& \statute{LSA 2007} Escalation &
+UK Law &
+Ch.\,3, 6, 7 &
+\statute{DUAA 2025} \sectionsref{135--137} \cite{duaa2025}; \cite{ukgov2026_copyright_ai}; \statute{LSA 2007} \sectionref{12}, Sch.\,2 \cite{lsa2007} &
+Track post-2026 statutory copyright reforms and escalate any \gls{reserved_activity} to \gls{cipa}/\gls{ipreg} or \gls{sra} counsel. \\
+
+\end{longtable}
+}
+
+\section{Eight-Week PhD-Level Self-Study Syllabus}\label{sec:eight-week-syllabus}
+
+To support independent mastery by robotics engineers, doctoral researchers, and technical founders, \cref{tab:eight-week-syllabus} structures an eight-week self-directed curriculum grounded in \gls{constructive_alignment} \cite{biggs2022teaching} and the cognitive progression of Revised Bloom's Taxonomy \cite{anderson2001taxonomy}. Each week pairs primary UK statutory and appellate authorities with a targeted \gls{giracv} AI tutoring exercise (using the templates in Appendix~B) and a concrete, primary-source-verified artefact deposited into the learner's Technical Provenance Ledger.
+
+{\footnotesize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.24}
+\begin{longtable}{@{}%
+  >{\raggedright\arraybackslash}p{0.07\textwidth}%
+  >{\raggedright\arraybackslash}p{0.14\textwidth}%
+  >{\raggedright\arraybackslash}p{0.10\textwidth}%
+  >{\raggedright\arraybackslash}p{0.22\textwidth}%
+  >{\raggedright\arraybackslash}p{0.19\textwidth}%
+  >{\raggedright\arraybackslash}p{0.18\textwidth}@{}}
+\caption{Eight-Week PhD-Level Self-Directed Curriculum in UK IP Law for AI Robotics.}
+\label{tab:eight-week-syllabus} \\
+\toprule
+\textbf{Week} & \textbf{Theme} & \textbf{Bloom Level} & \textbf{Primary Readings (Statutes / Cases / Scholarship)} & \textbf{G-IRAC-V AI Tutoring Exercise} & \textbf{Verification Deliverable} \\
+\midrule
+\endfirsthead
+\multicolumn{6}{@{}l}{\textit{Table \thetable\ (continued): Eight-Week PhD-Level Self-Directed Curriculum}} \\
+\toprule
+\textbf{Week} & \textbf{Theme} & \textbf{Bloom Level} & \textbf{Primary Readings (Statutes / Cases / Scholarship)} & \textbf{G-IRAC-V AI Tutoring Exercise} & \textbf{Verification Deliverable} \\
+\midrule
+\endhead
+\midrule
+\multicolumn{6}{@{}r}{\textit{Continued on next page}} \\
+\endfoot
+\bottomrule
+\endlastfoot
+
+\textbf{Week~1} &
+Technical Decomposition ($\mathcal{R}$) \& UK Legal Foundations &
+Understand / Apply &
+Ch.\,1--2; \cite{macenski2022ros2}; \cite{bently2022ip} (Ch.\,1); \statute{CDPA 1988} \sectionref{1} \cite{cdpa1988}; \statute{PA 1977} \sectionref{1} \cite{pa1977}. &
+Initialise Template~1 (\cref{lst:prompt-1}) and execute Template~2 (\cref{lst:prompt-2}) on a redacted 5-layer robot stack. &
+Verified 5-layer $\robottuple$ asset inventory with mapped statutory headings. \\
+\addlinespace[4pt]
+
+\textbf{Week~2} &
+Copyright Originality, Firmware \& Computer-Generated Works &
+Analyse &
+Ch.\,3; \statute{CDPA 1988} \sectionsref{3, 9(3), 178} \cite{cdpa1988}; \case{THJ Systems} [2023] EWCA Civ~1354 \cite{ewca2023_thj}; \cite{guadamuz2017androids}. &
+Prompt Template~2 on mixed human/\gls{llm} \gls{ros} code and operator GUIs to isolate \gls{originality} from s.\,9(3) \gls{cgw}. &
+Human Authorship Ledger recording creative choices for core repositories. \\
+\addlinespace[4pt]
+
+\textbf{Week~3} &
+\gls{tdm}, Model Weights \& Training Data Provenance &
+Analyse / Evaluate &
+Ch.\,3; \statute{CDPA 1988} \sectionsref{22--27, 29A} \cite{cdpa1988}; \statute{DUAA 2025} \sectionsref{135--137} \cite{duaa2025}; \cite{ukgov2026_copyright_ai}; \case{Getty Images} \cite{ewhc2025_getty}. &
+Run Template~4 (\cref{lst:prompt-4}) on a synthetic-plus-scraped training pipeline; test s.\,29A vs commercial licensing. &
+Dataset Bill of Materials (DBOM) and \gls{model_weights} memorisation risk note. \\
+\addlinespace[4pt]
+
+\textbf{Week~4} &
+AI-Robotics Patentability Post-\case{Emotional Perception AI} \& \case{Thaler} &
+Evaluate &
+Ch.\,4; \statute{PA 1977} \sectionsref{1--3, 7, 13} \cite{pa1977}; \case{Emotional Perception AI} [2026] UKSC~3 \cite{uksc2026_epai}; \cite{ukipo2026_epai_remittal,uksc2023_thaler,abbott2020reasonable}. &
+Execute Template~3 (\cref{lst:prompt-3}) comparing a closed-loop actuator controller against a semantic scoring \gls{ann}. &
+Technical-Effect Specification Memo and Human Inventorship Log (\texttt{AUD-3.2}--\texttt{3.3}). \\
+\addlinespace[4pt]
+
+\textbf{Week~5} &
+Registered/Unregistered Designs, Databases \& Trade Secrecy &
+Apply / Evaluate &
+Ch.\,4; \statute{RDA 1949} \sectionsref{1B, 2} \cite{rda1949}; \statute{CDPA 1988} \sectionsref{213, 215} \cite{cdpa1988}; \statute{SI 1989/1100} \cite{si1989_1100}; \statute{SI 1997/3032} \cite{si1997_3032}; \case{BHB} \cite{cjeu2004_bhb}; \statute{SI 2018/597} \cite{si2018_597}; \case{Coco} \cite{ewhc1968_coco}. &
+Use Template~5 (\cref{lst:prompt-5}) to triage hardware enclosures, telemetry DBs, and RL reward parameters between filing and secrecy. &
+Design Filing Calendar and initial Trade Secret Register (\texttt{AUD-3.4}--\texttt{3.5}). \\
+\addlinespace[4pt]
+
+\textbf{Week~6} &
+Chain of Title, Contractors (\case{Robin Ray}), Employees \& OSS Hygiene &
+Analyse / Create &
+Ch.\,5; \statute{CDPA 1988} \sectionsref{10, 11(2), 90(3)} \cite{cdpa1988}; \statute{PA 1977} \sectionsref{30(6), 39} \cite{pa1977}; \statute{SI 2004/2357} \cite{si2004_2357}; \case{Robin Ray} \cite{ewhc1998_robinray}; \case{Kogan} \cite{ewca2019_kogan}; \cite{contractor2022behavioral,aplin2021ip}. &
+Execute Template~4 (\cref{lst:prompt-4}) on a multi-contributor university spin-out scenario with \gls{gpl} middleware and contractor code. &
+Gap-remediation schedule identifying required s.\,90(3) / s.\,30(6) confirmatory deeds. \\
+\addlinespace[4pt]
+
+\textbf{Week~7} &
+Grounded AI Pedagogy, Hallucination Auditing \& \statute{LSA 2007} Boundaries &
+Evaluate &
+Ch.\,6; \case{R (Ayinde) v Haringey} [2025] EWHC~1383 (Admin) \cite{ewhc2025_ayinde_dc}; \statute{LSA 2007} \sectionref{12}, Sch.\,2 \cite{lsa2007}; \cite{dahl2024large,magesh2025hallucination,biggs2022teaching,anderson2001taxonomy}. &
+Stress-test a deliberately flawed AI memo using Template~6 (\cref{lst:prompt-6}) to detect US/EU conflation and phantom citations. &
+Signed Primary-Source Verification Ledger linked to \texttt{legislation.gov.uk} and UKSC URLs. \\
+\addlinespace[4pt]
+
+\textbf{Week~8} &
+Capstone Five-Layer IP Audit \& Investor Due-Diligence Dossier &
+Create &
+Ch.\,7 \& Appendices~A--C; \statute{TMA 1994} \sectionref{10} \cite{tma1994}; \cref{tab:audit-checklist-master}. &
+Chain Templates~1--6 across a complete simulated Series~A robotics diligence scenario, applying pre-disclosure and counsel escalation gates. &
+Complete Stage~1--4 Technical Provenance Dossier with \gls{cipa}/\gls{ipreg} and \gls{sra} escalation briefs. \\
+
+\end{longtable}
+}

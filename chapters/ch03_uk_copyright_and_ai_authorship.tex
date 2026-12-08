@@ -1,0 +1,184 @@
+% ==============================================================================
+% chapters/ch03_uk_copyright_and_ai_authorship.tex
+% Chapter 3: United Kingdom Copyright Law and AI Authorship
+% ==============================================================================
+
+\chapter{United Kingdom Copyright Law and AI Authorship}\label{chap:copyright}
+
+\begin{learningobjectives}
+By the end of this chapter, the reader should be able to:
+\begin{enumerate}
+  \item Map the closed-list subsistence architecture of the \gls{cdpa} (ss.\,1--8, 12, and 153--156) onto the five-layer \gls{ai}-robotics stack $\robottuple$.
+  \item Explain the post-Brexit evolution of United Kingdom copyright \gls{originality} from ``skill, labour and judgment'' to the author's own intellectual creation confirmed in \case{THJ Systems Ltd v Sheridan} [2023] EWCA Civ~1354.
+  \item Apply the idea--expression boundary in \case{SAS Institute Inc v World Programming Ltd} [2013] EWCA Civ~1482 to \gls{ros} schemas, URDF/XML structures, and \gls{llm}-assisted robotics programming.
+  \item Analyse the doctrinal paradox of computer-generated works under \gls{cdpa} \sectionsref{9(3)} and \sectionref{178}, the reporting mandate under the \gls{duaa} (\sectionsref{135--137}), and the March 2026 UK Government \textit{Report on Copyright and Artificial Intelligence}.
+  \item Evaluate \gls{tdm} limits (\sectionref{29A}) and \gls{secondary_infringement} liability for \gls{model_weights} following \case{Getty Images (US) Inc \& Ors v Stability AI Ltd} [2025] EWHC 2863 (Ch) and its pending appeal (\texttt{CA-2026-000007}).
+\end{enumerate}
+
+\medskip
+\noindent\textbf{Controlled Keywords:} \gls{cdpa}; \gls{ai}; \gls{ann}; \gls{originality}; \gls{cgw}; \gls{tdm}; \gls{model_weights}; \gls{secondary_infringement}; \gls{joint_authorship}; \gls{moral_rights}; \gls{duaa}; \gls{ros}; \gls{vla}.
+\end{learningobjectives}
+
+Robotics engineers routinely assume that copyright effortlessly protects every line of firmware, middleware configuration, simulation script, and neural checkpoint in an \gls{embodied_ai} system. Unlike patent protection, copyright arises automatically upon creation without examination or registration. Yet that ubiquity conceals severe structural vulnerabilities when applied to contemporary \gls{ai} robotics. Under the \gls{cdpa} \autocite{cdpa1988}, copyright never protects functional ideas, mathematical optimisation, or raw statistical correlations; it demands both a qualifying statutory category and a traceable standard of human creative authorship. Whenever an engineer delegates control code synthesis to a \gls{llm}, trains a \gls{vla} policy on scraped multimodal corpora, or claims ownership over parameter matrices learned by an \gls{ann}, traditional software-copyright assumptions fracture.
+
+Building upon the five-layer architecture $\robottuple$ (\cref{fig:robotics-ip-stack}), this chapter examines how UK copyright treats robotics software ($\mathcal{S}$), learned \gls{model_weights} ($\mathcal{M}$), curated datasets ($\mathcal{D}$), and runtime outputs ($\mathcal{B}$). It traces statutory foundations under the \gls{cdpa}, post-Brexit \gls{originality}, software idea--expression limits, the impending reform of computer-generated works, and the \case{Getty Images v Stability AI} litigation.
+
+% ==============================================================================
+\section{Statutory Foundations under the CDPA 1988}\label{sec:cdpa-foundations}
+% ==============================================================================
+
+Unlike civil-law systems protecting any intellectual production of sufficient creativity, UK copyright operates through an exhaustive, closed-list taxonomy \autocite{bently2022ip,aplin2021ip}. Section~1(1) of the \gls{cdpa} restricts copyright subsistence to eight statutory descriptions:
+\begin{enumerate}[label=(\alph*)]
+  \item original literary, dramatic, musical, or artistic works (\sectionsref{3--4});
+  \item sound recordings, films, or broadcasts (\sectionsref{5A--6}); and
+  \item the typographical arrangement of published editions (\sectionref{8}).
+\end{enumerate}
+If an engineering artefact—such as a trained tensor checkpoint, a real-time torque trajectory, or a physical actuator geometry—falls outside these descriptions, copyright cannot subsist regardless of development cost \autocite{cdpa1988,bently2022ip}.
+
+For Layer~2 ($\mathcal{S}$), \sectionref{3(1)} classifies both a ``computer program'' (\sectionref{3(1)(b)}) and ``preparatory design material for a computer program'' (\sectionref{3(1)(c)}) as literary works. Leaving ``computer program'' undefined preserves technological neutrality, encompassing C++ control loops, Python orchestration nodes, FPGA hardware-description scripts, and compiled binaries. Section~3(1)(c) independently protects detailed system-architecture diagrams, state-machine specifications, and pseudocode drafted prior to coding, provided they go beyond abstract functional aspirations \autocite{aplin2021ip}. Meanwhile, structured teleoperation logs and demonstration corpora in Layer~4 ($\mathcal{D}$) fall under \sectionref{3A}, which confers database copyright only where the selection or arrangement of contents constitutes the author's own intellectual creation.
+
+Subsistence under \sectionref{3(2)} further mandates \term{fixation}: copyright does not subsist in a literary, dramatic, or musical work ``unless and until it is recorded, in writing or otherwise''. Section~178 defines ``writing'' to include any notation or code regardless of medium, so source code written to memory satisfies fixation instantaneously. Conversely, transient runtime motor commands, unlogged inter-node Data Distribution Service (DDS) messages, or unrecorded physical robot motions ($\mathcal{B}$) fail \sectionref{3(2)} unless captured in a persistent digital log or video recording (the latter attracting separate film copyright under \sectionref{5B} in the recording itself).
+
+Finally, copyright requires qualification and respects fixed statutory durations. Under \sectionsref{153--156}, a work qualifies if, at the material time, the author is a qualifying person (British citizen, UK resident/domiciliary, UK body corporate, or citizen/resident of a Berne Convention or WTO TRIPS qualifying country under \sectionref{154}) or the work is first published in a qualifying country (\sectionref{155}); once satisfied, qualification is permanent (\sectionref{153(3)}) \autocite{cdpa1988,bently2022ip}. For human-authored literary and artistic works, \sectionref{12(2)} grants a term of life plus 70~years (\sectionref{12(3)} grants 70~years from creation or making available for works of unknown authorship), whereas computer-generated works lacking a human author are truncated under \sectionref{12(7)} to 50~years from creation.
+
+% ==============================================================================
+\section{Post-Brexit Originality: From Skill and Labour to Author's Own Intellectual Creation}\label{sec:originality-evolution}
+% ==============================================================================
+
+Qualifying under \sectionref{1(1)(a)} is insufficient without \term{originality}. Historically, English courts applied a quantitative standard: a work was original if it was not copied and reflected sufficient ``skill, labour and judgment'' \autocite{bently2022ip,aplin2021ip}. That domestic threshold rewarded industrious compilation and technical drafting even where expressive personality was minimal.
+
+European harmonisation displaced that premise. In \textcite{cjeu2009_infopaq}, the CJEU held that \gls{originality} requires the work to be the ``author's own intellectual creation'', expressed through ``free and creative choices'' that stamp the work with a ``personal touch'' \autocite{cjeu2009_infopaq,hugenholtz2021copyright}. Expression dictated solely by technical function, rules, or physical constraints leaving no creative freedom fails that standard. In \textcite{cjeu2019_cofemel}, the CJEU added that intellectual creation is the sole criterion for copyright subsistence, barring additional aesthetic-value requirements while reiterating that purely functional technical choices cannot confer protection. Post-Brexit doubts over whether English courts might revert to ``skill, labour and judgment'' were settled by the Court of Appeal in \textcite{ewca2023_thj}.
+
+\begin{casestudy}{THJ Systems Ltd v Sheridan [2023] EWCA Civ 1354}
+\textbf{Facts:} THJ Systems Ltd developed options-trading software whose graphical user interface (GUI) generated visual risk and price charts. On appeal, the defendants contended that the trial judge erred by assessing artistic copyright under the traditional ``skill, labour and judgment'' test rather than the EU intellectual-creation test \autocite{ewca2023_thj}.
+
+\textbf{Holding (Arnold~LJ):} Delivering the unanimous judgment, Arnold~LJ confirmed that post-Brexit UK copyright \gls{originality} for artistic works—as for literary works and software—is governed by the objective test of the ``author's own intellectual creation'' \autocite{ewca2023_thj}. A work is original only where the author makes free and creative choices; choices dictated solely by technical considerations, rules, or constraints do not qualify. Although conceptually stricter than ``skill and labour'', the threshold remains low in practice: selecting visual layout, colour schemes, fonts, and chart arrangement in the GUI reflected sufficient creative choices to sustain copyright \autocite{ewca2023_thj}.
+
+\textbf{Robotics Impact:} \case{THJ Systems} anchors UK \gls{originality} squarely in human creative freedom. Compute spend or data-gathering labour cannot replace free human choices. Operator dashboards retain protection where visual layout choices exist, whereas sensor plots or trajectories dictated solely by kinematic necessity or autonomous optimisation do not.
+\end{casestudy}
+
+In collaborative robotics teams, intellectual-creation \gls{originality} governs \gls{joint_authorship} under \sectionref{10(1)} of the \gls{cdpa}. Restating the four-limb test in \textcite{ewca2019_kogan}, Floyd~LJ held that joint authorship requires collaboration under a common design, non-distinct contributions, and a causal contribution of \emph{authorial} (intellectual-creation) expression rather than mere transcription or high-level ideas \autocite{ewca2019_kogan}. Thus, an engineer who co-architects simulator scenes or middleware modules with a colleague acquires joint ownership requiring unanimous consent to license or assign, whereas a manager who specifies purely functional targets (``navigate dynamic corridors at 1.5\,m/s'') contributes unprotectable ideas \autocite{ewca2019_kogan,bently2022ip}.
+
+% ==============================================================================
+\section{Software Copyright, APIs, and Robotics Code Generation}\label{sec:software-idea-expression}
+% ==============================================================================
+
+Even where human programmers satisfy \case{THJ Systems}, software copyright protects only specific literal and structural code expression—never underlying functionality, algorithms, or interface specifications. In \textcite{ewca2013_sas}, Lewison~LJ confirmed that neither a program's functionality, nor its programming language, nor the format of data files exploited to execute its functions constitutes protectable expression \autocite{ewca2013_sas}. Consequently, a competitor who studies a program's behaviour and independently implements clean-room software accepting identical commands and file formats commits no infringement, provided it neither accesses nor copies the original source or object code. Under \sectionref{50BA} of the \gls{cdpa} (reinforced by \sectionref{296A}), lawful users hold an unwaivable right to observe, study, or test a program's functioning to ascertain underlying ideas and principles \autocite{cdpa1988,ewca2013_sas}.
+
+This boundary directly shapes \gls{ros} middleware ($\mathcal{S}$). Distributed robotics relies on declarative interface schemas—message definitions (\texttt{.msg}), service contracts (\texttt{.srv}), action specifications (\texttt{.action}), and Quality-of-Service topologies—plus Unified Robot Description Format (URDF) XML files encoding link masses, inertia tensors, and joint limits. Under \case{SAS Institute}, the functional field definitions and structural syntax of a \gls{ros} schema (such as \texttt{sensor\_msgs/msg/JointState}) operate as interoperability formats and communication rules rather than copyrightable expression; rival nodes implementing identical topic schemas to interoperate with third-party actuators do not infringe \autocite{ewca2013_sas,aplin2021ip}. Similarly, URDF/XML parameters mathematically dictated by physical CAD geometry lack creative freedom under \case{THJ Systems} \autocite{ewca2023_thj}. Conversely, substantial bespoke C++ or Python control code implementing sensor fusion or planning heuristics remains protected under \sectionref{3(1)(b)} where engineers make free architectural choices.
+
+The widespread adoption of \gls{llm}-assisted coding further bifurcates protection along a human-agency spectrum \autocite{hugenholtz2021copyright,samuelson2023generative}:
+\begin{itemize}
+  \item \textbf{Human-Guided Scaffolding:} Where an engineer designs the modular architecture, defines interfaces, prompts a \gls{llm} for subroutines, and substantially refactors, debugs, and integrates the output, the resulting package (and human modifications) qualifies as the engineer's intellectual creation \autocite{hugenholtz2021copyright,ewca2023_thj}.
+  \item \textbf{Unguided Stochastic Token Generation:} Where an engineer submits a brief functional prompt (``write a ROS~2 PID velocity node'') and deploys the probabilistic output verbatim without expressive selection or substantial refactoring, human creative causation snaps \autocite{gervais2020machine,hugenholtz2021copyright}. A bare functional prompt resembles a non-authorial instruction under \case{Kogan v Martin} \autocite{ewca2019_kogan}.
+\end{itemize}
+Deploying unedited \gls{llm} code therefore forfeits affirmative copyright against literal copying while risking third-party infringement if the model memorised and emitted copyleft-licensed snippets \autocite{samuelson2023generative,rosati2025liability}.
+
+% ==============================================================================
+\section{Computer-Generated Works under Section 9(3): Doctrine, Paradox, and Reform}\label{sec:section-9-3}
+% ==============================================================================
+
+Where \gls{ai} systems generate code, synthetic scenes, or plans autonomously without human creative input, attention turns to \sectionref{9(3)} of the \gls{cdpa} governing \glspl{cgw}: ``In the case of a literary, dramatic, musical or artistic work which is computer-generated, the author shall be taken to be the person by whom the arrangements necessary for the creation of the work are undertaken'' \autocite{cdpa1988}. Section~178 defines ``computer-generated'' as meaning generated by computer ``in circumstances such that there is no human author of the work''. Parliament coupled this deeming rule with two statutory restrictions: \sectionref{12(7)} caps protection at 50~years from creation, while \sectionsref{79(2)(c)} and \sectionref{81(2)} exclude paternity and integrity \gls{moral_rights} from \glspl{cgw} (mirroring the exclusions for computer programs in \sectionsref{79(2)(a)} and \sectionref{81(2)}) \autocite{cdpa1988,bently2022ip}.
+
+The sole appellate authority on \sectionref{9(3)}, \textcite{ewca2007_nova}, concerned dynamically rendered frames in an arcade pool video game. Upholding Kitchin~J, Jacob~LJ held that the programmer who coded the rendering engine and devised the visual assets undertook ``the arrangements necessary'' under \sectionref{9(3)}, whereas the player merely triggered pre-programmed outcomes without artistic input \autocite{ewca2007_nova}. However, \case{Nova Productions} addressed deterministic 2000s game graphics built from human-authored sprites; it never confronted whether an output wholly devoid of a human author can satisfy modern \gls{originality}.
+
+\begin{legalrule}{The Originality Paradox of Section 9(3)}
+Section~9(3) collides structurally with post-Brexit originality doctrine:
+\begin{enumerate}
+  \item \textbf{Subsistence Gate (\sectionref{1(1)(a)}):} Copyright subsists only in an \emph{original} literary, dramatic, musical, or artistic work; \sectionref{9(3)} merely allocates authorship and does not dispense with originality \autocite{cdpa1988,guadamuz2017androids}.
+  \item \textbf{Anthropocentric Test (\case{THJ Systems}):} Following \textcite{cjeu2009_infopaq} and \textcite{ewca2023_thj}, originality demands free and creative human choices.
+  \item \textbf{Definitional Collision (\sectionref{178}):} A \gls{cgw} exists only where ``there is no human author''. Yet without a human author, there are no human creative choices to satisfy \case{THJ Systems}; conversely, if human prompting or curation supplies intellectual creation, a human author exists and \sectionref{9(3)} does not apply \autocite{guadamuz2017androids,bonadio2020producer,gervais2020machine}.
+\end{enumerate}
+Short of judicial reinvention—such as imputing an ``as-if-human'' originality fiction or reviving defunct ``skill and labour'' solely for \sectionref{9(3)}—the provision faces doctrinal paralysis \autocite{abbott2020reasonable,bently2022ip}.
+\end{legalrule}
+
+Even setting originality aside, distributed \gls{embodied_ai} pipelines fracture ``the arrangements necessary'' across multiple entities: the foundation-model trainer, the robotics firm fine-tuning on teleoperation trajectories, the cloud host, and the operator supplying prompts \autocite{bonadio2020producer,kretschmer2022response}. Unlike the sole programmer in \case{Nova Productions} \autocite{ewca2007_nova}, no single party controls stochastic generation.
+
+To address these tensions, \sectionsref{135--137} of the \gls{duaa} (Royal Assent 19~June 2025) mandated an economic impact assessment (\sectionref{135}), a statutory \textit{Report on Copyright and Artificial Intelligence} (\sectionref{136}), and an interim progress statement (\sectionref{137}) \autocite{duaa2025}. Published on 18~March 2026 by DSIT, DCMS, and the \gls{ukipo}, the report declined to enact a broad commercial \gls{tdm} exception—prioritising licensing markets, transparency, and technical standards—while explicitly flagging \sectionref{9(3)} as anomalous against international human-authorship standards and earmarking it for review and potential repeal \autocite{ukgov2026_copyright_ai,kretschmer2025opting}.
+
+\begin{cautionbox}{Commercial Hazard of Relying on Section 9(3) for Autonomous Policies and Synthetic Assets}
+Robotics ventures and investors must \textbf{not} anchor valuation, warranties, or exclusivity in \sectionref{9(3)} for autonomous policies, unedited \gls{llm} code, or synthetic simulation assets:
+\begin{itemize}
+  \item \textbf{Subsistence Challenge:} Under \case{THJ Systems} \autocite{ewca2023_thj}, defendants can challenge copyright validity on the basis that an output with ``no human author'' (\sectionref{178}) lacks intellectual creation.
+  \item \textbf{Ownership Contestation:} Upstream foundation-model providers may plausibly claim to have undertaken the primary ``arrangements necessary'' \autocite{bonadio2020producer,kretschmer2022response}.
+  \item \textbf{Repeal Trajectory:} Following the March 2026 \textit{Report on Copyright and Artificial Intelligence} \autocite{ukgov2026_copyright_ai}, \sectionref{9(3)} faces legislative abolition. Proprietary assets in Layers $\mathcal{M}$ and $\mathcal{D}$ should instead rely on trade secrecy, contractual controls, and documented human authorship.
+\end{itemize}
+\end{cautionbox}
+
+% ==============================================================================
+\section{Training Data, Model Weights, and Secondary Infringement after Getty Images v Stability AI}\label{sec:getty-stability}
+% ==============================================================================
+
+While \sectionref{9(3)} addresses copyright \emph{outputs}, the sharpest commercial risks in robotics concern copyright \emph{inputs}: ingesting multimodal corpora to train foundation models and \glspl{vla} ($\mathcal{D} \to \mathcal{M}$), and the legal status of resulting \gls{model_weights}. Those questions reached a watershed in \textcite{ewhc2025_getty}, decided on 4~November 2025 by Mrs~Justice Joanna Smith~DBE, and its pending appeal before the Court of Appeal \autocite{ewca2026_getty_appeal}.
+
+\begin{casestudy}{Getty Images (US) Inc \& Ors v Stability AI Ltd [2025] EWHC 2863 (Ch)}
+\textbf{1. Abandonment of Primary Training Claims (Territoriality Gap):} Getty Images initially pleaded primary copyright and database right infringement over Stability AI's scraping of protected photographs to train Stable Diffusion \autocite{ewhc2025_getty}. Getty abandoned those primary training claims at trial because the evidence showed training occurred on compute clusters outside the United Kingdom; UK primary copyright infringement (\sectionsref{16--17}) is strictly territorial \autocite{ewhc2025_getty,rosati2025liability}.
+
+\textbf{2. Intangible Models Qualify as ``Articles'' (CDPA ss.\,22--23):} Getty's remaining copyright claim alleged \gls{secondary_infringement} under \sectionsref{22} and \sectionref{23}—importing or commercially dealing in an ``article'' known or believed to be an ``infringing copy'' under \sectionref{27(3)}. Rejecting Stability AI's argument that ``article'' requires a tangible physical object, Joanna Smith~J applied the ``always speaking'' statutory canon to hold that electronic copies stored on intangible digital media, including downloadable AI software, qualify as ``articles'' under \sectionsref{22--23} and \sectionref{27} \autocite{ewhc2025_getty}.
+
+\textbf{3. Dismissal of Secondary Copyright Infringement:} Getty's claim nevertheless failed on the facts. Under \sectionref{27}, an article is an ``infringing copy'' only if it stores or reproduces a copy of the work. Accepting technical evidence on \gls{ann} training, the judge held that Stable Diffusion \gls{model_weights} do not store or contain reproductions of training images, encoding instead abstract statistical patterns across learned parameters \autocite{ewhc2025_getty}. Importing and distributing the weights therefore incurred no \gls{secondary_infringement} liability.
+
+\textbf{4. Limited Historic Watermark Trade Mark Infringement:} Getty succeeded partially under Trade Marks Act 1994 \sectionsref{10(1)}--\sectionref{10(3)} solely regarding legacy Stable Diffusion v1.x and v2.x models that historically generated distorted synthetic ``Getty Images'' or ``iStock'' watermarks, whereas later filtered releases avoided liability \autocite{ewhc2025_getty}.
+
+\textbf{5. Pending Court of Appeal Appeal (\texttt{CA-2026-000007}):} Getty appealed the secondary-infringement dismissal to the Court of Appeal (Moylan, Arnold, and Meade~LJJ), with oral hearings concluding on 11--12~November 2026 and judgment pending \autocite{ewca2026_getty_appeal}. The appeal tests whether \sectionref{27(3)} requires an ``infringing copy'' to contain an internal reproduction, or whether overseas infringing training taints imported model weights \autocite{ewca2026_getty_appeal}.
+\end{casestudy}
+
+For robotics foundation models and \glspl{vla}—such as RT-2 \autocite{zitkovich2023rt2} and Open X-Embodiment \autocite{openx2024embodiment}, which transfer web-scale image-text semantics into physical manipulation policies—\case{Getty Images} exposes three operational imperatives. First, whenever pre-training or fine-tuning executes on UK servers, Stability AI's territoriality shield disappears: ingesting protected video, imagery, or code into UK memory triggers primary copying under \sectionref{17} unless licensed \autocite{kretschmer2024lifecycle,rosati2024tdm}. Section~29A of the \gls{cdpa} permits \gls{tdm} solely by persons with ``lawful access'' for ``the sole purpose of research for a non-commercial purpose'', barring commercial robotics development and spin-out-oriented industrial research \autocite{cdpa1988,rosati2024tdm,kretschmer2024lifecycle}. With the March 2026 \textit{Report on Copyright and Artificial Intelligence} rejecting a broad commercial \gls{tdm} exception \autocite{ukgov2026_copyright_ai,kretschmer2025opting}, UK robotics developers must secure bilateral training licences or rely on verified open-licensed datasets.
+
+Second, \case{Getty Images} highlights asymmetric risks around \emph{memorisation} and \emph{affirmative protection}. Overfitting on small manipulation datasets or distinctive logos can still cause verbatim output memorisation during inference, triggering primary reproduction or trade mark liability \autocite{ewhc2025_getty,rosati2025liability}. Simultaneously, Joanna Smith~J's confirmation that \gls{model_weights} encode mathematical patterns rather than expressive works means copyright fails to protect weights ($\mathcal{M}$) as proprietary artefacts. Weights are neither literary source code (\sectionref{3(1)(b)}) nor human intellectual creations (\case{THJ Systems} \autocite{ewca2023_thj}), compelling robotics firms to safeguard checkpoints via trade secrecy, database rights, and technical-effect patents (Chapter~4).
+
+% ==============================================================================
+\section{Layer-by-Layer Copyright Applicability Matrix and Self-Assessment}\label{sec:ch3-summary}
+% ==============================================================================
+
+\Cref{tab:copyright-layer-applicability} synthesises UK copyright subsistence, authorship standards, and enforcement limits across $\robottuple$.
+
+\begin{table}[htbp]
+\centering
+\caption{Layer-by-Layer United Kingdom Copyright Applicability Matrix across the AI-Robotics Stack ($\robottuple$).}
+\label{tab:copyright-layer-applicability}
+\renewcommand{\arraystretch}{1.25}
+{\small
+\begin{tabularx}{\textwidth}{@{}L{2.5cm} L{2.9cm} L{3.1cm} Y@{}}
+\toprule
+\textbf{Stack Layer ($\mathcal{R}$)} &
+\textbf{Eligibility \& Statutory Category} &
+\textbf{Authorship \& Originality} &
+\textbf{Enforceability \& Key Risks} \\
+\midrule
+\textbf{Layer 1 ($\mathcal{H}$): Mechatronic Hardware} &
+Functional 3D hardware excluded (\sectionref{51}); 2D CAD schematics protected as artistic works (\sectionref{4(1)(a)}). &
+Author's own intellectual creation (\case{THJ Systems}); dimension-driven drawings hold thin scope. &
+Cannot restrain reverse-engineering of functional hardware geometry; requires patents/designs (Chapter~4). \\
+\midrule
+\textbf{Layer 2 ($\mathcal{S}$): Embedded Systems \& Middleware} &
+Computer programs (\sectionref{3(1)(b)}) and preparatory design (\sectionref{3(1)(c)}); GUIs as artistic works. &
+Free human creative choices; \case{Kogan v Martin} \gls{joint_authorship}; \gls{moral_rights} excluded (\sectionsref{79(2)(a), 81(2)}). &
+Protects bespoke code; \case{SAS Institute} excludes functionality, \texttt{.msg}/\texttt{.srv} schemas, and URDF formats; unedited \gls{llm} code risks non-subsistence. \\
+\midrule
+\textbf{Layer 3 ($\mathcal{M}$): AI Models \& Learned Weights} &
+Training scripts qualify under \sectionref{3(1)(b)}; \gls{model_weights} fall outside \sectionsref{1--8}. &
+Weights encode statistical optimisation parameters, not human expression (\case{THJ Systems}; \case{Getty Images}). &
+No copyright over weight tensors; overseas training avoids primary liability, though \texttt{CA-2026-000007} \gls{secondary_infringement} appeal is pending. \\
+\midrule
+\textbf{Layer 4 ($\mathcal{D}$): Datasets \& Sim2Real Pipelines} &
+Database copyright (\sectionref{3A}) for creative arrangement; media works and simulator scripts. &
+Intellectual creation in selection/arrangement; autonomous synthetic assets lack human originality. &
+Commercial \gls{tdm} outside \sectionref{29A} requires licences; relying on \sectionref{9(3)} is hazardous post-March 2026 report. \\
+\midrule
+\textbf{Layer 5 ($\mathcal{B}$): Runtime Behaviours \& Outputs} &
+Unlogged motions fail fixation (\sectionref{3(2)}); operator GUIs and human-curated reports qualify. &
+\case{THJ Systems} human-creation test clashes with \sectionref{178} ``no human author'' rule. &
+Autonomous outputs unprotected unless curated by humans; memorisation risks persist (\case{Getty Images}). \\
+\bottomrule
+\end{tabularx}
+}
+\end{table}
+
+\subsection*{Chapter 3 Self-Assessment Questions}
+
+\begin{enumerate}
+  \item \textbf{Middleware Interoperability and LLM Code:} A UK startup uses an off-the-shelf \gls{llm} to generate a \gls{ros} navigation stack replicating a rival's topic schemas and planning behaviour, with engineers only compiling and tuning PID gains. Assess (a) infringement of the rival's schemas under \textcite{ewca2013_sas}, and (b) copyright subsistence in the startup's generated code under \sectionref{3(1)(b)} and \sectionref{9(3)} of the \gls{cdpa}.
+  \item \textbf{Originality and Section 9(3) Reform:} Explain why \textcite{ewca2023_thj} creates an irreconcilable doctrinal paradox for \sectionref{9(3)} of the \gls{cdpa} when applied to autonomous \gls{vla} outputs, evaluating \textcite{ewca2007_nova}, \sectionsref{135--137} of the \gls{duaa}, and the March 2026 \textit{Report on Copyright and Artificial Intelligence} \autocite{ukgov2026_copyright_ai}.
+  \item \textbf{Territoriality, Section 29A, and Model Weights:} A UK warehouse-robotics company trains a \gls{vla} model on London servers using scraped instructional videos, assuming \sectionref{29A} and \textcite{ewhc2025_getty} shield both training and exported weights. Identify the fatal flaws in that reasoning and evaluate how \texttt{CA-2026-000007} \autocite{ewca2026_getty_appeal} affects overseas-training workarounds.
+\end{enumerate}

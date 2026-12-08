@@ -1,0 +1,97 @@
+% ==============================================================================
+% preamble/macros.tex
+% Semantic domain macros and shared TikZ styles
+% ==============================================================================
+
+% Legal & pedagogical formatting helpers
+\newcommand{\statute}[1]{\textsf{#1}}
+\newcommand{\case}[1]{\textit{#1}}
+\newcommand{\kw}[1]{\texttt{#1}}
+\newcommand{\rqref}[1]{\textbf{RQ#1}}
+\newcommand{\gbp}[1]{\pounds#1}
+\newcommand{\sectionref}[1]{s.\,#1}
+\newcommand{\sectionsref}[1]{ss.\,#1}
+\newcommand{\artref}[1]{Art.\,#1}
+\newcommand{\term}[1]{\textbf{\color{oxfordblue}#1}}
+
+% Research artifact tuple notation
+\newcommand{\robottuple}{\mathcal{R} = (\mathcal{H}, \mathcal{S}, \mathcal{M}, \mathcal{D}, \mathcal{B})}
+
+% Custom table column types
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+
+% Shared TikZ node and edge styles across figures/*.tex
+\tikzset{
+  archbox/.style={
+    rectangle,
+    rounded corners=3pt,
+    draw=oxfordblue,
+    thick,
+    fill=softbg,
+    text width=4.2cm,
+    align=center,
+    inner sep=7pt,
+    font=\small
+  },
+  ipbadge/.style={
+    rectangle,
+    rounded corners=2pt,
+    draw=warmgold,
+    thick,
+    fill=goldbg,
+    text width=5.6cm,
+    align=left,
+    inner sep=6pt,
+    font=\footnotesize
+  },
+  decision/.style={
+    diamond,
+    aspect=2.1,
+    draw=oxfordblue,
+    thick,
+    fill=softbg,
+    text width=3.4cm,
+    align=center,
+    inner sep=2pt,
+    font=\footnotesize\bfseries
+  },
+  outcomeok/.style={
+    rectangle,
+    rounded corners=3pt,
+    draw=safeemerald,
+    thick,
+    fill=safebg,
+    text width=3.6cm,
+    align=center,
+    inner sep=6pt,
+    font=\footnotesize
+  },
+  outcomewarn/.style={
+    rectangle,
+    rounded corners=3pt,
+    draw=alertred,
+    thick,
+    fill=alertbg,
+    text width=3.6cm,
+    align=center,
+    inner sep=6pt,
+    font=\footnotesize
+  },
+  flowarrow/.style={
+    -{Stealth[length=2.5mm,width=1.8mm]},
+    thick,
+    color=oxfordblue
+  },
+  yesarrow/.style={
+    -{Stealth[length=2.5mm,width=1.8mm]},
+    thick,
+    color=safeemerald
+  },
+  noarrow/.style={
+    -{Stealth[length=2.5mm,width=1.8mm]},
+    thick,
+    color=alertred
+  }
+}

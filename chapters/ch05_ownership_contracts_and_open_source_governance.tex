@@ -1,0 +1,225 @@
+% ==============================================================================
+% chapters/ch05_ownership_contracts_and_open_source_governance.tex
+% Chapter 5: Chain of Title, Contracts, and Open-Source Governance
+% ==============================================================================
+
+\chapter{Chain of Title, Contracts, and Open-Source Governance: Making It Yours}\label{chap:ownership}
+
+\begin{learningobjectives}
+By the end of this chapter, the reader will be able to:
+\begin{enumerate}
+  \item Distinguish statutory IP subsistence from legal and equitable title across an \gls{embodied_ai} stack ($\robottuple$).
+  \item Apply employee and founder default ownership rules under \gls{cdpa} \sectionsref{11(1)--(2)} and \statute{Patents Act 1977} \sectionsref{39--40} (\case{LIFFE v Pinkava}; \case{Shanks v Unilever}).
+  \item Remediate the independent-contractor trap (\case{Robin Ray v Classic FM}) via compliant written assignments under \gls{cdpa} \sectionsref{90(3), 91} and \statute{Patents Act 1977} \sectionref{30(6)}.
+  \item Separate background and foreground IP in university spin-outs and maintain a human provenance ledger under \case{Kogan v Martin} and \case{THJ Systems Ltd v Sheridan}.
+  \item Govern open-source robotics software, datasets, and behavioural licences alongside six core UK commercial agreements.
+\end{enumerate}
+\medskip
+\noindent\textbf{Controlled Keywords:} \gls{chain_of_title}; \gls{assignment}; \gls{equitable_assignment}; \gls{joint_authorship}; \gls{moral_rights}; \gls{oss}; \gls{copyleft}; \gls{cla}; \gls{nda}; \gls{trade_secret}.
+\end{learningobjectives}
+
+% ==============================================================================
+\section{First Ownership versus Beneficial Control}\label{sec:ownership-vs-control}
+% ==============================================================================
+
+Establishing that an intellectual property right subsists in a robotic artefact resolves only half of the commercial equation; the equally decisive question is who holds title. Chapters~3 and~4 mapped how copyright, patents, design rights, \gls{sui_generis_db} protection, and \glspl{trade_secret} attach selectively across the system tuple $\robottuple$. Yet subsistence confers no investable value unless the corporate vehicle holds an unbroken \gls{chain_of_title} from every human contributor to the exploiting company \parencite{bently2022ip,aplin2021ip}. A superior \gls{vla} policy or mechatronic actuator whose title remains stranded in a pre-incorporation founder, an external CAD contractor, or a doctoral collaborator cannot safely be patented, exclusively licensed, or defended in litigation.
+
+United Kingdom law distinguishes three strata of control: \emph{legal title}, \emph{equitable title}, and \emph{contractual licence}. Legal title confers statutory proprietorship enforceable \emph{erga omnes}, including standing to sue in the owner's sole name and to register transfers at the UK Intellectual Property Office \parencite{bently2022ip}. An \gls{equitable_assignment} arises where an enforceable contract for valuable consideration promises to transfer existing or future rights without satisfying statutory formalities; the beneficial owner can compel perfection of legal title, yet generally cannot obtain final injunctive relief without joining the legal owner \parencite{aplin2021ip}. By contrast, a mere licence confers only permission to perform acts that would otherwise infringe, leaving ownership and enforcement standing with the creator \parencite{ewhc1998_robinray}.
+
+\input{figures/fig_ownership_decision_tree}
+
+\Cref{fig:ownership-decision-tree} operationalises this diagnostic workflow---``how to make it yours''---across $\robottuple$. First, the venture classifies each contributor's legal status across hardware ($\mathcal{H}$), deterministic middleware ($\mathcal{S}$), learned weights ($\mathcal{M}$), datasets ($\mathcal{D}$), and runtime behaviours ($\mathcal{B}$). Second, every asset clears the \gls{oss} and dataset licensing gate to eliminate viral \gls{copyleft} or non-commercial contamination. Third, a contemporaneous provenance ledger documents human creative choices and named inventorship before confirming an unbroken \gls{chain_of_title}.
+
+% ==============================================================================
+\section{Statutory Default Ownership: Founders, Employees, and Corporate Vehicles}\label{sec:employee-ownership}
+% ==============================================================================
+
+Statutory first ownership diverges sharply depending on whether a creator acts as a natural-person founder before incorporation or as an employee under a contract of service. Under \gls{cdpa} \sectionref{11(1)}, the human author is the first owner of copyright \parencite{cdpa1988}. Section~11(2) creates the corporate default: where a literary, dramatic, musical, or artistic work, or a film, is made by an employee ``in the course of his employment'', the employer is the first owner, subject to any agreement to the contrary \parencite{cdpa1988}. Parallel employer-vesting rules apply across neighbouring layers: Regulation~14(2) of \statute{The Copyright and Rights in Databases Regulations 1997} designates the employer as maker of a database created in the course of employment \parencite{si1997_3032}, while \gls{cdpa} \sectionref{215(3)} vests employee unregistered design rights in the employer \parencite{cdpa1988}.
+
+Two nuances in \gls{cdpa} Part~I regularly trip early-stage founders. First, \glspl{moral_rights} remain personal and non-assignable \parencite{cdpa1988}. Although \sectionref{79(2)(a)} and \sectionref{81(2)} exclude computer programs from paternity and integrity rights---and \sectionsref{79(3)(a), 82} qualify them for employee works generally---non-software assets such as CAD drawings, UI graphics, and documentation still attract moral rights unless waived in writing \parencite{bently2022ip}. Second, solo or co-founders routinely write core \gls{ros} nodes, firmware, and training scripts before incorporating their limited company, or while acting solely as non-executive directors without employment contracts. Because an unformed company cannot employ anyone, and a statutory director is an office-holder rather than automatically an employee, pre-incorporation code vests personally in the individual founders under \sectionref{11(1)} \parencite{bently2022ip}. Absent a post-incorporation deed of \gls{assignment}, the startup lacks legal title to its foundational codebase.
+
+Patent entitlement is governed by a stricter statutory regime under \statute{Patents Act 1977} \sectionref{39}, policed by \sectionref{42(2)} \parencite{pa1977}. Unlike copyright, where parties may vary ownership freely, \sectionref{42(2)} renders unenforceable any contractual term diminishing an employee's rights in future inventions \parencite{pa1977,aplin2021ip}. Under \sectionref{39(1)}, an employee invention belongs to the employer only if:
+\begin{enumerate}
+  \item \textbf{Normal or specifically assigned duties (\sectionref{39(1)(a)}):} made in the course of normal duties (or specifically assigned duties) where an invention might reasonably be expected to result; or
+  \item \textbf{Special obligation (\sectionref{39(1)(b)}):} made in the course of duties while under a special obligation, arising from the nature and responsibilities of those duties, to further the interests of the employer's undertaking \parencite{pa1977}.
+\end{enumerate}
+Under \sectionref{39(2)}, any other employee invention belongs to the employee \parencite{pa1977}. Thus, if a junior mechanical technician invents a novel \gls{vla} safety filter at home on personal equipment, \sectionref{39(2)} vests the invention in the technician, and a blanket clause capturing ``all inventions conceived during employment'' is void under \sectionref{42(2)} \parencite{bently2022ip}.
+
+Two appellate decisions define the operational scope of \sectionsref{39--40}. In \case{LIFFE Administration and Management v Pinkava}, Dr~Pinkava was hired to develop a credit-derivative futures contract yet invented a broader electronic swaps-trading architecture \parencite{ewca2007_liffe}. Jacob~LJ held that ``normal duties'' under \sectionref{39(1)(a)} evolve dynamically in practice beyond the initial job description; because solving trading-system problems lay within Pinkava's actual creative remit, title vested in LIFFE \parencite{ewca2007_liffe}. Robotics startups whose engineers shift rapidly from perception to actuation should therefore keep role descriptions and sprint records current, while senior technical founders will typically trigger \sectionref{39(1)(b)} \parencite{bently2022ip}.
+
+Even where title vests in the employer under \sectionref{39(1)}, \statute{Patents Act 1977} \sectionref{40(1)} enables an employee-inventor to claim statutory compensation where the patent or invention confers an ``outstanding benefit'' on the employer, having regard to the size and nature of the employer's undertaking \parencite{pa1977}. In \case{Shanks v Unilever plc}, the Supreme Court unanimously awarded Professor~Shanks \gbp{2}\,million from roughly \gbp{24}\,million net licensing revenue earned by a Unilever research subsidiary \parencite{uksc2019_shanks}. Lord~Kitchin held that ``the employer's undertaking'' must be assessed concretely by examining the actual employing entity's scale and risk profile rather than comparing returns mechanically against a global group's turnover \parencite{uksc2019_shanks}. Lean R\&D subsidiaries commercialising high-margin robotics patents must therefore document capital risk and co-inventor contributions transparently.
+
+% ==============================================================================
+\section{The Independent Contractor and Freelancer Trap}\label{sec:contractor-trap}
+% ==============================================================================
+
+No misconception destroys startup value more reliably than assuming that paying a contractor's invoice transfers IP ownership. UK law rejects the US ``work made for hire'' doctrine for independent contractors \parencite{bently2022ip,aplin2021ip}. Whether a venture engages a freelance firmware engineer, an industrial designer, or an external ML consultant, statutory first ownership vests by default in the contractor.
+
+\begin{cautionbox}{The Paid-Invoice Fallacy across the Robotics Stack}
+Paying an invoice in full does \textbf{not} transfer legal title under UK law:
+\begin{itemize}
+  \item \textbf{Copyright (\gls{cdpa} \sectionref{11(1)}):} Commissioned code, \gls{ros} packages, and CAD files vest in the contractor \parencite{cdpa1988}.
+  \item \textbf{Unregistered Design Right (\gls{cdpa} \sectionref{215}):} Since 1~October 2014 (Intellectual Property Act 2014 amendments), commissioned UK unregistered designs vest first in the designer \parencite{cdpa1988,bently2022ip}.
+  \item \textbf{Sui Generis Database Right (SI~1997/3032, reg.\,14):} An external vendor bearing the investment risk in obtaining, verifying, or presenting a dataset is its statutory maker \parencite{si1997_3032}.
+  \item \textbf{Patents (\statute{Patents Act 1977} \sectionref{7(2)}):} Absent an enforceable transfer, patent entitlement tracks the human inventor \parencite{pa1977}.
+\end{itemize}
+\end{cautionbox}
+
+Where a consultancy agreement omits an express assignment, the commissioner is confined to the strict equitable principles established in \case{Robin Ray v Classic FM plc} \parencite{ewhc1998_robinray}.
+
+\begin{casestudy}{Robin Ray v Classic FM plc [1998] FSR 622}
+\textbf{Facts:} Classic FM commissioned musicologist Robin Ray under a consultancy contract silent on IP ownership to build a track-categorisation database and catalogue. When Classic FM sought to syndicate the catalogue overseas, Ray sued for copyright infringement.\\[4pt]
+\textbf{Holding (Lightman~J):} The Patents Court rejected Classic FM's claim to sole or joint ownership and refused to imply an \gls{equitable_assignment} \parencite{ewhc1998_robinray}. Lightman~J established three governing rules:
+\begin{enumerate}
+  \item An \gls{equitable_assignment} is implied only where strictly necessary for business efficacy---typically where bespoke deliverables lack independent utility and exclusivity is essential to exclude third parties \parencite{ewhc1998_robinray}.
+  \item Whenever an implied licence suffices for the commercial purpose contemplated at the contract date, the court implies \emph{only} a licence confined to the minimum rights necessary \parencite{ewhc1998_robinray}.
+  \item Because domestic broadcasting required only a non-exclusive domestic licence, Classic FM acquired no right to exploit the database internationally \parencite{ewhc1998_robinray}.
+\end{enumerate}
+\textbf{Robotics Implication:} A startup commissioning an external SLAM module without a written assignment may receive at most an implied internal prototype licence---blocking commercial SDK distribution, source modification, or exit due diligence \parencite{ewhc1998_robinray,aplin2021ip}.
+\end{casestudy}
+
+Preventing the \case{Robin Ray} trap requires strict adherence to statutory assignment formalities. Under \gls{cdpa} \sectionref{90(3)}, a copyright \gls{assignment} is ineffective unless in writing and signed by or on behalf of the assignor \parencite{cdpa1988}. For ongoing contractor development, \gls{cdpa} \sectionref{91(1)} enables a signed agreement concerning future copyright to vest legal title automatically upon the work's creation, avoiding mere equitable title \parencite{cdpa1988,bently2022ip}. Regulation~23 of \statute{The Copyright and Rights in Databases Regulations 1997} extends \sectionsref{90--91} to \gls{sui_generis_db} rights \parencite{si1997_3032}, and \gls{cdpa} \sectionref{222(3)} imposes the same signed-writing rule for unregistered design right \parencite{cdpa1988}.
+
+Patent transfers carry an even sharper sanction. Under \statute{Patents Act 1977} \sectionref{30(6)}, as substituted by Article~10 of \statute{The Regulatory Reform (Patents) Order 2004} (\statute{SI~2004/2357}), any assignment or mortgage of a patent or application (and any assent) is \emph{void} unless in writing and signed by or on behalf of the assignor or mortgagor alone (or personal representative for assents) \parencite{pa1977,si2004_2357}. Article~10 also inserted \sectionref{30(6A)}, permitting corporate execution under company seal \parencite{pa1977,si2004_2357}. Informal emails transfer zero legal title in a robotics patent; a compliant written instrument must be executed and recorded at the UKIPO under \sectionref{33} to preserve statutory priority \parencite{pa1977,bently2022ip}.
+
+% ==============================================================================
+\section{University Researchers, Students, and Spin-Out Governance}\label{sec:university-ip}
+% ==============================================================================
+
+University-originating robotics ventures face acute tension between statutory defaults, institutional IP policies, and public-funder mandates. For salaried academics, postdoctoral fellows, and technicians, employee rules apply: copyright, database rights, and research inventions vest in the university under \gls{cdpa} \sectionref{11(2)}, \statute{SI~1997/3032} reg.\,14(2), and \statute{Patents Act 1977} \sectionref{39(1)} \parencite{cdpa1988,pa1977,si1997_3032}, leaving legal title with the institution until formally licensed or assigned \parencite{bently2022ip}.
+
+Students, by contrast, are ordinarily not employees; under \gls{cdpa} \sectionref{11(1)} and \statute{Patents Act 1977} \sectionref{7(2)}, they hold initial title to independent creations \parencite{cdpa1988,pa1977,aplin2021ip}. Universities routinely qualify this default via enrolment terms, lab-access rules, and PhD studentship agreements where students use substantial institutional resources, rely on university background IP, or join sponsored teams. Because handbook assertions alone can invite contractual enforceability disputes, institutions increasingly require doctoral researchers to sign explicit deeds of assignment before entering funded robotics laboratories.
+
+Where research receives UK Research and Innovation (UKRI) funding, standard grant terms obligate the research organisation to identify, manage, and commercialise foreground IP for public and economic benefit, while preserving non-exclusive academic research rights. Founders must therefore execute a rigorous contractual separation between \emph{background IP} (pre-existing codebases, CAD assemblies, hardware testbeds, or annotated manipulation corpora brought into a project by the university, an industrial partner, or a founder prior to incorporation) and \emph{foreground IP} (newly trained \gls{vla} checkpoints, reward-shaping algorithms, and patentable actuators generated during the funded programme or within the spin-out). Crucially, if a spin-out's commercial deployment pipeline depends on university background software or a UKRI-funded training corpus, an exclusive or perpetual non-exclusive licence to that background layer is just as indispensable as ownership of the foreground layer. Failure to ring-fence background dependencies and secure written confirmatory assignments from departing doctoral and student co-founders prior to incorporation creates ``IP entanglement'' that routinely stalls institutional venture investment \parencite{aplin2021ip}. A disciplined pre-incorporation audit therefore maps every contributor's status (faculty employee, externally funded PhD researcher, visiting academic, or undergraduate intern), reconciles institutional revenue-sharing ordinances with spin-out equity terms, and executes a single omnibus transfer schedule covering all five layers of $\robottuple$.
+
+% ==============================================================================
+\section{Joint Authorship and Evidentiary Provenance for AI-Assisted Works}\label{sec:joint-authorship-provenance}
+% ==============================================================================
+
+Collaborative robotics engineering and generative coding assistants create two further ownership vulnerabilities: unintended \gls{joint_authorship} and unverified human \gls{originality}. Under \gls{cdpa} \sectionref{10(1)}, joint authorship arises where two or more authors collaborate to produce a work in which each author's contribution is not distinct \parencite{cdpa1988}. Co-owners hold as tenants in common, meaning any single joint owner can veto a licence or sue a third party licensed without unanimous consent \parencite{bently2022ip}. The Court of Appeal restated this test in \case{Kogan v Martin} \parencite{ewca2019_kogan}.
+
+\begin{casestudy}{Kogan v Martin [2019] EWCA Civ 1645}
+\textbf{Facts:} Opera singer Julia Kogan and screenwriter Nicholas Martin collaborated on early drafts of \case{Florence Foster Jenkins}. Martin typed the final screenplay and claimed sole authorship, dismissing Kogan's plot, character, and musical contributions as non-textual.\\[4pt]
+\textbf{Holding (Floyd~LJ):} Ordering a retrial, the Court of Appeal defined \gls{cdpa} \sectionref{10(1)} joint authorship as a unitary four-part inquiry \parencite{ewca2019_kogan}:
+\begin{enumerate}
+  \item \textbf{Collaboration:} Working together toward a common design rather than post-hoc editing.
+  \item \textbf{Authorship:} Contributing authorial intellectual creation rather than bare ideas or mechanical transcription.
+  \item \textbf{Significant contribution:} Contributions need not be equal or textual; structural or conceptual input in early drafts qualifies even if only one collaborator ``holds the pen'' \parencite{ewca2019_kogan}.
+  \item \textbf{Non-distinctness:} Contributions are fused rather than modularly separable.
+\end{enumerate}
+Floyd~LJ rejected any ``mastermind'' control test, confirmed no subjective intent to co-author is needed, and held shares may be apportioned \emph{pro rata} \parencite{ewca2019_kogan}.
+\end{casestudy}
+
+In robotics teams, a control theorist co-designing coupled state machines with an engineer who writes the C++ implementation may acquire joint authorship unless both are employed under \sectionref{11(2)} or bound by aligned \sectionref{90(3)} assignments \parencite{ewca2019_kogan}. Simultaneously, when teams rely on \gls{ai} copilots, \case{THJ Systems Ltd v Sheridan} confirms that UK copyright \gls{originality} demands the author's own intellectual creation via free and creative choices \parencite{ewca2023_thj}. As \textcite{hugenholtz2021copyright} and \textcite{kretschmer2024lifecycle} argue, copyright protects \gls{ai}-assisted outputs only where humans exercise verifiable creative agency across conception, iterative prompting, curation, and post-generation editing.
+
+Founders should therefore embed a \textbf{Human Authorship \& Technical Contribution Ledger} inside engineering workflows:
+\begin{itemize}
+  \item \textbf{Cryptographic Git attribution:} Require signed commits (\texttt{git commit -S}) tied to verified employees or assigned contractors, segregating human code from unedited copilot completions.
+  \item \textbf{Architecture Decision Records (ADRs):} Log why engineers chose specific sensor-fusion topologies or kinematic interlocks over alternatives, evidencing free and creative choices under \case{THJ v Sheridan} \parencite{ewca2023_thj} and collaborative design under \case{Kogan v Martin} \parencite{ewca2019_kogan}.
+  \item \textbf{Prompt-iteration logs:} Archive prompt refinements, rejected outputs, and substantive refactoring for \gls{ai}-assisted code, UI assets, and synthetic corpora \parencite{hugenholtz2021copyright}.
+  \item \textbf{Hyperparameter rationale:} Record human-designed reward functions and dataset-filtering heuristics across the model lifecycle \parencite{kretschmer2024lifecycle}, reinforcing \gls{trade_secret} protection under \statute{SI~2018/597} \parencite{si2018_597} and named human inventorship.
+\end{itemize}
+
+% ==============================================================================
+\section{Open-Source Robotics and AI Dataset Licensing Governance}\label{sec:oss-governance}
+% ==============================================================================
+
+Commercial \gls{embodied_ai} stacks rely heavily on \gls{oss} middleware---notably \gls{ros}, whose core packages use the permissive Apache-2.0 licence \parencite{macenski2022ros2}---alongside real-time libraries, pre-trained weights, and public datasets. Undisciplined ingestion, however, can force source-code disclosure under \gls{copyleft} licences or invalidate commercial deployment via non-commercial corpus restrictions. \Cref{tab:oss-robotics-licenses} maps the principal software, dataset, and behavioural licences across robotics stacks.
+
+\begin{table}[htbp]
+\centering
+\caption{Open-Source Robotics Software, Dataset, and Behavioural-Use Licensing Governance Matrix.}
+\label{tab:oss-robotics-licenses}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.24}
+\begin{tabularx}{\textwidth}{@{}L{2.7cm} L{2.7cm} Y Y@{}}
+\toprule
+\textbf{Licence / Family} & \textbf{Stack Layer \& Reciprocity} & \textbf{Technical \& Commercial Propagation Risks} & \textbf{UK Governance \& Regulatory Mitigation} \\
+\midrule
+\textbf{Apache-2.0} \newline (\gls{ros} core; Fast DDS) \parencite{macenski2022ros2} &
+Middleware ($\mathcal{S}$); permissive with express patent grant &
+Allows proprietary commercialisation without source release, but triggers automatic \emph{patent retaliation} if the licensee sues alleging the work infringes a patent. &
+Preserve \texttt{NOTICE} files in firmware manifests; clear defensive patent litigation against upstream \gls{ros} contributors. \\
+\midrule
+\textbf{MIT / BSD-3-Clause} &
+Utilities ($\mathcal{S}$) / Drivers ($\mathcal{H}$); permissive &
+Minimal copyleft exposure; BSD-3-Clause bars using the licensor's name or university brand for commercial endorsement without written consent. &
+Generate automated Software Bills of Materials (SBOMs) to retain attributions and strip university branding from marketing. \\
+\midrule
+\textbf{GPLv3 / AGPLv3} \newline (\gls{gpl} family) &
+Control loops ($\mathcal{S}$) / Cloud APIs ($\mathcal{B}$); strong \gls{copyleft} &
+Static or tight dynamic linking of GPLv3 libraries inside proprietary controllers risks mandatory source disclosure upon hardware sale; AGPLv3 extends this trigger to \emph{network interaction} via cloud teleoperation APIs. &
+Quarantine GPLv3/AGPLv3 code outside proprietary binaries; communicate via loosely coupled DDS topics or IPC, or replace with Apache-2.0 libraries. \\
+\midrule
+\textbf{LGPLv3} &
+Shared libraries ($\mathcal{S}$); weak copyleft &
+Permits proprietary dynamic linking without disclosing application code only if end-users can relink or replace the LGPLv3 library---often thwarted by signed, locked embedded actuators. &
+Use dynamic linking with user-relinkable object files where feasible; otherwise avoid in cryptographically locked MCUs. \\
+\midrule
+\textbf{CC-BY / CC-BY-SA / CC-BY-NC} &
+Training \& evaluation corpora ($\mathcal{D}$); attribution / share-alike / non-commercial &
+CC-BY-SA imposes share-alike duties on dataset adaptations; CC-BY-NC prohibits commercial model training or commercial deployment, tainting mixed academic corpora. &
+Segregate CC-BY-NC corpora strictly from commercial training pipelines \parencite{kretschmer2024lifecycle}; verify licence compatibility pre-ingestion. \\
+\midrule
+\textbf{Behavioral Use / OpenRAIL} \parencite{contractor2022behavioral} &
+Foundation weights ($\mathcal{M}$) / \gls{vla} checkpoints; use-based restrictions &
+Condition permissions on banning enumerated harmful uses (e.g., surveillance, lethal targeting) with downstream flow-down clauses; non-OSI-compliant and potentially incompatible with permissive \gls{oss} \parencite{contractor2022behavioral}. &
+Audit customer deployments against OpenRAIL Schedule~A restrictions before commercialising fine-tuned weights; align EULA acceptable-use terms. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Two systemic issues demand board-level oversight. First, under strong \gls{copyleft}, derivative-work boundaries track software coupling \parencite{bently2022ip}: statically linking a GPLv3 planner into a monolithic C++ torque loop taints the binary upon robot distribution, whereas ROS~2's distributed Data Distribution Service (DDS) architecture isolates independent processes across serialised topics \parencite{macenski2022ros2}, mitigating propagation provided shared memory and header dependencies are audited. Second, as \textcite{colonna2025opensource} demonstrates regarding the EU Cyber Resilience Act (CRA) and revised Product Liability Directive (PLD), upstream open-source warranty disclaimers no longer shield robotics manufacturers exporting commercial ``products with digital elements'' into Europe. Manufacturers bear strict defective-software liability, vulnerability-patching duties, and SBOM compliance obligations across every third-party \gls{oss} dependency \parencite{colonna2025opensource}.
+
+% ==============================================================================
+\section{Essential Contractual Instruments for AI-Robotics Founders}\label{sec:contract-instruments}
+% ==============================================================================
+
+Statutory defaults and licence hygiene must be reinforced by executed UK legal agreements across every link in the \gls{chain_of_title}. \Cref{tab:contract-instruments} synthesises the six essential contracts required prior to patent filing, commercial pilots, or institutional investment.
+
+\begin{table}[htbp]
+\centering
+\caption{Six Core United Kingdom Contractual Instruments for AI-Robotics Ventures.}
+\label{tab:contract-instruments}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.24}
+\begin{tabularx}{\textwidth}{@{}L{2.8cm} L{2.8cm} L{3.5cm} Y@{}}
+\toprule
+\textbf{Contractual Instrument} & \textbf{Counterparty \& Trigger} & \textbf{Governing UK Statutory / Case Hook} & \textbf{Essential Operative Clauses} \\
+\midrule
+\textbf{1. Deed of IP Assignment} &
+Pre-incorporation founders, spin-outs, or departing contributors; executed as a deed. &
+\gls{cdpa} \sectionsref{90(3), 222(3)}; \statute{Patents Act 1977} \sectionref{30(6), (6A)} (\statute{SI~2004/2357}); \statute{SI~1997/3032} reg.\,23. &
+Unconditional present assignment of existing IP across enumerated repositories ($\mathcal{H}, \mathcal{S}, \mathcal{M}, \mathcal{D}$); moral-rights waiver; power of attorney for UKIPO recordals. \\
+\midrule
+\textbf{2. Founder / Employee Service Agreement} &
+Executive founders and salaried engineers; signed before start date. &
+\gls{cdpa} \sectionref{11(2)}; \statute{Patents Act 1977} \sectionsref{39(1), 42(2)}; \case{LIFFE v Pinkava} \parencite{ewca2007_liffe}; \case{Shanks v Unilever} \parencite{uksc2019_shanks}. &
+Updated R\&D duties reflecting actual remit; employer IP confirmation within \sectionsref{11(2), 39(1)}; \sectionref{42(2)} notice; confidentiality, restrictive covenants, and invention disclosure. \\
+\midrule
+\textbf{3. Contractor Consultancy Agreement} &
+External CAD, firmware, annotation, or ML freelancers; signed \emph{before} work begins. &
+\case{Robin Ray v Classic FM} \parencite{ewhc1998_robinray}; \gls{cdpa} \sectionsref{90(3), 91(1), 215}; \statute{Patents Act 1977} \sectionref{30(6)}. &
+Present assignment of existing and \emph{future} copyright (\sectionref{91(1)}) and design rights; obligation to assign inventions; waiver of \glspl{moral_rights}; AI/OSS hygiene warranties and title indemnity. \\
+\midrule
+\textbf{4. Mutual / One-Way \gls{nda}} &
+Hardware suppliers, pilot sites, and partners; prior to disclosure. &
+\statute{Patents Act 1977} \sectionref{2(2)} (novelty); \statute{SI~2018/597} reg.\,2 (\glspl{trade_secret}). &
+Definition covering model weights ($\mathcal{M}$), reward functions, and telemetry ($\mathcal{D}$); purpose limitation; ban on reverse engineering and unredacted uploads to external cloud LLMs. \\
+\midrule
+\textbf{5. Contributor Licence Agreement (\gls{cla})} &
+External community contributors to company-led \gls{oss} repositories. &
+\gls{cdpa} \sectionref{90}; \statute{Patents Act 1977} \sectionref{30}; Apache-2.0 compatibility \parencite{macenski2022ros2}. &
+Perpetual copyright and patent licence (or assignment) enabling dual-licensing; originality warranty; confirmation of external employer clearance. \\
+\midrule
+\textbf{6. Commercial Robot \& API EULA} &
+Enterprise customers deploying physical robots, SDKs, or cloud APIs. &
+\gls{cdpa} \sectionsref{16, 50A--50C}; \statute{SI~2018/597}; EU CRA/PLD alignment \parencite{colonna2025opensource}. &
+Hardware sale split from limited firmware/API licence; site telemetry vs.\ fleet-model ownership; ban on weight extraction or distillation; OpenRAIL-aligned acceptable-use and safety terms. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Two operational refinements complete this contractual suite. First, executing pre-incorporation founder transfers as a deed---rather than a simple bilateral contract---eliminates challenges over the adequacy of past consideration when vesting earlier prototypes into a newly formed company \parencite{bently2022ip}. Second, embedding explicit \emph{AI-hygiene covenants} inside both Consultancy Agreements and NDAs protects the venture's two most fragile asset classes: contractors must disclose any reliance on generative coding tools or public foundation models so the company can verify human \gls{originality} under \case{THJ v Sheridan} \parencite{ewca2023_thj}, while NDA recipients must be barred from pasting unpublished CAD specifications, reward functions, or patent drafts into external cloud LLM interfaces lacking zero-data-retention guarantees, preventing accidental patent novelty destruction under \statute{Patents Act 1977} \sectionref{2(2)} and preserving ``reasonable steps'' secrecy under \statute{SI~2018/597} reg.\,2 \parencite{pa1977,si2018_597}. With legal title, contractual instruments, and open-source governance secured, Chapter~6 turns to how technical founders can acquire and verify this legal competence through grounded AI-assisted pedagogy.

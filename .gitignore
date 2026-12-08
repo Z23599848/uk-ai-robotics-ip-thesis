@@ -1,0 +1,43 @@
+# LaTeX auxiliary and intermediate build artifacts
+*.aux
+*.bbl
+*.bcf
+*.blg
+*.fdb_latexmk
+*.fls
+*.glg
+*.glo
+*.gls
+*.ist
+*.lof
+*.log
+*.lot
+*.out
+*.run.xml
+*.toc
+*.acn
+*.acr
+*.alg
+*.synctex.gz
+*.nav
+*.snm
+*.vrb
+*.dvi
+*.ps
+*.idx
+*.ilg
+*.ind
+*.xdy
+*.loe
+*.lol
+
+# Root build output (committed binary lives in dist/)
+/main.pdf
+
+# OS / IDE metadata
+.DS_Store
+Thumbs.db
+.vscode/
+*.swp
+*~
+__pycache__/

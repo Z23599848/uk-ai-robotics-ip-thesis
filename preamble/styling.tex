@@ -1,0 +1,157 @@
+% ==============================================================================
+% preamble/styling.tex
+% Academic typography, colour palette, and semantic callout environments
+% ==============================================================================
+
+% Academic Colour Palette
+\definecolor{oxfordblue}{HTML}{0F2C59}
+\definecolor{slateaccent}{HTML}{2B4C7E}
+\definecolor{warmgold}{HTML}{B07D2B}
+\definecolor{softbg}{HTML}{F4F6F9}
+\definecolor{alertred}{HTML}{8E1B24}
+\definecolor{alertbg}{HTML}{FDF3F4}
+\definecolor{safeemerald}{HTML}{1B5E43}
+\definecolor{safebg}{HTML}{F1F8F5}
+\definecolor{goldbg}{HTML}{FBF7EE}
+\definecolor{bordergrey}{HTML}{CBD5E1}
+
+% Paragraph and list spacing
+\setlength{\parskip}{0.45em}
+\setlength{\parindent}{0pt}
+\setlist{topsep=4pt,itemsep=3pt,parsep=0pt}
+
+% Caption styling
+\captionsetup{
+  font=small,
+  labelfont={bf,color=oxfordblue},
+  textfont={it},
+  margin=8pt
+}
+
+% Header & Footer styling
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{slateaccent}\nouppercase{\leftmark}}
+\fancyhead[R]{\small\color{slateaccent}\textit{UK IP Law for AI Robotics}}
+\fancyfoot[C]{\small\color{oxfordblue}\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0pt}
+
+\fancypagestyle{plain}{
+  \fancyhf{}
+  \fancyfoot[C]{\small\color{oxfordblue}\thepage}
+  \renewcommand{\headrulewidth}{0pt}
+}
+
+% Chapter & Section Title Styling
+\titleformat{\chapter}[display]
+  {\normalfont\huge\bfseries\color{oxfordblue}}
+  {\filleft\Large\color{warmgold}\MakeUppercase{\chaptertitlename}\ \thechapter}
+  {1ex}
+  {\titlerule[1.2pt]\vspace{1ex}\filright}
+  [\vspace{1ex}\titlerule]
+
+\titlespacing*{\chapter}{0pt}{-15pt}{22pt}
+
+\titleformat{\section}
+  {\normalfont\Large\bfseries\color{oxfordblue}}
+  {\thesection}{0.8em}{}
+
+\titleformat{\subsection}
+  {\normalfont\large\bfseries\color{slateaccent}}
+  {\thesubsection}{0.8em}{}
+
+\titleformat{\subsubsection}
+  {\normalfont\normalsize\bfseries\itshape\color{slateaccent}}
+  {\thesubsubsection}{0.8em}{}
+
+% Formal Theorem / Proposition environments for technical-legal models
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}[chapter]
+\newtheorem{proposition}{Proposition}[chapter]
+\newtheorem{protocol}{Protocol}[chapter]
+
+% Semantic tcolorbox Environments
+\tcbset{
+  thesisbox/.style={
+    enhanced,
+    breakable,
+    arc=2pt,
+    boxrule=0.8pt,
+    left=10pt,
+    right=10pt,
+    top=8pt,
+    bottom=8pt,
+    before skip=10pt,
+    after skip=10pt,
+    fonttitle=\bfseries\sffamily
+  }
+}
+
+% 1. Statutory & Judicial Rule Box
+\newtcolorbox{legalrule}[2][]{
+  thesisbox,
+  colback=softbg,
+  colframe=oxfordblue,
+  coltitle=white,
+  title={Statutory \& Judicial Principle: #2},
+  #1
+}
+
+% 2. Landmark UK Case Brief Box
+\newtcolorbox{casestudy}[2][]{
+  thesisbox,
+  colback=goldbg,
+  colframe=warmgold,
+  coltitle=white,
+  title={Case Analysis: #2},
+  #1
+}
+
+% 3. Ownership Trap / Legal Risk / Novelty-Destruction Warning Box
+\newtcolorbox{cautionbox}[2][]{
+  thesisbox,
+  colback=alertbg,
+  colframe=alertred,
+  coltitle=white,
+  title={Critical Risk \& Ownership Trap: #2},
+  #1
+}
+
+% 4. Verified AI Legal Learning Prompt / Protocol Box
+\newtcolorbox{aipromptbox}[2][]{
+  thesisbox,
+  colback=safebg,
+  colframe=safeemerald,
+  coltitle=white,
+  title={AI Legal Pedagogy Protocol: #2},
+  #1
+}
+
+% 5. Chapter Learning Objectives & Key Concepts Box
+\newtcolorbox{learningobjectives}[1][]{
+  thesisbox,
+  colback=softbg,
+  colframe=slateaccent,
+  coltitle=white,
+  title={Chapter Learning Objectives \& Controlled Keywords},
+  #1
+}
+
+% Listings style for JSON / Prompt / Config / Contract snippets
+\lstset{
+  basicstyle=\ttfamily\small,
+  backgroundcolor=\color{softbg},
+  frame=single,
+  rulecolor=\color{bordergrey},
+  breaklines=true,
+  breakatwhitespace=true,
+  columns=fullflexible,
+  keepspaces=true,
+  showstringspaces=false,
+  tabsize=2
+}
+
+% URL line-breaking inside bibliography and footnotes
+\Urlmuskip=0mu plus 1mu
+\def\UrlBreaks{\do\/\do-\do\_\do\.\do\=\do\?\do\&}

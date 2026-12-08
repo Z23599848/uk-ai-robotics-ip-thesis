@@ -1,0 +1,241 @@
+% ==============================================================================
+% chapters/ch02_ai_robotics_technical_architecture.tex
+% Chapter 2: Technical Architecture of AI Robotics and Asset Decomposition
+% ==============================================================================
+
+\chapter{Technical Architecture of AI Robotics and Asset Decomposition}\label{chap:architecture}
+
+\begin{learningobjectives}
+Upon completing this chapter, the reader will be able to:
+\begin{enumerate}
+  \item Decompose any \gls{embodied_ai} system into the formal five-layer architectural tuple $\robottuple$ separating physical mechatronics, deterministic middleware, learned neural models, training data pipelines, and runtime behaviours.
+  \item Map the concrete engineering artefacts generated across each layer of the robotics stack to their governing United Kingdom statutory subject-matter categories, statutory exclusions, and evidential thresholds.
+  \item Identify the critical R\&D lifecycle junctures at which premature disclosure, public repository uploads, or unredacted cloud prompting trigger irreversible \gls{novelty_destruction} or forfeiture of \gls{trade_secret} protection.
+  \item Translate technical engineering descriptors into legally precise statutory categories without conflating unprotectable mathematical abstractions, functional hardware shapes, and copyrightable expression.
+\end{enumerate}
+
+\medskip
+\noindent\textbf{Controlled Keywords (Robotics \& AI):} \gls{embodied_ai}; mechatronics; kinematics; \gls{ros}; DDS middleware; \gls{rtos}; \gls{slam}; \gls{sim2real}; teleoperation; \gls{vla} actuation; \glspl{ann}; \gls{model_weights}; checkpoints; reinforcement learning reward functions; \gls{domain_randomisation}; \gls{tdm}.
+\end{learningobjectives}
+
+Legal analysis of intelligent robotics routinely founders on an initial category error: treating a cyber-physical robot as either a monolithic mechanical product or an undifferentiated software application. As \textcite{calo2015robotics} and \textcite{pagallo2013laws} observe in foundational cyberlaw scholarship, robotics differs qualitatively from disembodied computing because algorithmic inference is coupled directly to sensors, actuators, and physical kinematics operating within unstructured, dynamic environments. In United Kingdom intellectual property law, no unified statutory regime governs an entire robotic platform. Instead, protection fragments across patents, registered and unregistered designs, semiconductor topographies, literary and artistic copyright, \emph{sui generis} database rights, trade marks, and confidential information \parencite{bently2022ip,aplin2021ip}. Before an engineer, spin-out founder, or legal researcher can verify title, diagnose third-party infringement exposure, or structure commercialisation licences, the technical system must be decomposed into discrete, legally legible asset classes.
+
+% ==============================================================================
+\section{Formalising the Embodied AI-Robotics Artefact}\label{sec:robotics-tuple}
+% ==============================================================================
+
+Contemporary autonomous robots—spanning warehouse mobile manipulators, surgical platforms, and bimanual humanoid prototypes—are composite engineering systems assembled from heterogeneous hardware, firmware, and machine learning toolchains. As \textcite{kretschmer2024lifecycle} demonstrate in relation to machine learning lifecycles, intellectual property rights do not attach to an abstract ``AI system'' at rest; they attach—or fail to attach—to specific, identifiable artefacts generated across successive stages of data curation, model training, software integration, and physical deployment. Extending that lifecycle methodology to cyber-physical engineering, this monograph formalises any \gls{embodied_ai} platform as a five-element ordered tuple.
+
+\begin{definition}[AI-Robotics System Tuple]\label{def:robotics-tuple}
+An embodied \gls{ai}-robotics artefact $\mathcal{R}$ is formally represented as the five-tuple
+\begin{equation}\label{eq:robot-tuple}
+  \robottuple,
+\end{equation}
+where each component denotes a distinct engineering subsystem and corresponding intellectual property boundary:
+\begin{enumerate}[label=(\alph*)]
+  \item $\mathcal{H}$ (\textbf{Hardware and Mechatronics}) comprises physical actuators, harmonic or planetary transmissions, rigid and compliant structural chassis, tactile and force-torque sensors, multi-layer printed circuit boards (PCBs), and custom silicon such as application-specific integrated circuits (ASICs) or field-programmable gate arrays (FPGAs);
+  \item $\mathcal{S}$ (\textbf{Embedded Firmware and Middleware}) comprises deterministic \gls{rtos} control loops, hardware abstraction drivers, FPGA bitstreams, \gls{ros} computational nodes, Data Distribution Service (DDS) transport configurations, and kinematic description graphs;
+  \item $\mathcal{M}$ (\textbf{AI Models, Weights, and Policies}) comprises neural network topologies, \gls{vla} policies, reinforcement learning (RL) reward functions and critic networks, training hyperparameters, intermediate checkpoints, and quantised \gls{model_weights};
+  \item $\mathcal{D}$ (\textbf{Datasets and Sim-to-Real Pipelines}) comprises human teleoperation demonstrations, multi-embodiment robotics corpora, synthetic physics scenes, \gls{sim2real} domain-randomisation generators, and post-deployment fleet telemetry; and
+  \item $\mathcal{B}$ (\textbf{Runtime Behaviours, HRI, Prompts, and Brand}) comprises closed-loop physical trajectories, human-robot interaction (HRI) graphical user interfaces, natural-language system prompts and behavioural personas, industrial product aesthetics, and registered or unregistered brand signifiers.
+\end{enumerate}
+\end{definition}
+
+The architectural interdependence of these five subsystems—and their horizontal alignment with United Kingdom intellectual property regimes—is depicted in \cref{fig:robotics-ip-stack}. Rather than operating as isolated silos, layers $\mathcal{H}$ through $\mathcal{B}$ exhibit tight vertical coupling across both inference time and development time. At inference time, raw electrical signals transduced by physical force-torque sensors and stereo cameras in $\mathcal{H}$ pass through deterministic hardware-abstraction drivers and \gls{rtos} schedulers in $\mathcal{S}$ to feed multimodal neural inference in $\mathcal{M}$, emitting joint-velocity setpoints that actuate physical work-cell motions and operator telemetry in $\mathcal{B}$. At development time, those same runtime interactions generate closed-loop operational logs that flow back into $\mathcal{D}$ to refine physics simulators and fine-tune subsequent generations of $\mathcal{M}$ \parencite{kretschmer2024lifecycle}.
+
+\input{figures/fig_robotics_ip_stack}
+
+\Cref{fig:robotics-ip-stack} reveals three structural tensions that motivate the doctrinal investigation in Chapters~3 to~5. First, commercial value does not correlate monotonically with statutory exclusivity across the vertical stack. A robotics venture's principal competitive moat frequently resides in Layer~3 ($\mathcal{M}$) and Layer~4 ($\mathcal{D}$)—specifically its fine-tuned \gls{model_weights}, engineered RL reward formulations, and curated teleoperation corpora—yet these layers receive fragile or heavily qualified protection under the \gls{cdpa} \parencite{cdpa1988} and the Copyright and Rights in Databases Regulations 1997 \parencite{si1997_3032}. Consequently, commercial protection of $\mathcal{M}$ and $\mathcal{D}$ depends acutely on disciplined \gls{trade_secret} governance \parencite{si2018_597,sandeen2022trade} rather than automatic copyright exclusivity.
+
+Second, adjacent engineering artefacts within the very same layer frequently fall into mutually exclusive statutory pigeonholes. Within Layer~1 ($\mathcal{H}$), a non-functional sculpted manipulator housing may qualify for registered design protection under the \gls{rda} \parencite{rda1949}, whereas an interlocking gearbox flange is statutorily barred from design protection under the ``must-fit'' exclusions of \sectionref{1C(2)} of the \gls{rda} and \sectionref{213(3)(b)(i)} of the \gls{cdpa}, leaving patenting under the Patents Act 1977 \parencite{pa1977} as the sole viable statutory monopoly. Similarly, within Layer~2 ($\mathcal{S}$), expressive C++ node implementations attract literary copyright under \sectionref{3(1)(b)} of the \gls{cdpa}, whereas the underlying DDS message schemas and kinematic file formats remain unprotectable ideas \parencite{ewca2013_sas}.
+
+Third, as the cross-cutting foundation bar at the base of \cref{fig:robotics-ip-stack} underscores, substantive subsistence is commercially valueless without an unbroken chain of title. Statutory employee vesting, written contractor assignments, open-source licence compliance, and the strict human-inventor rule confirmed by the Supreme Court in \textcite{uksc2023_thaler} operate orthogonally across all five layers. A single defect—such as an undocumented external contractor writing firmware in $\mathcal{S}$ or an unverified open-source weight checkpoint merged into $\mathcal{M}$—can encumber the entire platform $\mathcal{R}$.
+
+% ==============================================================================
+\section{Five-Layer Technical Anatomy}\label{sec:five-layer-anatomy}
+% ==============================================================================
+
+To establish a rigorous analytical bridge between engineering practice and legal doctrine, each subsystem of $\robottuple$ must be unpacked at the level of concrete technical artefacts and mapped directly to governing United Kingdom statutes and appellate jurisprudence.
+
+\subsection{Layer 1 ($\mathcal{H}$): Mechatronics, Kinematics, Custom Actuators, and Silicon Hardware}\label{subsec:layer1-hardware}
+
+At the foundation of any embodied system sits physical mechatronic and electronic engineering. Dexterous manipulators, mobile bases, and legged platforms rely on high-torque-density quasi-direct-drive actuators, custom strain-wave or cycloidal gearboxes, cable-driven tendon transmissions, multi-axis force-torque load cells, and optical or capacitive tactile skins. Electronic integration binds these electro-mechanical assemblies through multi-layer rigid-flex PCBs, power-distribution backplanes, safety-rated emergency-stop relays, and dedicated edge-compute boards incorporating custom ASICs or latency-hardened FPGAs. Kinematic geometry—link lengths, joint offsets, bearing housings, and end-effector geometries—is authored initially as parametric Computer-Aided Design (CAD) assemblies (\kw{.step} or \kw{.iges} files) before CNC machining, injection moulding, or PCB fabrication.
+
+Under United Kingdom law, Layer~1 engages four distinct statutory regimes \parencite{bently2022ip}. First, functional mechanical and electro-mechanical inventions—such as a novel backlash-free tendon routing mechanism, a compliant pneumatic gripper, or a thermally compensated actuator stator—are protectable by patent under \sectionsref{1--4} of the Patents Act 1977 \parencite{pa1977}, provided they satisfy absolute novelty, \gls{inventive_step}, and industrial applicability prior to public disclosure. Second, external visual appearance is governed by the \gls{rda} \parencite{rda1949}, which protects the lines, contours, colours, shape, texture, or ornamentation of a product possessing novelty and individual character (\sectionsref{1(2), 1B}), while excluding features dictated solely by technical function (\sectionref{1C(1)}) or mechanical interconnection (\sectionref{1C(2)}).
+
+Third, three-dimensional functional shapes that are original and not commonplace automatically attract \gls{udr} under Part~III of the \gls{cdpa} (\sectionref{213(1)--(2)}), lasting up to fifteen years from first recording or ten years from first marketing. Crucially, however, \sectionref{213(3)} carves out four sweeping exclusions: methods or principles of construction (\sectionref{213(3)(a)}), ``must-fit'' interface geometries enabling connection to another article (\sectionref{213(3)(b)(i)}), ``must-match'' replacement features dependent on the appearance of a larger host article (\sectionref{213(3)(b)(ii)}), and surface decoration (\sectionref{213(3)(c)}). Furthermore, engineers frequently misapprehend the legal reach of CAD files: although a parametric CAD drawing or PCB schematic attracts artistic or literary copyright on paper, \sectionref{51} of the \gls{cdpa} establishes that making a physical functional article to a design recorded in a design document does not infringe copyright in that document unless the design is for an artistic work or typeface \parencite{bently2022ip,aplin2021ip}. Functional hardware cloning must therefore be policed through patents or \gls{udr}, not CAD copyright. Fourth, custom chip layouts etched into robot vision or motor-control silicon are governed by the Design Right (Semiconductor Topographies) Regulations 1989 \parencite{si1989_1100}, which modify Part~III of the \gls{cdpa} to confer a specialised topography right lasting ten years from first commercial exploitation or fifteen years from creation (regs.~2 and~6).
+
+\subsection{Layer 2 ($\mathcal{S}$): Real-Time Operating Systems, ROS~2 Nodes, DDS Middleware, and Control Loops}\label{subsec:layer2-software}
+
+Layer~2 bridges physical silicon and adaptive intelligence through deterministic systems software. Low-level motor commutation, field-oriented current control, impedance regulation, and hardware safety watchdogs execute on a hard \gls{rtos} or bare-metal microcontroller over deterministic fieldbuses such as EtherCAT or CAN-FD at loop frequencies between 1\,kHz and 4\,kHz. Above the real-time kernel, most commercial and research robotics stacks are orchestrated using \gls{ros} \parencite{macenski2022ros2}. As \textcite{macenski2022ros2} explain, \gls{ros} replaces the single-point-of-failure master of its predecessor with a distributed computational graph of modular nodes communicating over standard Data Distribution Service (DDS) middleware, exposing configurable quality-of-service policies for discovery, deadline reliability, and lifecycle state transitions. Within this middleware fabric, engineers author C++ and Python control nodes, \gls{slam} state-estimation pipelines, inverse-kinematics solvers, and declarative Unified Robot Description Format (URDF) or Xacro XML files specifying link inertias, collision meshes, and joint limits.
+
+Doctrinally, source code, compiled firmware binaries, and FPGA hardware-description code (VHDL or Verilog) qualify as literary works under \sectionref{3(1)(b)} of the \gls{cdpa} \parencite{cdpa1988}, while software architecture diagrams and control-loop state charts qualify as preparatory design material under \sectionref{3(1)(c)}. Nevertheless, copyright protects expressive code structure rather than functional behaviour. Applying the Court of Appeal's landmark ruling in \textcite{ewca2013_sas}, programming languages, interface specifications, and data file formats—including standard DDS Interface Definition Language (IDL) message schemas and URDF XML tag syntaxes—fall on the unprotectable idea side of the copyright boundary \parencite{ewca2013_sas}. Consequently, a competitor may lawfully study a robot's public URDF schema or DDS topic structure and write clean-room interoperable nodes that parse identical messages without infringing copyright.
+
+Patentability in Layer~2 has been transformed by the Supreme Court's decision in \textcite{uksc2026_epai}, which overruled the four-step \emph{Aerotel} test and aligned United Kingdom law with the European Patent Office Enlarged Board of Appeal's ``any hardware'' approach. Although a ``program for a computer'' as such remains excluded under \sectionref{1(2)(c)} of the Patents Act 1977 \parencite{pa1977}, claims directed to an \gls{rtos} control loop, deterministic \gls{slam} sensor-fusion pipeline, or dynamic collision-avoidance scheduler running on physical robot hardware readily clear the initial exclusion filter and are evaluated at the \gls{inventive_step} stage by asking whether the software features deliver a non-obvious \gls{technical_contribution} to physical robot operation. Simultaneously, Layer~2 poses severe \gls{oss} governance risks because \gls{ros} workspaces routinely combine permissive packages (Apache-2.0, BSD-3-Clause) with reciprocal copyleft libraries licensed under the GNU General Public License, creating compulsory source-code disclosure triggers when compiled binaries are shipped on commercial hardware \parencite{macenski2022ros2}.
+
+\subsection{Layer 3 ($\mathcal{M}$): Neural Architectures, VLA Policies, RL Reward Functions, and Quantised Weights}\label{subsec:layer3-models}
+
+Layer~3 constitutes the learned cognitive core of embodied robotics. Rather than relying exclusively on analytically derived trajectory planners, contemporary systems deploy deep transformer policies and multimodal \gls{vla} models that map raw visual observations and natural-language task instructions directly to continuous or tokenised end-effector actions. Foundational architectures include Robotics Transformer~1 (RT-1), which tokenises images, task instructions, and robot actions for scalable real-world manipulation \parencite{brohan2023rt1}; RT-2, which co-fine-tunes web-scale vision-language foundation models on robotic trajectory corpora so that semantic internet knowledge transfers directly into physical control \parencite{zitkovich2023rt2}; and the cross-embodiment RT-X policies trained across heterogeneous manipulator morphologies \parencite{openx2024embodiment}. Parallel to imitation-learned \gls{vla} models, legged locomotion and dexterous in-hand manipulation controllers commonly employ deep reinforcement learning, in which engineers craft domain-specific reward functions, curriculum schedules, and asymmetric actor-critic networks \parencite{zhao2020simtoreal}. Training outputs freeze into intermediate checkpoints, Low-Rank Adaptation (LoRA) weight deltas, and INT8 or FP8 quantised parameter tensors serialised in \kw{.safetensors} or ONNX graphs.
+
+Layer~3 exposes the sharpest structural divergence between engineering investment and statutory protection \parencite{kretschmer2024lifecycle}. First, regarding patentability, \textcite{uksc2026_epai} held unequivocally that an \gls{ann}—irrespective of whether it is instantiated in software instructions or dedicated hardware weights—is a ``program for a computer'' within \sectionref{1(2)(c)} of the Patents Act 1977 \parencite{pa1977}. An abstract RL reward equation, generic transformer attention mechanism, or purely algorithmic training loss is therefore excluded from patentability as such. To secure valid patent claims in Layer~3, the specification must establish that the \gls{ann} interacts with physical sensors or actuators to achieve a concrete \gls{technical_contribution}—for example, suppressing actuator torque ripple, compensating for backlash under variable payload, or improving grasp stability on deformable objects—thereby satisfying \gls{inventive_step}. Moreover, where automated architecture search or generative systems assist engineers in discovering control policies, \textcite{uksc2023_thaler} confirms that only a natural person can be designated as inventor under \sectionsref{7} and \sectionref{13} of the Patents Act 1977 \parencite{pa1977}.
+
+Second, regarding copyright, the High Court in \textcite{ewhc2025_getty} analysed the technical ontology of trained \glspl{model_weights} and concluded that weights encoding statistical correlations learned across a training corpus—rather than storing compressed reproductions of training works—do not constitute ``infringing copies'' for secondary infringement under \sectionsref{22} and \sectionref{23} of the \gls{cdpa} \parencite{cdpa1988}. Conversely, raw floating-point weight matrices produced by stochastic gradient descent lack human authorial \gls{originality} as the author's own intellectual creation \parencite{ewca2023_thj,kretschmer2024lifecycle}. While the Python training script and hand-written RL reward expressions qualify as literary works under \sectionref{3(1)(b)}, copyright cannot prevent a competitor from observing the published reward formulation and re-implementing it in independent code \parencite{ewca2013_sas}. Accordingly, Layer~3's commercial defensibility depends heavily on preserving curated checkpoints, reward-shaping coefficients, and quantised \glspl{model_weights} as \glspl{trade_secret} under Regulation~2 of the Trade Secrets (Enforcement, etc.) Regulations 2018 \parencite{si2018_597} and the equitable doctrine of breach of confidence \parencite{sandeen2022trade,bently2022ip}.
+
+\subsection{Layer 4 ($\mathcal{D}$): Teleoperation Demonstrations, Sim-to-Real Corpora, and Field Telemetry}\label{subsec:layer4-data}
+
+Embodied intelligence depends on physically grounded datasets that are substantially scarcer and costlier to acquire than scraped web text. Robotics teams collect imitation-learning demonstrations via bimanual leader-follower teleoperation rigs, virtual-reality motion capture, or kinaesthetic teaching, serialising synchronised RGB-D frames, joint-angle proprioception, and wrist-wrench measurements into structured HDF5 archives or Reinforcement Learning Datasets (RLDS) shards. At ecosystem scale, collaborative benchmarks such as Open X-Embodiment aggregate over one million trajectories spanning twenty-two robot embodiments and hundreds of manipulation skills \parencite{openx2024embodiment}. Because physical data collection is slow and exposes hardware to collision damage, engineering teams supplement real trajectories with GPU-accelerated physics simulators—built on Universal Scene Description (USD) scenes—employing \gls{sim2real} pipelines and \gls{domain_randomisation} to vary surface friction, payload mass, lighting, and sensor latency stochastically \parencite{zhao2020simtoreal}. Post-deployment, commercial fleets continuously stream edge telemetry, anomaly snapshots, and human-intervention overrides back into active-learning curation loops.
+
+Under United Kingdom law, Layer~4 assets sit across three narrow and frequently misunderstood regimes \parencite{bently2022ip,aplin2021ip}. First, a curated dataset may attract copyright as a database under \sectionref{3A} of the \gls{cdpa} \parencite{cdpa1988}, but only if, by reason of the selection or arrangement of its contents, the database constitutes the author's own intellectual creation. Automated chronological telemetry streams or standardised RLDS shards dictated by ingestion schemas rarely satisfy this creative selection threshold. Second, the \gls{sui_generis_db} under Regulation~13 of the Copyright and Rights in Databases Regulations 1997 \parencite{si1997_3032} protects databases reflecting substantial investment in ``obtaining, verifying or presenting'' their contents. Crucially, however, the Grand Chamber judgment in \textcite{cjeu2004_bhb} draws an exacting distinction between \emph{creating} data and \emph{obtaining} pre-existing data: resources expended in generating new synthetic frames in a physics engine or creating new operational telemetry events do not count as qualifying investment under Regulation~13. Unless a robotics company documents substantial independent investment in verifying, cleaning, calibrating, and presenting recorded multi-sensor logs, \gls{sui_generis_db} protection may not subsist at all.
+
+Third, training models on third-party copyright video, instructional manuals, or labelled image corpora engages \gls{tdm} constraints. Section~29A of the \gls{cdpa} permits copying for computational analysis solely for \emph{non-commercial} research where the researcher enjoys lawful access \parencite{cdpa1988}. Commercial robotics developers therefore cannot rely on \sectionref{29A} and must secure express commercial licences or restrict ingestion to verified permissive corpora \parencite{kretschmer2024lifecycle}. For proprietary teleoperation archives and domain-randomised USD assets, technical access controls and contractual confidentiality under \textcite{si2018_597} remain the primary protective shield \parencite{sandeen2022trade}.
+
+\subsection{Layer 5 ($\mathcal{B}$): HRI Interfaces, Behavioural Persona, Prompts, and Trade Marks}\label{subsec:layer5-behaviour}
+
+Layer~5 encompasses the external physical, linguistic, and visual surface through which an embodied robot interacts with human operators, bystanders, and commercial buyers \parencite{calo2015robotics,pagallo2013laws}. Concrete artefacts include touch-screen and web-based fleet-monitoring GUIs, natural-language system prompts and safety-constraint wrappers governing \gls{vla} tool invocation, synthetic vocal cadences and expressive kinetic gestures, sculpted outer cowlings, and brand logos or product trade dress.
+
+Each artefact in Layer~5 engages distinct statutory criteria. For operator GUIs, diagnostic dashboards, and icon libraries, \textcite{ewca2023_thj} confirmed that post-Brexit United Kingdom copyright applies the objective test of whether the visual interface represents the author's own intellectual creation reflecting free and creative choices, superseding older ``skill, labour and judgment'' formulations \parencite{ewca2023_thj}. By contrast, runtime trajectories, autonomous inspection reports, or synthetic dialogue generated on the fly without contemporaneous human creative choices enter the contested domain of computer-generated works under \sectionsref{9(3)} and \sectionref{178} of the \gls{cdpa} \parencite{cdpa1988}, where attributing authorship to ``the person by whom the arrangements necessary for the creation of the work are undertaken'' exists in unresolved tension with European-derived \gls{originality} standards \parencite{bently2022ip}. Non-functional industrial aesthetics, GUI screen layouts, and distinctive chassis silhouettes may be registered as designs under the \gls{rda} \parencite{rda1949} (\sectionsref{1, 1B}), avoiding the technical-function exclusion in \sectionref{1C(1)} wherever visual styling exceeds mechanical necessity. Finally, product names, wake-words, and distinctive non-functional physical shapes are protectable under the Trade Marks Act 1994 \parencite{tma1994} (\sectionsref{1, 10}), subject to \sectionref{3(2)} exclusions for shapes necessary to obtain a technical result. Notably, \textcite{ewhc2025_getty} illustrates that generative models outputting recognisable third-party brand indicia or watermarks can establish trade mark infringement under \sectionref{10} even where secondary copyright claims against \glspl{model_weights} fail.
+
+% ==============================================================================
+\section{Lifecycle Asset Creation and Irreversible Leakage Map}\label{sec:lifecycle-leakage}
+% ==============================================================================
+
+Static subject-matter classification is incomplete unless paired with a temporal map showing when rights arise, overlap, or suffer permanent destruction across an active R\&D workflow \parencite{kretschmer2024lifecycle}. In contemporary robotics research and startup engineering, teams routinely release arXiv preprints, upload Hugging Face checkpoints, push commits to public \gls{ros} repositories, or paste proprietary design equations into external cloud coding assistants long before patent counsel or confidentiality audits are engaged. \Cref{tab:lifecycle-leakage} maps the six sequential stages of the AI-robotics R\&D lifecycle to their primary engineering artefacts, corresponding United Kingdom IP exposures, and irreversible leakage traps.
+
+\begin{table}[htbp]
+\centering
+\caption{AI-Robotics R\&D Lifecycle Asset Creation and Irreversible UK IP Leakage Map.}
+\label{tab:lifecycle-leakage}
+\renewcommand{\arraystretch}{1.22}
+\small
+\begin{tabularx}{\textwidth}{@{}L{2.7cm} L{3.3cm} L{4.2cm} Y@{}}
+\toprule
+\textbf{Lifecycle Stage} & \textbf{Primary Engineering Artefact} & \textbf{Primary UK IP Exposure} & \textbf{Irreversible Leakage Trap} \\
+\midrule
+\textbf{1. Ideation \& CAD} &
+Parametric CAD assemblies (\kw{.step}), actuator schematics, kinematic equations &
+Patents \parencite{pa1977}; \gls{udr} \parencite{cdpa1988}; \gls{rda} \parencite{rda1949}; \glspl{trade_secret} \parencite{si2018_597} &
+Unprotected pitch decks, external vendor RFQs without NDAs, or unredacted cloud prompts destroying \sectionref{2(2)} novelty. \\
+\midrule
+\textbf{2. Simulation \& Synthetic Data} &
+USD physics scenes, \gls{domain_randomisation} scripts, synthetic renders &
+Software copyright (\sectionref{3(1)(b)}); \gls{sui_generis_db} risk \parencite{cjeu2004_bhb}; technical-effect patents \parencite{uksc2026_epai} &
+Publishing synthetic benchmark suites online without licence clarity; misassuming \gls{sui_generis_db} covers created frames. \\
+\midrule
+\textbf{3. Collection \& Annotation} &
+Bimanual teleoperation HDF5 logs, labelled sensor streams, RLDS shards &
+Database copyright (\sectionref{3A}); \gls{sui_generis_db} \parencite{si1997_3032}; \gls{tdm} limits (\sectionref{29A}) &
+Ingesting third-party video under \sectionref{29A} non-commercial \gls{tdm} and reusing weights in commercial products; undocumented contractor logs. \\
+\midrule
+\textbf{4. Training \& Fine-Tuning} &
+RL reward code, training pipelines, LoRA adapters, \kw{.safetensors} \glspl{model_weights} &
+\glspl{trade_secret} \parencite{si2018_597}; \gls{ann} computer-program status \parencite{uksc2026_epai}; weights copy rule \parencite{ewhc2025_getty} &
+Uploading checkpoints to public hubs or leaking hyperparameters in model cards, permanently destroying \textcite{si2018_597} reg.~2 secrecy. \\
+\midrule
+\textbf{5. Deployment \& Telemetry} &
+\gls{rtos} firmware, \gls{ros} packages, fleet telemetry, edge quantised binaries &
+\gls{oss} copyleft contamination \parencite{macenski2022ros2}; \gls{udr} ``must-fit'' limits; trade marks \parencite{tma1994} &
+Distributing firmware linked to GPL libraries triggering forced source disclosure; unencrypted edge weights extracted via hardware dump. \\
+\midrule
+\textbf{6. Publication / Demo} &
+Conference papers, trade-show prototypes, YouTube demos, GitHub repositories &
+Absolute novelty bar (\sectionref{2(2)} \cite{pa1977}); registered design grace period limits; inventorship \parencite{uksc2023_thaler} &
+Disclosing enabling kinematic or control details at ICRA/CoRL or on arXiv before priority filing, causing permanent \gls{novelty_destruction}. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{cautionbox}{Premature Disclosure and Irreversible Value Destruction}
+Under \sectionref{2(2)} of the Patents Act 1977 \parencite{pa1977}, the state of the art comprises \emph{all} matter made available to the public anywhere in the world—by written or oral description, by use, or in any other way—before the patent's priority date. Unlike jurisdictions affording broad twelve-month inventor grace periods, United Kingdom patent law enforces an unforgiving absolute novelty standard, softened only by narrow six-month exceptions for breach of confidence or certified international exhibitions (\sectionref{2(4)}). Once an academic spin-out posts a robotics preprint on arXiv, exhibits an unencapsulated actuator whose internal mechanism can be inspected by a skilled observer, or pushes a \gls{ros} control node to a public repository ahead of filing, patentability in the disclosed features suffers permanent \gls{novelty_destruction}.
+
+Equally irreversible destruction governs \glspl{trade_secret}. Under Regulation~2 of the Trade Secrets (Enforcement, etc.) Regulations 2018 \parencite{si2018_597}, information forfeits protected status the moment it becomes ``generally known among, or readily accessible to, persons within the circles that normally deal with the kind of information in question'', or when its holder fails to take ``reasonable steps under the circumstances'' to preserve secrecy \parencite{sandeen2022trade}. Pasting proprietary RL reward formulations, CAD tolerances, or training hyperparameters into uncontracted public generative \gls{ai} assistants that retain prompts for model training can simultaneously extinguish trade secrecy and compromise patent novelty before a single commercial unit ships.
+\end{cautionbox}
+
+% ==============================================================================
+\section{Translating Engineering Nouns into UK Statutory Subject-Matter Categories}\label{sec:engineering-to-law}
+% ==============================================================================
+
+A central objective of this monograph is eliminating the lexical disconnect between robotics engineering teams and United Kingdom intellectual property practitioners. Engineers communicate in file extensions, middleware topologies, and tensor serialisations; statutes operate through closed subject-matter categories such as ``literary works'', ``design documents'', ``databases'', ``inventions'', and ``undisclosed information''. Misclassifying an engineering noun—for instance, assuming that artistic copyright in a multi-layer PCB Gerber file prevents a competitor from manufacturing an identically routed circuit board, or assuming that trained \glspl{model_weights} qualify as literary works—generates severe strategic errors in freedom-to-operate reviews and investor due diligence \parencite{bently2022ip,aplin2021ip}.
+
+\Cref{tab:engineering-to-law} provides a canonical translation matrix across ten concrete engineering artefacts spanning Layers~1 to~5 of $\robottuple$, identifying the governing United Kingdom statutory category, controlling legal authorities, and decisive doctrinal limits for each artefact.
+
+\begin{table}[htbp]
+\centering
+\caption{Translation of Ten Concrete AI-Robotics Engineering Artefacts into UK Statutory Subject-Matter Categories.}
+\label{tab:engineering-to-law}
+\renewcommand{\arraystretch}{1.20}
+\small
+\begin{tabularx}{\textwidth}{@{}L{3.1cm} L{3.6cm} L{3.6cm} Y@{}}
+\toprule
+\textbf{Engineering Artefact} & \textbf{Primary UK Statutory Category} & \textbf{Governing Authorities} & \textbf{Key Doctrinal Boundary} \\
+\midrule
+\textbf{1. Custom gripper CAD (\kw{.step})} &
+Design document; \gls{udr} (functional shape); Patent (if inventive mechanism) &
+\gls{cdpa} \sectionsref{51, 213}; \textcite{pa1977} \sectionsref{1--4} &
+\sectionref{51} bars using CAD copyright to stop 3D hardware manufacture; \sectionref{213(3)(b)(i)} excludes ``must-fit'' mounting interfaces. \\
+\midrule
+\textbf{2. Motor-driver PCB Gerber layout} &
+Artistic/design drawing; \gls{udr} (board configuration); Patent (circuitry) &
+\gls{cdpa} \sectionsref{4, 51, 213}; \textcite{bently2022ip} &
+Copyright covers 2D Gerber plots against direct file copying, but \sectionref{51} permits reverse-engineering physical boards unless patented or \gls{udr}-protected. \\
+\midrule
+\textbf{3. Custom vision ASIC / FPGA mask layout} &
+Semiconductor topography right (modified \gls{udr}) &
+\textcite{si1989_1100} regs.~2, 6; \gls{cdpa} Part~III &
+Protects 3D layered silicon patterns for 10 years from first commercial exploitation (or 15 years from creation); excludes underlying functional ideas. \\
+\midrule
+\textbf{4. \gls{ros} C++ kinematic node} &
+Literary work (computer program); Computer-implemented invention (CII) &
+\gls{cdpa} \sectionref{3(1)(b)}; \textcite{uksc2026_epai}; \textcite{ewca2013_sas} &
+Code expression protected by copyright; post-\emph{Emotional Perception AI}, CII patentable if hardware-coupled with \gls{technical_contribution}. \\
+\midrule
+\textbf{5. URDF / Xacro robot description file} &
+Literary work / database (if creative arrangement); Format unprotectable &
+\gls{cdpa} \sectionsref{3(1)(b), 3A}; \textcite{ewca2013_sas} &
+XML syntax and kinematic parameter measurements lack protection as unprotectable formats/facts; only non-dictated structural choices qualify. \\
+\midrule
+\textbf{6. Trained \gls{vla} \kw{.safetensors} weights} &
+\gls{trade_secret} / confidential information; \gls{ann} is a ``computer program'' &
+\textcite{si2018_597} reg.~2; \textcite{ewhc2025_getty}; \textcite{uksc2026_epai} &
+Weights are not ``infringing copies'' (\emph{Getty}) and lack human copyright; patentable only via real-world technical effect; secrecy is paramount. \\
+\midrule
+\textbf{7. RL reward function (\kw{reward.py})} &
+Literary work (source code); Mathematical method (excluded if abstract) &
+\gls{cdpa} \sectionref{3(1)(b)}; \textcite{pa1977} \sectionref{1(2)(a),(c)}; \textcite{uksc2026_epai} &
+Copyright bars verbatim copying of Python code, not clean-room re-implementation of reward mathematics; patent requires physical technical effect. \\
+\midrule
+\textbf{8. Teleoperation HDF5 episode dataset} &
+Database copyright; \gls{sui_generis_db}; Confidential information &
+\gls{cdpa} \sectionref{3A}; \textcite{si1997_3032} reg.~13; \textcite{cjeu2004_bhb} &
+\emph{BHB} excludes investment in \emph{creating} raw trajectories; protection requires substantial investment in verifying/obtaining or strict secrecy. \\
+\midrule
+\textbf{9. Domain-randomised physics scene (\kw{.usd})} &
+Literary/artistic compilation; Technical simulation rules &
+\gls{cdpa} \sectionsref{3(1)(b), 4}; \textcite{zhao2020simtoreal}; \textcite{uksc2026_epai} &
+Generated synthetic frames risk \emph{BHB} exclusion for ``created'' data; simulation methods require ``further technical effect'' for patentability. \\
+\midrule
+\textbf{10. Operator GUI \& prompt schema} &
+Artistic/literary work; Registered design (GUI); Trade mark (brand indicia) &
+\textcite{ewca2023_thj}; \gls{rda} \sectionref{1(2)}; \textcite{tma1994} \sectionref{10} &
+GUI requires intellectual creation (\emph{THJ}); functional prompt schemas face idea/expression bar (\emph{SAS}); brand indicia engage \textcite{tma1994}. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% ==============================================================================
+\section{Chapter Synthesis and Self-Assessment Exercises}\label{sec:ch2-self-check}
+% ==============================================================================
+
+This chapter has constructed the architectural and taxonomic bridge upon which the remainder of the monograph rests. By formalising any embodied robotic system as $\robottuple$, the analysis demonstrates that statutory protection across Layers~1 to~5 is neither uniform nor automatic. Physical mechatronics and silicon layouts in $\mathcal{H}$ enjoy mature patent, design, and topography regimes governed by strict novelty and functional-interconnection rules; deterministic middleware in $\mathcal{S}$ splits between copyrightable code, unprotectable interface formats, and hardware-coupled patentability following \textcite{uksc2026_epai}; learned \glspl{model_weights} in $\mathcal{M}$ and synthetic or teleoperated corpora in $\mathcal{D}$ sit in an acute statutory gap shaped by \textcite{ewhc2025_getty} and \textcite{cjeu2004_bhb}, placing decisive commercial weight on \gls{trade_secret} governance under \textcite{si2018_597}; and runtime interfaces in $\mathcal{B}$ navigate \textcite{ewca2023_thj} originality and trade mark boundaries. Chapters~3, 4, and~5 examine these copyright, patent, design, trade secret, and chain-of-title rules in full doctrinal detail.
+
+The following diagnostic exercises apply the revised cognitive taxonomy of \textcite{anderson2001taxonomy} to test mastery of architectural decomposition, statutory translation, and leakage prevention.
+
+\begin{enumerate}[label=\textbf{Exercise 2.\arabic*},leftmargin=*]
+  \item \textbf{[Remember \& Understand --- Architectural Decomposition and Statutory Channelling]} \\
+  A university spin-out develops an autonomous laboratory liquid-handling robot comprising: (i) a custom machined pipette wrist assembly recorded in a SolidWorks \kw{.step} file; (ii) a deterministic \gls{rtos} stepper-motor driver in C++; and (iii) an external moulded polycarbonate safety shroud. Classify each component within $\robottuple$, and explain why the spin-out cannot rely on artistic copyright in the SolidWorks \kw{.step} file under \sectionref{51} of the \gls{cdpa} \parencite{cdpa1988} to prevent a competitor from machining an identical pipette wrist, contrasting the availability of \gls{udr} under \sectionref{213} and registered design protection under the \gls{rda} \parencite{rda1949}.
+
+  \item \textbf{[Apply \& Analyse --- Weights, Data Creation, and Technical Contribution]} \\
+  An industrial robotics company trains a \gls{vla} policy on 200,000 internally recorded bimanual teleoperation episodes and 2,000,000 synthetic frames generated in a domain-randomised physics simulator, producing a quantised \kw{.safetensors} checkpoint deployed on a warehouse manipulator to prevent fragile parcel crushing. Using \textcite{cjeu2004_bhb}, \textcite{ewhc2025_getty}, and \textcite{uksc2026_epai}, analyse: (a) whether the synthetic physics frames qualify for \gls{sui_generis_db} protection under \textcite{si1997_3032}; (b) whether the \kw{.safetensors} weights enjoy copyright protection or risk secondary copyright liability as copies; and (c) how the manipulator control claim must be framed to satisfy the ``any hardware'' and \gls{technical_contribution} requirements under the Patents Act 1977 \parencite{pa1977}.
+
+  \item \textbf{[Evaluate \& Create --- Lifecycle Leakage Prevention Protocol]} \\
+  Two weeks before submitting a manuscript to an international robotics conference, a postdoctoral researcher proposes releasing the complete \gls{ros} control repository, RL reward function (\kw{reward.py}), and pre-trained \kw{.safetensors} weights on GitHub and Hugging Face, having already pasted portions of a novel tactile-feedback control equation into a consumer cloud coding assistant. Evaluate the specific legal hazards across \cref{tab:lifecycle-leakage} under \sectionref{2(2)} of the Patents Act 1977 \parencite{pa1977}, Regulation~2 of the Trade Secrets (Enforcement, etc.) Regulations 2018 \parencite{si2018_597}, and \textcite{uksc2023_thaler}, and design a staged pre-publication clearance gate distinguishing assets that must be patented or retained as \glspl{trade_secret} from benchmark wrappers safe for open release.
+\end{enumerate}

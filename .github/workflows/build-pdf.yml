@@ -1,0 +1,71 @@
+name: Build LaTeX PDF Report
+
+on:
+  push:
+    branches:
+      - main
+    paths-ignore:
+      - 'dist/**'
+      - 'README.md'
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-pdf:
+    name: Compile Modular LaTeX Monograph to PDF
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Compile LaTeX via latexmk (pdflatex + biber + makeglossaries)
+        uses: xu-cheng/latex-action@v3
+        with:
+          root_file: main.tex
+          args: -pdf -interaction=nonstopmode -halt-on-error -file-line-error
+          continue_on_error: false
+
+      - name: Verify compiled PDF and inspect log diagnostics
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -s main.pdf
+          mkdir -p dist
+          cp main.pdf dist/UK_AI_Robotics_IP_Report.pdf
+          ls -lh dist/UK_AI_Robotics_IP_Report.pdf
+          if command -v pdfinfo >/dev/null 2>&1; then
+            pdfinfo dist/UK_AI_Robotics_IP_Report.pdf | grep -E "Pages|File size|Title" || true
+          fi
+          echo "=== Checking main.log for undefined references/citations ==="
+          if grep -E "LaTeX Warning: (Reference|Citation).*undefined|There were undefined references|There were undefined citations" main.log; then
+            echo "ERROR: Undefined references or citations found in main.log"
+            exit 1
+          fi
+          echo "Verification passed: main.pdf compiled cleanly with zero undefined citations or references."
+
+      - name: Upload compiled PDF artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: UK_AI_Robotics_IP_Report
+          path: dist/UK_AI_Robotics_IP_Report.pdf
+          if-no-files-found: error
+
+      - name: Commit compiled PDF to repository (dist/)
+        if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
+        shell: bash
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f dist/UK_AI_Robotics_IP_Report.pdf
+          if git diff --cached --quiet; then
+            echo "No changes to dist/UK_AI_Robotics_IP_Report.pdf; skipping commit."
+          else
+            git commit -m "ci: update compiled PDF report [skip ci]"
+            git push
+          fi

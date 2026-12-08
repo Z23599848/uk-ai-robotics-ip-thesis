@@ -1,0 +1,106 @@
+% ==============================================================================
+% figures/fig_ownership_decision_tree.tex
+% "How to Make It Yours": UK IP ownership & chain-of-title decision tree
+% ==============================================================================
+\begin{figure}[htbp]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[
+  lbl/.style={font=\scriptsize\bfseries\sffamily, fill=white, inner sep=2pt},
+  branch/.style={archbox, text width=4.4cm, minimum height=2.3cm, align=left, font=\footnotesize}
+]
+
+% Root node
+\node[archbox, text width=7.2cm] (ROOT) at (0, 12.2) {%
+  \textbf{\color{oxfordblue}``How to Make It Yours'': UK Chain-of-Title Decision Tree}\\[2pt]
+  \footnotesize Classify creator legal status for each AI-robotics artefact ($\mathcal{H}, \mathcal{S}, \mathcal{M}, \mathcal{D}, \mathcal{B}$)
+};
+
+% Creator status branches
+\node[branch] (C1) at (-8.7, 8.2) {%
+  \textbf{\color{oxfordblue}1. Sole Founder}\\[2pt]
+  Vests personally upon creation. Execute pre-incorporation written assignment (CDPA s.\,90(3); PA s.\,30(6)) to vest legal title in Spin-out Co.
+};
+
+\node[branch] (C2) at (-2.9, 8.2) {%
+  \textbf{\color{oxfordblue}2. Employee}\\[2pt]
+  Vests automatically in employer if made in course of employment (CDPA s.\,11(2); PA s.\,39(1)). Audit out-of-hours side projects.
+};
+
+\node[branch] (C3) at (2.9, 8.2) {%
+  \textbf{\color{oxfordblue}3. Contractor / Freelancer}\\[2pt]
+  \textit{Robin Ray} [1998] FSR~622 trap: payment confers an implied licence only. Obtain signed written assignment under CDPA s.\,90(3).
+};
+
+\node[branch] (C4) at (8.7, 8.2) {%
+  \textbf{\color{oxfordblue}4. University / Student}\\[2pt]
+  Assess institutional IP policy \& PA s.\,39 vs.\ student non-employee status. Secure spin-out assignment \& sponsor clearance.
+};
+
+% OSS & dataset provenance gate
+\node[decision, text width=4.6cm, aspect=2.35] (OSS) at (0, 4.2) {%
+  OSS \& Dataset Licence Gate\\
+  {\normalfont\scriptsize Copyleft GPL/AGPL taint or s.\,29A non-commercial TDM breach?}
+};
+
+\node[outcomewarn, text width=4.8cm] (WARN1) at (8.2, 4.2) {%
+  \textbf{\color{alertred}Remediation Required}\\[2pt]
+  \footnotesize Quarantine copyleft dependencies, purge unlicensed corpora, or secure commercial licences.
+};
+
+% Provenance ledger
+\node[archbox, text width=8.2cm] (LEDGER) at (0, 0.5) {%
+  \textbf{\color{oxfordblue}Human Authorship \& Technical Provenance Ledger}\\[2pt]
+  \footnotesize Log human free creative choices (\textit{THJ v Sheridan} [2023] EWCA Civ~1354), named human inventor (\textit{Thaler} [2023] UKSC~49), executed s.\,90(3) deeds, and 2018 Regs trade-secret access controls.
+};
+
+% Final chain-of-title check
+\node[decision, text width=4.2cm, aspect=2.3] (VER) at (0, -2.6) {%
+  Chain of Title Complete?\\
+  {\normalfont\scriptsize Unbroken legal title across all 5 stack layers?}
+};
+
+\node[outcomewarn, text width=5.6cm] (WARN2) at (-5.6, -5.8) {%
+  \textbf{\color{alertred}Title Gap / Due-Diligence Blocker}\\[2pt]
+  \footnotesize Rectify via confirmatory IP assignment deed, perfection of equitable title, or clean-room re-engineering before disclosure or fundraising.
+};
+
+\node[outcomeok, text width=5.6cm] (OK) at (5.6, -5.8) {%
+  \textbf{\color{safeemerald}Verified UK IP Ownership}\\[2pt]
+  \footnotesize Enforceable legal title across hardware, firmware, weights, and datasets; ready for UKIPO filing, commercial licensing, and investor audit.
+};
+
+% Routing from ROOT to 4 creator branches
+\coordinate (BUS1) at (0, 10.5);
+\draw[thick, color=oxfordblue] (ROOT.south) -- (BUS1);
+\draw[thick, color=oxfordblue] (BUS1 -| C1.north) -- (BUS1 -| C4.north);
+\draw[flowarrow] (BUS1 -| C1.north) -- (C1.north);
+\draw[flowarrow] (BUS1 -| C2.north) -- (C2.north);
+\draw[flowarrow] (BUS1 -| C3.north) -- (C3.north);
+\draw[flowarrow] (BUS1 -| C4.north) -- (C4.north);
+
+% Convergence from 4 creator branches to OSS gate
+\coordinate (BUS2) at (0, 6.2);
+\draw[thick, color=oxfordblue] (C1.south) -- (BUS2 -| C1.south);
+\draw[thick, color=oxfordblue] (C2.south) -- (BUS2 -| C2.south);
+\draw[thick, color=oxfordblue] (C3.south) -- (BUS2 -| C3.south);
+\draw[thick, color=oxfordblue] (C4.south) -- (BUS2 -| C4.south);
+\draw[thick, color=oxfordblue] (BUS2 -| C1.south) -- (BUS2 -| C4.south);
+\draw[flowarrow] (BUS2) -- (OSS.north);
+
+% OSS gate branches
+\draw[noarrow] (OSS.east) -- node[lbl, above, color=alertred] {Yes (Tainted)} (WARN1.west);
+\draw[yesarrow] (OSS.south) -- node[lbl, right, color=safeemerald] {No (Clean)} (LEDGER.north);
+
+% Ledger to final verification
+\draw[flowarrow] (LEDGER.south) -- (VER.north);
+
+% Final outcomes
+\draw[noarrow] (VER.west) -| node[lbl, pos=0.24, above, color=alertred] {No (Gaps Found)} (WARN2.north);
+\draw[yesarrow] (VER.east) -| node[lbl, pos=0.24, above, color=safeemerald] {Yes (Verified)} (OK.north);
+
+\end{tikzpicture}%
+}
+\caption{United Kingdom intellectual property ownership and chain-of-title decision tree (``How to Make It Yours''), linking statutory creator rules, the \textit{Robin Ray} contractor implied-licence trap, open-source/TDM clearance, and provenance ledger verification.}
+\label{fig:ownership-decision-tree}
+\end{figure}

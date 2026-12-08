@@ -1,0 +1,50 @@
+% ==============================================================================
+% frontmatter/keywords.tex
+% Four-Pillar Controlled Keyword Taxonomy and Self-Directed Search Matrix
+% ==============================================================================
+
+\chapter*{Controlled Keyword Taxonomy}
+\addcontentsline{toc}{chapter}{Controlled Keyword Taxonomy}
+\markboth{Controlled Keyword Taxonomy}{Controlled Keyword Taxonomy}
+
+To bridge the terminological gulf between robotic systems engineering, machine learning research, and United Kingdom intellectual property doctrine, this monograph adopts a four-pillar controlled vocabulary. Engineers and legal researchers frequently fail to retrieve governing authorities because technical artefacts (such as \emph{model checkpoints} or \emph{teleoperation logs}) do not map one-to-one onto statutory categories (such as \emph{literary works} or \emph{confidential information}). \cref{tab:controlled-keyword-taxonomy} establishes the canonical descriptors used throughout the treatise and forms the lexical backbone of the \gls{giracv} legal self-education protocol.
+
+\begin{table}[htbp]
+\centering
+\caption{Four-Pillar Controlled Keyword Matrix for AI Robotics and UK Intellectual Property Law.}
+\label{tab:controlled-keyword-taxonomy}
+\renewcommand{\arraystretch}{1.28}
+\begin{tabularx}{\textwidth}{@{}L{2.8cm} Y L{4.2cm}@{}}
+\toprule
+\textbf{Taxonomic Pillar} & \textbf{Controlled Keywords \& Canonical Descriptors} & \textbf{Primary Doctrinal \& Technical Scope} \\
+\midrule
+\textbf{1. Robotics} &
+embodied AI; mechatronics; kinematics; ROS~2; DDS middleware; RTOS; SLAM; sim-to-real; teleoperation; VLA actuation &
+Physical hardware ($\mathcal{H}$), real-time deterministic software ($\mathcal{S}$), sensorimotor control loops, and closed-loop physical actuation ($\mathcal{B}$). \\
+\midrule
+\textbf{2. Artificial Intelligence} &
+artificial neural networks; model weights; checkpoints; RL reward functions; foundation models; fine-tuning; TDM; memorisation; RAG; hallucination &
+Learned parameter architectures ($\mathcal{M}$), training and simulation data pipelines ($\mathcal{D}$), and epistemic boundaries of generative legal reasoning. \\
+\midrule
+\textbf{3. Intellectual Property} &
+copyright originality; computer-generated works; patentability; inventive step; technical contribution; registered/unregistered design; \emph{sui generis} database right; trade secrets; breach of confidence; copyleft/OSS &
+Substantive subsistence criteria, exclusion thresholds, proprietary vs.\ reciprocal licensing regimes, and layered asset protection across the stack. \\
+\midrule
+\textbf{4. United Kingdom Law} &
+CDPA 1988; Patents Act 1977; Data (Use and Access) Act 2025; \emph{Emotional Perception AI} [2026] UKSC~3; \emph{Getty Images v Stability AI} [2025] EWHC~2863 (Ch); \emph{Thaler} [2023] UKSC~49; \emph{THJ v Sheridan} [2023] EWCA Civ~1354; \emph{Robin Ray} [1998] FSR~622; Legal Services Act 2007; CIPA/IPReg/SRA &
+Binding UK statutory provisions, appellate precedent, jurisdictional boundaries, and regulated professional escalation gates. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section*{Cross-Pillar Mapping for Self-Directed Legal Search}
+
+For self-directed legal search and structured prompting, no keyword pillar should be queried in isolation. Effective legal-technical retrieval requires \emph{combinatorial triangulation}—pairing at least one technical descriptor from Pillars~1 and~2 with a doctrinal concept from Pillar~3 and a jurisdictionally anchored authority from Pillar~4:
+
+\begin{itemize}
+  \item \textbf{Architecture-to-Statute Mapping (Chapters~1--2):} Pillar~1 and Pillar~2 terms decompose any embodied system into the formal five-layer tuple $\robottuple$, establishing where physical hardware ($\mathcal{H}$) interfaces with deterministic middleware ($\mathcal{S}$), learned policies ($\mathcal{M}$), curated datasets ($\mathcal{D}$), and runtime behaviours ($\mathcal{B}$).
+  \item \textbf{Copyright, Data, and Weight Subsistence (Chapter~3):} Pairing \emph{model weights}, \emph{memorisation}, and \emph{TDM} (Pillar~2) with \emph{copyright originality} and \emph{computer-generated works} (Pillar~3) directs the learner immediately to CDPA~1988 \sectionsref{3, 9(3), 29A, 178}, the reporting framework of the Data (Use and Access) Act 2025 (\sectionsref{135--137}), \case{THJ v Sheridan} [2023] EWCA Civ~1354, and \case{Getty Images v Stability AI} [2025] EWHC~2863 (Ch).
+  \item \textbf{Patentability and Technical Protection (Chapter~4):} Pairing \emph{VLA actuation}, \emph{SLAM}, and \emph{sim-to-real} (Pillar~1) with \emph{technical contribution} and \emph{inventive step} (Pillar~3) anchors searches to Patents Act 1977 \sectionsref{1--3, 7, 13}, \case{Thaler} [2023] UKSC~49, and the Supreme Court's post-\case{Aerotel} alignment with EPO~G~1/19 in \case{Emotional Perception AI} [2026] UKSC~3, alongside design rights and trade secrets for non-patentable layers.
+  \item \textbf{Chain of Title and Open-Source Governance (Chapter~5):} Pairing \emph{ROS~2}, \emph{DDS middleware}, and \emph{fine-tuning} (Pillars~1--2) with \emph{copyleft/OSS} (Pillar~3) and CDPA~1988 \sectionsref{11(2), 90(3)} and \case{Robin Ray} [1998] FSR~622 (Pillar~4) surfaces contractor ownership traps, university spin-out assignments, and viral licence contamination.
+  \item \textbf{Pedagogical Safeguards and Audit Execution (Chapters~6--7 \& Appendices~A--C):} Pairing \emph{RAG} and \emph{hallucination} (Pillar~2) with the Legal Services Act 2007 and CIPA/IPReg/SRA boundaries (Pillar~4) operationalises the \gls{giracv} verification cycle, ensuring that AI-assisted self-education reinforces—rather than substitutes for—primary-source legal verification and regulated professional counsel.
+\end{itemize}

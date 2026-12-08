@@ -1,0 +1,76 @@
+% ==============================================================================
+% figures/fig_ai_legal_learning_loop.tex
+% G-IRAC-V safe AI-assisted UK legal self-education and verification loop
+% ==============================================================================
+\begin{figure}[htbp]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[
+  lbl/.style={font=\scriptsize\bfseries\sffamily, fill=white, inner sep=2pt},
+  stage/.style={archbox, text width=4.9cm, minimum height=2.2cm, align=left, font=\footnotesize}
+]
+
+% Top row (left to right)
+\node[stage] (S1) at (-7.4, 6.4) {%
+  \textbf{\color{oxfordblue}Stage 1: Redaction \& Novelty Gate}\\[2pt]
+  Strip unreleased invention disclosures (PA 1977 s.\,2(2)), proprietary weights, client identifiers, and UK GDPR personal data before prompting.
+};
+
+\node[stage] (S2) at (0.0, 6.4) {%
+  \textbf{\color{oxfordblue}Stage 2: Grounded UK Context Prompt}\\[2pt]
+  Anchor jurisdiction to England \& Wales / UK; supply controlled keywords, statutory anchors, and binding UK precedent; prohibit US/EU conflation.
+};
+
+\node[stage] (S3) at (7.4, 6.4) {%
+  \textbf{\color{oxfordblue}Stage 3: Socratic IRAC Analysis}\\[2pt]
+  Generate structured Issue, Rule, Application, and Conclusion analysis with explicit uncertainty flags and counter-argument probing.
+};
+
+% Central pedagogical hub
+\node[ipbadge, text width=5.6cm, align=center] (HUB) at (0.0, 3.2) {%
+  \textbf{\color{warmgold}G-IRAC-V Epistemic Governance Core}\\[2pt]
+  \footnotesize Constructive alignment for engineering self-education: AI models serve as Socratic structuring aids, never as authoritative legal sources or counsel.
+};
+
+% Bottom row (right to left)
+\node[stage] (S4) at (7.4, -0.2) {%
+  \textbf{\color{oxfordblue}Stage 4: Primary-Source Verification}\\[2pt]
+  Verify every statute and case verbatim against \texttt{legislation.gov.uk}, National Archives Find Case Law, UKSC, and UKIPO Manuals.
+};
+
+\node[decision, text width=4.0cm, aspect=2.25] (S5) at (0.0, -0.2) {%
+  Stage 5: LSA 2007 Gate\\
+  {\normalfont\scriptsize Reserved legal activity (s.\,12 / Sch.\,2) or high-risk filing?}
+};
+
+\node[outcomeok, text width=4.9cm, minimum height=2.2cm, align=left] (S6) at (-7.4, -0.2) {%
+  \textbf{\color{safeemerald}Stage 6: Verified Ownership Audit Output}\\[2pt]
+  Commit verified IRAC memo and primary citations to Technical Provenance Ledger; feed residual questions into next learning cycle.
+};
+
+% Escalation outcome below Stage 5
+\node[outcomewarn, text width=6.6cm, align=left] (ESC) at (0.0, -3.9) {%
+  \textbf{\color{alertred}Mandatory Escalation to Regulated UK Counsel}\\[2pt]
+  \footnotesize Refer patent specification drafting/prosecution to a CIPA/IPReg Patent Attorney, or litigation, reserved instruments, and bespoke deeds to an SRA-regulated Solicitor.
+};
+
+% Clockwise cycle connections
+\draw[flowarrow] (S1.east) -- node[lbl, above, color=oxfordblue] {Redacted} (S2.west);
+\draw[flowarrow] (S2.east) -- node[lbl, above, color=oxfordblue] {Prompt} (S3.west);
+\draw[flowarrow] (S3.south) -- node[lbl, right, color=oxfordblue] {Draft IRAC} (S4.north);
+\draw[flowarrow] (S4.west) -- node[lbl, above, color=oxfordblue] {Verified} (S5.east);
+\draw[yesarrow]  (S5.west) -- node[lbl, above, color=safeemerald] {No (Safe)} (S6.east);
+\draw[flowarrow] (S6.north) -- node[lbl, left, color=oxfordblue] {Iterate} (S1.south);
+
+% Escalation branch
+\draw[noarrow] (S5.south) -- node[lbl, right, color=alertred] {Yes (Escalate)} (ESC.north);
+
+% Subtle dotted links to central hub
+\draw[dotted, thick, color=warmgold] (S2.south) -- (HUB.north);
+\draw[dotted, thick, color=warmgold] (HUB.south) -- (S5.north);
+
+\end{tikzpicture}%
+}
+\caption{The \textbf{G-IRAC-V} (Grounded Issue, Rule, Application, Conclusion, and Verification) closed-loop workflow for safe, AI-assisted UK intellectual property self-education, incorporating Patents Act 1977 s.\,2(2) novelty protection, primary-source verification, and Legal Services Act 2007 escalation boundaries.}
+\label{fig:ai-legal-learning-loop}
+\end{figure}

@@ -1,0 +1,265 @@
+% ==============================================================================
+% appendices/app_a_ownership_audit_checklist.tex
+% Appendix A: Operational IP Ownership and Chain-of-Title Audit Checklist
+% ==============================================================================
+
+\chapter{Operational IP Ownership and Chain-of-Title Audit Checklist}\label{app:audit-checklist}
+
+\section{Purpose, Scope, and Technical-Legal Architecture}\label{sec:audit-purpose}
+
+This appendix translates the doctrinal analyses of Chapters~1 to~5 and the epistemic safeguards of Chapter~6 into an executable, four-stage operational audit instrument for United Kingdom \gls{ai} robotics ventures, university spin-outs, and engineering founders. Building an \gls{embodied_ai} system requires coordinating artefacts across the five-layer technical tuple $\robottuple$ (\cref{fig:robotics-ip-stack}): mechatronic hardware ($\mathcal{H}$), deterministic embedded systems and middleware ($\mathcal{S}$), learned policies and \gls{model_weights} ($\mathcal{M}$), curated training and simulation datasets ($\mathcal{D}$), and closed-loop runtime behaviours ($\mathcal{B}$). A defect in any single layer---such as an unexecuted contractor \gls{assignment}, an unlicensed commercial \gls{tdm} corpus, viral \gls{copyleft} contamination in \gls{ros} packages, or premature public disclosure destroying patent novelty---can sever the venture's \gls{chain_of_title} and render the entire robotics stack uninvestable.
+
+The checklist is structured sequentially across the commercial lifecycle of a UK robotics enterprise, mirroring the ownership decision pathway in \cref{fig:ownership-decision-tree}:
+\begin{enumerate}
+  \item \textbf{Stage 1: Pre-Incorporation \& Founder Hygiene} (Items \texttt{AUD-1.1} to \texttt{AUD-1.6}), capturing initial vesting, employment boundaries, academic spin-out clearances, and formal written assignments;
+  \item \textbf{Stage 2: Data, Training \& Open-Source Hygiene} (Items \texttt{AUD-2.1} to \texttt{AUD-2.5}), verifying dataset provenance, \gls{tdm} boundaries, \gls{model_weights} leakage, and \gls{oss} licence compatibility;
+  \item \textbf{Stage 3: Pre-Disclosure \& Patent Novelty Gate} (Items \texttt{AUD-3.1} to \texttt{AUD-3.6}), preventing \gls{novelty_destruction} and evaluating post-\case{Emotional Perception AI} patentability versus \gls{trade_secret} retention; and
+  \item \textbf{Stage 4: Commercialisation \& Investor Due Diligence} (Items \texttt{AUD-4.1} to \texttt{AUD-4.5}), reconciling the Technical Provenance Ledger, customer contracts, trade marks, and regulatory sign-offs.
+\end{enumerate}
+
+\begin{cautionbox}{Non-Delegable Regulatory Boundary under the Legal Services Act 2007}
+This checklist is an internal engineering governance and pre-counsel diagnostic tool. It does not constitute formal legal advice, nor does it authorise non-lawyers to perform any \gls{reserved_activity} within the meaning of \sectionref{12} and Schedule~2 of the \statute{Legal Services Act 2007} \cite{lsa2007}. Whenever an \textbf{Escalation Trigger} in \cref{tab:audit-checklist-master} fires, technical teams must quarantine the affected artefact and instruct a regulated UK practitioner---specifically a \gls{cipa}/\gls{ipreg}-regulated Patent Attorney for patent drafting and prosecution, or an \gls{sra}-regulated Solicitor for deeds, litigation, and complex commercial agreements.
+\end{cautionbox}
+
+\section{Master Four-Stage Ownership and Chain-of-Title Audit Matrix}\label{sec:audit-master-matrix}
+
+\cref{tab:audit-checklist-master} specifies twenty-two operational verification gates. Each entry maps a unique Audit ID to the affected robotics layer(s), a binary or documentary verification question, the governing UK statutory provision or binding judicial authority, the signed or archived evidence required in the venture's Technical Provenance Ledger, and the mandatory escalation trigger.
+
+{\footnotesize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.22}
+\begin{longtable}{@{}%
+  >{\raggedright\arraybackslash}p{0.07\textwidth}%
+  >{\raggedright\arraybackslash}p{0.09\textwidth}%
+  >{\raggedright\arraybackslash}p{0.21\textwidth}%
+  >{\raggedright\arraybackslash}p{0.19\textwidth}%
+  >{\raggedright\arraybackslash}p{0.17\textwidth}%
+  >{\raggedright\arraybackslash}p{0.15\textwidth}@{}}
+\caption{Master Four-Stage Operational IP Ownership and Chain-of-Title Audit Checklist for UK AI Robotics Ventures.}
+\label{tab:audit-checklist-master} \\
+\toprule
+\textbf{Audit ID} & \textbf{Robotics Layer} & \textbf{Verification Question} & \textbf{UK Statutory / Case Hook} & \textbf{Required Signed / Archived Evidence} & \textbf{Escalation Trigger} \\
+\midrule
+\endfirsthead
+\multicolumn{6}{@{}l}{\textit{Table \thetable\ (continued): Master Four-Stage Operational IP Ownership and Chain-of-Title Audit Checklist}} \\
+\toprule
+\textbf{Audit ID} & \textbf{Robotics Layer} & \textbf{Verification Question} & \textbf{UK Statutory / Case Hook} & \textbf{Required Signed / Archived Evidence} & \textbf{Escalation Trigger} \\
+\midrule
+\endhead
+\midrule
+\multicolumn{6}{@{}r}{\textit{Continued on next page}} \\
+\endfoot
+\bottomrule
+\endlastfoot
+
+% ==============================================================================
+% STAGE 1: PRE-INCORPORATION & FOUNDER HYGIENE
+% ==============================================================================
+\multicolumn{6}{@{}l}{\textbf{\color{oxfordblue}Stage 1: Pre-Incorporation \& Founder Hygiene}} \\
+\midrule
+
+\texttt{AUD-1.1} &
+$\mathcal{H}, \mathcal{S}, \mathcal{M}, \mathcal{D}$ &
+Have all founders executed written, signed assignments transferring pre-incorporation code, CAD files, weights, and invention rights to the incorporated company? &
+\statute{CDPA 1988} \sectionref{90(3)} \cite{cdpa1988}; \statute{PA 1977} \sectionref{30(6)} \cite{pa1977}, as amended by \statute{SI 2004/2357} \cite{si2004_2357}. &
+Executed Founder IP Assignment Deed signed by each assignor (with schedule of pre-incorporation commits and CAD hashes). &
+Any founder refuses to sign, has departed, or created core artefacts prior to company incorporation without a written deed. \\
+\addlinespace[4pt]
+
+\texttt{AUD-1.2} &
+$\mathcal{H}, \mathcal{S}, \mathcal{M}, \mathcal{D}$ &
+Were any externally commissioned software modules, PCB layouts, or industrial designs produced by contractors without an express present assignment? &
+\case{Robin Ray v Classic FM} [1998] FSR~622 \cite{ewhc1998_robinray}; \statute{CDPA 1988} \sectionsref{11(2), 90(3), 215} \cite{cdpa1988}; \statute{RDA 1949} \sectionref{2(1A)} \cite{rda1949}. &
+Countersigned Consultancy Agreements containing present assignment of future IP (\sectionref{91}) and confirmatory deeds for legacy works. &
+Contractor paid on invoice/purchase order only (merely an implied licence under \case{Robin Ray}) or refuses confirmatory \gls{assignment}. \\
+\addlinespace[4pt]
+
+\texttt{AUD-1.3} &
+$\mathcal{H}, \mathcal{S}, \mathcal{M}$ &
+Are all employee-created inventions, firmware, and designs strictly within normal or specially assigned duties, with no overlap against former employers or side projects? &
+\statute{PA 1977} \sectionref{39(1)--(2)} \cite{pa1977}; \statute{CDPA 1988} \sectionsref{11(2), 215(3)} \cite{cdpa1988}; \statute{RDA 1949} \sectionref{2(1B)} \cite{rda1949}; \cite{bently2022ip}. &
+Employment contracts with explicit R\&D duty schedules, signed prior-employer clearance letters, and clean-device declarations. &
+Artefact developed using former employer equipment, during prior employment, or outside clearly documented \sectionref{39} duties. \\
+\addlinespace[4pt]
+
+\texttt{AUD-1.4} &
+$\mathcal{H}, \mathcal{S}, \mathcal{M}, \mathcal{D}$ &
+If any creator was a university academic, postdoctoral fellow, or student, has institutional IP ownership and research-funder background been formally cleared? &
+\statute{PA 1977} \sectionref{39} \cite{pa1977}; \statute{CDPA 1988} \sectionref{11(2)} \cite{cdpa1988}; university IP statutes and grant terms \cite{aplin2021ip}. &
+University Technology Transfer Office (TTO) IP release or exclusive licence/assignment deed and funder revenue-sharing clearance. &
+University asserts statutory employment title, student-grant terms restrict commercial exploitation, or no written TTO release exists. \\
+\addlinespace[4pt]
+
+\texttt{AUD-1.5} &
+$\mathcal{S}, \mathcal{M}, \mathcal{D}$ &
+Where multiple researchers co-authored code, reward functions, or technical documentation, are contributions tracked to prevent unmanageable \gls{joint_authorship} vetoes? &
+\statute{CDPA 1988} \sectionref{10(1)} \cite{cdpa1988}; \case{Kogan v Martin} [2019] EWCA Civ~1645 \cite{ewca2019_kogan}. &
+Git commit provenance logs, Technical Provenance Ledger contributor tags, and uniform assignments/licences from every co-author. &
+Non-employee co-author made non-distinct creative contributions under \case{Kogan} without executing an assignment or licence. \\
+\addlinespace[4pt]
+
+\texttt{AUD-1.6} &
+$\mathcal{H}$ &
+Have custom actuator housings, end-effectors, and semiconductor/FPGA PCB layouts been logged for \gls{udr}, \gls{rda}, and topography subsistence? &
+\statute{CDPA 1988} \sectionsref{213, 215} \cite{cdpa1988}; \statute{RDA 1949} \sectionsref{1B, 2} \cite{rda1949}; \statute{SI 1989/1100} \cite{si1989_1100}. &
+Dated CAD/GDSII design archive, designer identity records, and first-marketing date logs (tracking 10/15-year \gls{udr} and topography terms). &
+Critical physical enclosure or chip layout relies on external industrial designer without written transfer or faces imminent 12-month \gls{rda} novelty expiry. \\
+
+% ==============================================================================
+% STAGE 2: DATA, TRAINING & OPEN-SOURCE HYGIENE
+% ==============================================================================
+\midrule
+\multicolumn{6}{@{}l}{\textbf{\color{oxfordblue}Stage 2: Data, Training \& Open-Source Hygiene}} \\
+\midrule
+
+\texttt{AUD-2.1} &
+$\mathcal{D}, \mathcal{M}$ &
+Did commercial model training avoid unlawful reliance on the non-commercial \gls{tdm} exception, securing licences for all third-party text, image, and video corpora? &
+\statute{CDPA 1988} \sectionref{29A} \cite{cdpa1988}; \statute{DUAA 2025} \sectionsref{135--137} \cite{duaa2025}; UK Gov AI Copyright Report \cite{ukgov2026_copyright_ai}. &
+Dataset Bill of Materials (DBOM), commercial training licences, and separation logs isolating academic s.\,29A pilots from commercial weights. &
+Commercial robotics policy trained or fine-tuned on scraped third-party copyright works under purported s.\,29A non-commercial cover. \\
+\addlinespace[4pt]
+
+\texttt{AUD-2.2} &
+$\mathcal{D}$ &
+Are sensor logs, teleoperation demonstrations, and synthetic Sim2Real datasets protected by \gls{sui_generis_db} right or bilateral contracts, and cleared of third-party extraction bans? &
+\statute{SI 1997/3032} reg.\,13 \cite{si1997_3032}; \case{British Horseracing Board} Case C-203/02 \cite{cjeu2004_bhb}; \statute{CDPA 1988} \sectionref{3A} \cite{cdpa1988}. &
+Audit ledger distinguishing \emph{created} data (unprotected by \case{BHB}) from \emph{obtained/verified} data, plus third-party dataset licences. &
+Substantial extraction from a third-party curated robotics dataset (e.g.\ CC-BY-NC or academic-only repository) enters commercial pipeline. \\
+\addlinespace[4pt]
+
+\texttt{AUD-2.3} &
+$\mathcal{M}, \mathcal{B}$ &
+Have trained \gls{model_weights} been stress-tested against training-data memorisation and runtime watermark or brand reproduction? &
+\case{Getty Images v Stability AI} [2025] EWHC~2863 (Ch) \cite{ewhc2025_getty}; \statute{CDPA 1988} \sectionsref{22--27} \cite{cdpa1988}; \statute{TMA 1994} \sectionref{10} \cite{tma1994}. &
+Adversarial memorisation audit report, output-filtering test logs, and confirmation that weights encode statistical patterns rather than stored copies. &
+Model regenerates verbatim copyrighted training frames or third-party trade marks/watermarks in deployment outputs. \\
+\addlinespace[4pt]
+
+\texttt{AUD-2.4} &
+$\mathcal{S}$ &
+Have all \gls{ros} nodes, DDS middleware, RTOS kernels, and embedded drivers been scanned via SBOM tooling to eliminate viral \gls{copyleft} (\gls{gpl}/AGPL) taint? &
+\statute{CDPA 1988} \sectionref{3(1)(b)} \cite{cdpa1988}; \cite{macenski2022ros2}; \gls{gpl}v3 / AGPLv3 licence conditions \cite{bently2022ip}. &
+Automated Software Bill of Materials (SBOM), licence compatibility matrix, and process-isolation boundary diagrams (IPC/DDS separation). &
+Proprietary closed-loop control firmware statically or dynamically links \gls{gpl}/AGPL libraries without an enterprise commercial exception. \\
+\addlinespace[4pt]
+
+\texttt{AUD-2.5} &
+$\mathcal{M}, \mathcal{D}$ &
+Do upstream foundation models (\gls{vla}/vision-language backbones) and open-source contributors comply with behavioural-use restrictions and signed \glspl{cla}? &
+\cite{contractor2022behavioral}; \statute{CDPA 1988} \sectionref{90} \cite{cdpa1988}; upstream Responsible AI / Rail-M licences. &
+Upstream model-card licence register, signed inbound \glspl{cla} for external PRs, and field-of-use clearance for physical actuation. &
+Upstream \gls{vla} weight licence prohibits robotics/safety-critical deployment, commercial redistribution, or downstream sublicensing. \\
+
+% ==============================================================================
+% STAGE 3: PRE-DISCLOSURE & PATENT NOVELTY GATE
+% ==============================================================================
+\midrule
+\multicolumn{6}{@{}l}{\textbf{\color{oxfordblue}Stage 3: Pre-Disclosure \& Patent Novelty Gate}} \\
+\midrule
+
+\texttt{AUD-3.1} &
+$\mathcal{H}, \mathcal{S}, \mathcal{M}$ &
+Has every technical advance been screened for absolute novelty \emph{before} arXiv preprints, conference demos, GitHub pushes, or unredacted cloud \gls{llm} prompts? &
+\statute{PA 1977} \sectionref{2(2)} \cite{pa1977}; \cite{bently2022ip}. &
+Pre-Publication Novelty Gate clearance certificate, timestamped invention disclosure form, and \gls{llm} redaction audit log. &
+Enabling technical details released publicly or pasted into non-zero-retention external AI tools prior to filing a UK/PCT priority application. \\
+\addlinespace[4pt]
+
+\texttt{AUD-3.2} &
+$\mathcal{H}, \mathcal{S}, \mathcal{M}$ &
+Does each patent disclosure identify at least one natural-person deviser and document human inventive contribution where \gls{ai} tools assisted R\&D? &
+\case{Thaler v Comptroller-General} [2023] UKSC~49 \cite{uksc2023_thaler}; \statute{PA 1977} \sectionsref{7, 13} \cite{pa1977}; \cite{abbott2020reasonable}. &
+Human Inventorship Attribution Log recording conceptualisation, problem formulation, and experimental validation by named individuals. &
+Disclosure lists an \gls{ai} system as sole deviser or lacks documented human conception of the claimed technical solution. \\
+\addlinespace[4pt]
+
+\texttt{AUD-3.3} &
+$\mathcal{S}, \mathcal{M}, \mathcal{B}$ &
+Does any software, \gls{ann}, or simulation claim pass the post-\case{Emotional Perception AI} ``any hardware'' gate \emph{and} deliver a technical contribution for \gls{inventive_step}? &
+\case{Emotional Perception AI} [2026] UKSC~3 \cite{uksc2026_epai}; UKIPO BL O/0894/26 \cite{ukipo2026_epai_remittal}; \statute{PA 1977} \sectionsref{1(1)--(2), 3} \cite{pa1977}. &
+Technical-Effect Specification Memo linking \gls{ann}/control features to physical actuator kinematics, sensor fusion, or real-time hardware constraints. &
+Claimed contribution resides solely in abstract semantic scoring, business logic, or unanchored simulation lacking physical technical effect. \\
+\addlinespace[4pt]
+
+\texttt{AUD-3.4} &
+$\mathcal{M}, \mathcal{D}$ &
+For non-patentable or strategically retained assets (reward weights, calibration tables, Sim2Real scenes), are statutory \gls{trade_secret} controls enforced? &
+\statute{SI 2018/597} reg.\,2 \cite{si2018_597}; \case{Coco v A N Clark} [1969] RPC~41 \cite{ewhc1968_coco}. &
+Trade Secret Register, RBAC/encryption logs, executed \glspl{nda} with visitors/partners, and access-revocation offboarding checklists. &
+Weights or proprietary calibration corpora stored in unencrypted shared drives or shared with third parties without a binding \gls{nda}. \\
+\addlinespace[4pt]
+
+\texttt{AUD-3.5} &
+$\mathcal{H}, \mathcal{B}$ &
+Before trade-show exhibition or commercial launch of robot housings and operator GUIs, have registered design filings or 12-month grace deadlines been logged? &
+\statute{RDA 1949} \sectionsref{1B, 2} \cite{rda1949}; \statute{CDPA 1988} \sectionref{213} \cite{cdpa1988}. &
+Design Filing Calendar logging first public disclosure date, \gls{ukipo} registered design receipts, and \gls{udr} creation records. &
+Product showcased publicly with less than 3~months remaining in the 12-month \gls{rda} novelty grace period (or zero grace in non-grace jurisdictions). \\
+\addlinespace[4pt]
+
+\texttt{AUD-3.6} &
+$\mathcal{S}, \mathcal{M}, \mathcal{B}$ &
+Are codebases, documentation, and synthetic UI assets separated between human-authored works and unprotectable or \gls{cgw} outputs? &
+\case{THJ Systems v Sheridan} [2023] EWCA Civ~1354 \cite{ewca2023_thj}; \statute{CDPA 1988} \sectionsref{3, 9(3), 178} \cite{cdpa1988}; \cite{guadamuz2017androids}. &
+Human Authorship Ledger recording free creative choices (\case{THJ}) versus AI-assisted generation logs and s.\,9(3) arrangement records. &
+Core proprietary codebase or customer-facing interface consists predominantly of unedited generative \gls{llm} output lacking \gls{originality}. \\
+
+% ==============================================================================
+% STAGE 4: COMMERCIALISATION & INVESTOR DUE DILIGENCE
+% ==============================================================================
+\midrule
+\multicolumn{6}{@{}l}{\textbf{\color{oxfordblue}Stage 4: Commercialisation \& Investor Due Diligence}} \\
+\midrule
+
+\texttt{AUD-4.1} &
+$\mathcal{H}, \mathcal{S}, \mathcal{M}, \mathcal{D}, \mathcal{B}$ &
+Does the Technical Provenance Ledger demonstrate an unbroken, investor-ready \gls{chain_of_title} across all five layers ($\mathcal{R}$)? &
+\statute{CDPA 1988} \sectionref{90(3)} \cite{cdpa1988}; \statute{PA 1977} \sectionref{30(6)} \cite{pa1977}; \statute{SI 2004/2357} \cite{si2004_2357}. &
+Master IP Schedule cross-referencing every patent family, design, repository, weight checkpoint, and dataset to its executed title instrument. &
+Any material revenue-generating or core asset traces to an undocumented contributor, lapsed assignment, or unresolved university claim. \\
+\addlinespace[4pt]
+
+\texttt{AUD-4.2} &
+$\mathcal{S}, \mathcal{M}, \mathcal{D}, \mathcal{B}$ &
+Do customer pilots and manufacturing contracts preserve company ownership of background IP, fine-tuned weights, and aggregated fleet telemetry? &
+\case{Robin Ray v Classic FM} [1998] FSR~622 \cite{ewhc1998_robinray}; \statute{SI 1997/3032} \cite{si1997_3032}; \statute{SI 2018/597} \cite{si2018_597}. &
+Standardised Master Services / Robotics-as-a-Service Agreements separating Background IP, Foreground IP, and anonymised telemetry rights. &
+Enterprise customer contract transfers ``all deliverables and learnings'' or grants unrestricted reverse-engineering rights over weights. \\
+\addlinespace[4pt]
+
+\texttt{AUD-4.3} &
+$\mathcal{H}, \mathcal{B}$ &
+Have robotics product names, logos, and packaging cleared UK trade mark availability searches, and are model outputs filtered against third-party marks? &
+\statute{TMA 1994} \sectionref{10} \cite{tma1994}; \case{Getty Images v Stability AI} [2025] EWHC~2863 (Ch) \cite{ewhc2025_getty}. &
+\gls{ukipo} trade mark clearance searches, registration certificates (Classes~7, 9, 42), and output brand-safety audit logs. &
+Identical or confusingly similar mark registered in Classes~7/9/42, or commercial robot UI/output reproduces third-party marks. \\
+\addlinespace[4pt]
+
+\texttt{AUD-4.4} &
+Cross-Cutting &
+Have all internally generated legal summaries or self-education memos produced via \gls{rag}/\gls{llm} tools passed the \gls{giracv} primary-source verification gate? &
+\case{R (Ayinde) v Haringey} [2025] EWHC~1383 (Admin) \cite{ewhc2025_ayinde_dc}; \cite{dahl2024large,magesh2025hallucination}. &
+Signed \gls{giracv} Verification Sheet linking every cited statute and case to \texttt{legislation.gov.uk}, National Archives, or UKSC URLs. &
+Any unverified citation, US/EU doctrine conflated with UK law, or \texttt{[UNVERIFIED]} tag remains unresolved in board or investor papers. \\
+\addlinespace[4pt]
+
+\texttt{AUD-4.5} &
+Cross-Cutting &
+Have all reserved filings, patent specifications, deeds of assignment, and contentious disputes been routed to regulated UK professionals? &
+\statute{Legal Services Act 2007} \sectionref{12}, Sch.\,2 \cite{lsa2007}. &
+Engagement letters and formal legal sign-off opinions from \gls{cipa}/\gls{ipreg} Patent Attorneys and \gls{sra}-regulated Solicitors. &
+Non-lawyer founder attempts to draft patent claims, execute contested settlements, or perform a \gls{reserved_activity}. \\
+
+\end{longtable}
+}
+
+\section{Audit Execution Governance and Escalation Protocol}\label{sec:audit-governance}
+
+To prevent this checklist from degenerating into a bureaucratic tick-box exercise, UK robotics ventures should embed \cref{tab:audit-checklist-master} directly into engineering release gates through three mandatory governance rules:
+
+\begin{enumerate}
+  \item \textbf{Binary Gate Enforcement in CI/CD and Hardware Releases:} Items in Stage~2 (\texttt{AUD-2.1} to \texttt{AUD-2.5}) and Stage~3 (\texttt{AUD-3.1}) must be integrated into repository branch-protection rules and pre-submission publication workflows. No model checkpoint or firmware branch should advance to commercial deployment without a green SBOM/DBOM check, and no paper, GitHub release, or trade-show demonstration should proceed without a signed \texttt{AUD-3.1} novelty clearance.
+  \item \textbf{Three-Tier Status Classification:} Every audit item must be logged in the Technical Provenance Ledger under one of three states: \textbf{Verified} (documentary proof archived and cross-referenced), \textbf{Quarantined} (artefact isolated from commercial builds pending remediation, such as clean-room re-implementation of a \gls{gpl}-tainted driver or confirmatory \gls{assignment} execution), or \textbf{Escalated} (formal instruction issued to a \gls{cipa}/\gls{ipreg} Patent Attorney or \gls{sra} Solicitor).
+  \item \textbf{Quarterly Board and Pre-Investment Reconciliation:} Ahead of any seed, Series~A, or strategic licensing transaction, the venture's Chief Technology Officer and external IP counsel should reconcile Stages~1 to~4 into a single indexed data room, ensuring that \texttt{AUD-4.1} through \texttt{AUD-4.5} are closed prior to external investor legal due diligence.
+\end{enumerate}

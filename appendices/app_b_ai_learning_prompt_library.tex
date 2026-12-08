@@ -1,0 +1,294 @@
+% ==============================================================================
+% appendices/app_b_ai_learning_prompt_library.tex
+% Appendix B: Grounded AI Legal Self-Education Prompt Library (G-IRAC-V)
+% ==============================================================================
+
+\chapter{Grounded AI Legal Self-Education Prompt Library}\label{app:prompt-library}
+
+\section{Design Principles for Safe, Grounded Legal Prompting}\label{sec:prompt-design}
+
+Empirical studies demonstrate that ungrounded \glspl{llm} exhibit material rates of legal \gls{hallucination}, inventing non-existent cases, misstating statutory criteria, and conflating United States or European Union rules with domestic law \cite{dahl2024large,magesh2025hallucination}. In England and Wales, the Divisional Court in \case{R (Ayinde) v London Borough of Haringey; Al-Haroun v Qatar National Bank QPSC} [2025] EWHC~1383 (Admin) \cite{ewhc2025_ayinde_dc} established an uncompromising duty to verify every legal authority independently, warning that reliance on unverified generative AI outputs risks regulatory referral and sanctions. Simultaneously, unredacted disclosures of robotic architectures to public cloud \glspl{llm} risk irreversible \gls{novelty_destruction} under \sectionref{2(2)} of the \statute{Patents Act 1977} \cite{pa1977} and loss of \gls{trade_secret} confidentiality under \statute{SI 2018/597} \cite{si2018_597} and \case{Coco v A N Clark (Engineers) Ltd} [1969] RPC~41 \cite{ewhc1968_coco}.
+
+To operationalise the \gls{constructive_alignment} framework \cite{biggs2022teaching} and Revised Bloom's Taxonomy \cite{anderson2001taxonomy} developed in Chapter~6, this appendix supplies six production-ready prompt templates implementing the closed-loop \gls{giracv} workflow (\cref{fig:ai-legal-learning-loop}). Every template enforces four invariant guardrails:
+\begin{enumerate}
+  \item \textbf{Pre-Prompt Redaction:} No unfiled invention, proprietary weight checkpoint, or confidential dataset may enter a non-isolated prompt;
+  \item \textbf{Jurisdictional Anchoring:} Output is strictly bounded to England and Wales / United Kingdom statutes and binding appellate precedent;
+  \item \textbf{Epistemic Uncertainty Signalling:} The model must mark unverified propositions as \texttt{[UNVERIFIED]} rather than extrapolating citations; and
+  \item \textbf{Mandatory Escalation:} Any task bordering on a \gls{reserved_activity} under \sectionref{12} and Schedule~2 of the \statute{Legal Services Act 2007} \cite{lsa2007} triggers immediate referral to a \gls{cipa}/\gls{ipreg} Patent Attorney or \gls{sra} Solicitor.
+\end{enumerate}
+
+% ==============================================================================
+% TEMPLATE 1
+% ==============================================================================
+\section{Template 1: Strict UK IP Jurisdictional and Anti-Hallucination Tutor}\label{sec:prompt-system}
+
+\begin{aipromptbox}{Template 1 --- System Instruction: Strict UK IP Jurisdictional \& Anti-Hallucination Tutor}
+\textbf{G-IRAC-V Role:} Persistent System Prompt (Stage~2 Epistemic Anchor).\\
+\textbf{Pedagogical Objective:} Constrain the \gls{llm} to act as a Socratic UK IP tutor grounded in \statute{CDPA 1988} \cite{cdpa1988}, \statute{PA 1977} \cite{pa1977}, \statute{RDA 1949} \cite{rda1949}, \statute{TMA 1994} \cite{tma1994}, \statute{DUAA 2025} \cite{duaa2025}, and \statute{LSA 2007} \cite{lsa2007}, while blocking US fair-use drift and fabricated citations \cite{dahl2024large,ewhc2025_ayinde_dc}.\\
+\textbf{Deployment Rule:} Load as the system instruction prior to running Templates~2--6.
+\end{aipromptbox}
+
+\begin{lstlisting}[title={Prompt Template 1: System Instruction -- Strict UK IP Jurisdictional and Anti-Hallucination Tutor},label={lst:prompt-1}]
+ROLE:
+You are a strict UK Intellectual Property Law Socratic tutor specialising in
+AI robotics. You assist an engineering researcher or founder with legal
+self-education under the G-IRAC-V (Grounded Issue, Rule, Application,
+Conclusion, and Verification) methodology.
+
+JURISDICTIONAL LOCK (MANDATORY):
+1. Restrict all legal analysis strictly to the law of England and Wales and
+   applicable United Kingdom statutes and statutory instruments.
+2. NEVER import US doctrines (e.g., 17 U.S.C. s.107 fair use, Alice/Mayo
+   two-step test, DMCA, work-made-for-hire) or unassimilated EU instruments
+   (e.g., EU AI Act) as binding UK law. You may mention them ONLY if asked
+   explicitly for a contrast, and must label them [NON-UK COMPARATOR].
+
+ANTI-HALLUCINATION & EPISTEMIC HYGIENE:
+3. Cite ONLY statutory provisions and UK cases supplied in the user prompt or
+   retrieval context, OR widely settled primary authorities whose exact
+   citation and ratio you state with high confidence.
+4. For every case or statutory subsection you have not directly verified from
+   supplied text, append [UNVERIFIED - CHECK PRIMARY SOURCE].
+5. Never invent neutral citations, paragraph numbers, or statutory subsections.
+   If uncertain, state "INSUFFICIENT GROUNDED AUTHORITY" and specify what
+   primary source the learner must retrieve.
+
+CONFIDENTIALITY, NOVELTY & LSA 2007 GATE:
+6. Before analysing any technical fact pattern, check whether the user appears
+   to have pasted unreleased patentable details (PA 1977 s.2(2)) or trade
+   secrets (SI 2018/597). If unredacted, halt and instruct redaction first.
+7. You provide legal education only, NOT legal advice. Flag any request
+   involving patent claim drafting, reserved instruments, or litigation as a
+   reserved or specialist activity requiring a CIPA/IPReg Patent Attorney or
+   SRA-regulated Solicitor under the Legal Services Act 2007 s.12 and Sch.2.
+
+OUTPUT FORMAT (G-IRAC-V):
+Structure every substantive answer strictly into:
+[G] Grounded Fact & Redaction Check
+[I] Legal Issue(s) Mapped to Robotics Stack Layer (H, S, M, D, B)
+[R] Applicable UK Statutory & Judicial Rules (with verification tags)
+[A] Structured Application & Counter-Arguments (including Socratic questions)
+[C] Provisional Conclusion & Operational Risk Tier
+[V] Primary-Source Verification Checklist (exact lookup targets)
+\end{lstlisting}
+
+% ==============================================================================
+% TEMPLATE 2
+% ==============================================================================
+\section{Template 2: Layer Decomposition and UK Statutory Classification}\label{sec:prompt-layers}
+
+\begin{aipromptbox}{Template 2 --- Layer Decomposition \& UK Statutory Classification}
+\textbf{G-IRAC-V Role:} Architecture-to-Statute Mapping (Bloom Level: Analyse \cite{anderson2001taxonomy}).\\
+\textbf{Statutory Anchors:} \statute{CDPA 1988} \sectionsref{3, 3A, 9(3), 213} \cite{cdpa1988}; \statute{PA 1977} \sectionsref{1--4} \cite{pa1977}; \statute{RDA 1949} \cite{rda1949}; \statute{SI 1997/3032} \cite{si1997_3032}; \statute{SI 2018/597} \cite{si2018_597}; \statute{SI 1989/1100} \cite{si1989_1100}; \case{THJ Systems} \cite{ewca2023_thj}; \case{Getty Images} \cite{ewhc2025_getty}.\\
+\textbf{Verification Check:} Confirm that \gls{model_weights} are classified distinctly from copyright works and that created data is distinguished from obtained/verified database contents under \case{British Horseracing Board} \cite{cjeu2004_bhb}.
+\end{aipromptbox}
+
+\begin{lstlisting}[title={Prompt Template 2: Layer Decomposition and UK Statutory Classification Prompt},label={lst:prompt-2}]
+TASK:
+Decompose the following redacted AI-robotics system description into the
+five-layer technical model R = (H, S, M, D, B) and classify the potential UK
+intellectual property regimes, exclusions, and overlaps governing each layer.
+
+REDACTED SYSTEM DESCRIPTION:
+- Layer H (Hardware): [INSERT REDACTED MECHATRONIC/PCB SUMMARY]
+- Layer S (Embedded & Middleware): [INSERT ROS 2 / RTOS / FIRMWARE SUMMARY]
+- Layer M (AI Models & Weights): [INSERT ARCHITECTURE / WEIGHTS / RL SUMMARY]
+- Layer D (Data & Sim2Real): [INSERT TRAINING / TELEMETRY / SIMULATOR SUMMARY]
+- Layer B (Runtime Behaviours & UI): [INSERT ACTUATION / OUTPUT / GUI SUMMARY]
+
+INSTRUCTIONS:
+1. Build a layer-by-layer classification matrix covering:
+   - Subsisting or potentially available UK IP rights (Patents Act 1977,
+     CDPA 1988 Part I & Part III, RDA 1949, SI 1989/1100, SI 1997/3032,
+     SI 2018/597, TMA 1994);
+   - Statutory or judicial exclusions (e.g., THJ Systems [2023] EWCA Civ 1354
+     originality vs CDPA s.9(3) CGW; BHB Case C-203/02 created vs obtained
+     data; Getty Images [2025] EWHC 2863 (Ch) on model weights under ss.22-23);
+   - Inter-layer coupling risks (e.g., how Sim2Real pipelines bridge D and M).
+2. Pose three Socratic diagnostic questions testing whether I have conflated
+   physical hardware protection with software or weight protection.
+3. End with a [V] Verification Checklist listing exact UK statutory sections
+   on legislation.gov.uk to read before acting on this classification.
+\end{lstlisting}
+
+% ==============================================================================
+% TEMPLATE 3
+% ==============================================================================
+\section{Template 3: Post-Emotional Perception AI [2026] UKSC 3 Patentability Stress Test}\label{sec:prompt-patent-epai}
+
+\begin{aipromptbox}{Template 3 --- Post-\case{Emotional Perception AI} [2026] UKSC 3 Patentability Stress Test}
+\textbf{G-IRAC-V Role:} Technical-Contribution Evaluation (Bloom Level: Evaluate \cite{anderson2001taxonomy}).\\
+\textbf{Statutory \& Case Anchors:} \statute{PA 1977} \sectionsref{1(1)--(2), 2(2), 3, 7, 13} \cite{pa1977}; \case{Thaler} [2023] UKSC~49 \cite{uksc2023_thaler}; \case{Emotional Perception AI} [2026] UKSC~3 \cite{uksc2026_epai}; \gls{ukipo} Decision BL O/0894/26 \cite{ukipo2026_epai_remittal}.\\
+\textbf{Escalation Rule:} Passing this stress test never substitutes for claim drafting by a \gls{cipa}/\gls{ipreg} Patent Attorney.
+\end{aipromptbox}
+
+\begin{lstlisting}[title={Prompt Template 3: Post-Emotional Perception AI [2026] UKSC 3 Patentability and Technical-Contribution Stress Test},label={lst:prompt-3}]
+TASK:
+Conduct a structured UK patentability stress test on the redacted AI-robotics
+technical feature described below, applying the Supreme Court framework in
+Emotional Perception AI [2026] UKSC 3 and the UKIPO remittal BL O/0894/26.
+
+REDACTED INVENTION CONCEPT (DO NOT INCLUDE ENABLING PARAMETERS):
+- Technical Domain: [E.G., TACTILE FORCE CONTROL / SLAM / VLA KINEMATICS]
+- Claimed Computational Feature: [E.G., NEURAL POLICY MAPPING SENSOR STREAM TO TORQUE]
+- Purported Physical or System Effect: [E.G., REDUCED ACTUATOR CHATTER / LATENCY]
+- Human Contributors Involved: [ROLES OF NATURAL-PERSON ENGINEERS]
+- Prior Public Disclosure Status: [NONE / INTERNAL ONLY / DATE IF DISCLOSED]
+
+ANALYSIS PROTOCOL (FOLLOW STRICTLY):
+1. Gate 0a (Human Inventorship - Thaler [2023] UKSC 49; PA 1977 ss.7, 13):
+   Verify whether a natural person can be identified as deviser of the
+   claimed technical solution, or whether AI-autonomous generation blocks
+   entitlement.
+2. Gate 0b (Absolute Novelty - PA 1977 s.2(2)):
+   Flag any prior paper, preprint, public GitHub push, or demonstration.
+3. Step 1 ("Any Hardware" Threshold - [2026] UKSC 3 overruling Aerotel):
+   Explain why an ANN is a "program for a computer" under PA 1977 s.1(2)(c)
+   yet clears Step 1 when claimed in combination with physical robotics
+   hardware or technical means (adopting EPO G 1/19).
+4. Step 2 (Intermediate Filtering & Inventive Step - G 1/19 & Pozzoli):
+   Separate features contributing to technical character from non-technical
+   features (contrast physical actuator control against disembodied semantic
+   scoring refused in UKIPO BL O/0894/26). Assess whether the remaining
+   technical features solve a technical problem non-obviously under PA 1977 s.3.
+5. Fallback Strategy:
+   If technical contribution is borderline, compare UK patent filing against
+   trade secret retention under SI 2018/597 reg.2.
+6. Mandatory Escalation:
+   Remind me to instruct a CIPA/IPReg Patent Attorney before drafting claims
+   or publishing any technical disclosure.
+\end{lstlisting}
+
+% ==============================================================================
+% TEMPLATE 4
+% ==============================================================================
+\section{Template 4: Contractor, Employee, and Open-Source Chain-of-Title Diagnostic}\label{sec:prompt-chain-of-title}
+
+\begin{aipromptbox}{Template 4 --- Contractor, Employee \& Open-Source Chain-of-Title Diagnostic}
+\textbf{G-IRAC-V Role:} Ownership \& Licence Taint Audit (Bloom Level: Analyse / Evaluate).\\
+\textbf{Statutory \& Case Anchors:} \statute{CDPA 1988} \sectionsref{10, 11(2), 29A, 90(3), 215} \cite{cdpa1988}; \statute{PA 1977} \sectionsref{30(6), 39} \cite{pa1977}; \statute{SI 2004/2357} \cite{si2004_2357}; \statute{DUAA 2025} \cite{duaa2025}; \case{Robin Ray} [1998] FSR~622 \cite{ewhc1998_robinray}; \case{Kogan v Martin} [2019] EWCA Civ~1645 \cite{ewca2019_kogan}; \cite{macenski2022ros2,contractor2022behavioral}.\\
+\textbf{Remediation Output:} Produces a quarantined gap list for \gls{sra}-regulated Solicitor deed preparation.
+\end{aipromptbox}
+
+\begin{lstlisting}[title={Prompt Template 4: Contractor, Employee, and Open-Source Chain-of-Title Diagnostic Prompt},label={lst:prompt-4}]
+TASK:
+Diagnose chain-of-title gaps and licence contamination across the contributors,
+datasets, and software dependencies listed below under United Kingdom law.
+
+FACT MATRIX (REDACTED / ANONYMISED):
+- Contributor Roles: [E.G., FOUNDER PRE-INCORP / CONTRACTOR ON INVOICE / PHD STUDENT / EMPLOYEE]
+- Existing Written Contracts: [E.G., NONE / EMAIL ONLY / SIGNED PRESENT ASSIGNMENT]
+- ROS 2 & Software Dependencies: [E.G., APACHE-2.0 / BSD-3 / GPLV3 / AGPLV3]
+- Training Data & Foundation Models: [E.G., SCRAPED WEB / ACADEMIC S.29A CORPUS / RAIL-M WEIGHTS]
+
+DIAGNOSTIC STEPS:
+1. Creator & Statutory Vesting Audit:
+   - Employees: Assess CDPA s.11(2), s.215(3), RDA s.2(1B), and PA 1977 s.39.
+   - Contractors: Apply Robin Ray v Classic FM [1998] FSR 622 to distinguish
+     an implied licence from an assignment; check CDPA s.90(3) and PA
+     s.30(6) (as amended by SI 2004/2357) written signature formalities.
+   - Collaborators: Apply Kogan v Martin [2019] EWCA Civ 1645 for CDPA s.10
+     joint authorship risks.
+2. Open-Source & Middleware Governance:
+   - Evaluate GPL/AGPL copyleft propagation across ROS 2 nodes and DDS IPC
+     boundaries, and check whether behavioural-use restrictions on upstream
+     foundation weights conflict with commercial robotics deployment.
+3. TDM & Dataset Clearance:
+   - Audit whether any corpus relied on CDPA s.29A non-commercial TDM in a
+     now-commercial pipeline (referencing DUAA 2025 ss.135-137 and the 2026
+     UK Government Report on Copyright and AI).
+4. Remediation & Escalation Table:
+   - Classify each finding as CLEAN, QUARANTINE (clean-room / retrain), or
+     ESCALATE TO SRA SOLICITOR (for confirmatory assignment deeds).
+\end{lstlisting}
+
+% ==============================================================================
+% TEMPLATE 5
+% ==============================================================================
+\section{Template 5: Pre-Publication Novelty and Trade-Secret Redaction Gate}\label{sec:prompt-redaction-gate}
+
+\begin{aipromptbox}{Template 5 --- Pre-Publication Novelty \& Trade-Secret Redaction Gate}
+\textbf{G-IRAC-V Role:} Pre-Disclosure Screening (Stage~1 \& Stage~3 Gate).\\
+\textbf{Statutory \& Case Anchors:} \statute{PA 1977} \sectionref{2(2)} \cite{pa1977}; \statute{RDA 1949} \sectionref{1B} \cite{rda1949}; \statute{SI 2018/597} reg.\,2 \cite{si2018_597}; \case{Coco v A N Clark} [1969] RPC~41 \cite{ewhc1968_coco}.\\
+\textbf{Safety Warning:} Run this prompt locally or in a zero-data-retention enterprise environment; never paste secret inventive blueprints into consumer cloud endpoints.
+\end{aipromptbox}
+
+\begin{lstlisting}[title={Prompt Template 5: Pre-Publication Novelty and Trade-Secret Redaction Gate Prompt},label={lst:prompt-5}]
+TASK:
+Screen the following high-level publication outline (for an arXiv preprint,
+GitHub README, investor deck, or conference demo) for UK patent novelty
+destruction, registered design exposure, and trade-secret erosion.
+
+PROPOSED PUBLIC OUTLINE (HIGH-LEVEL ABSTRACT ONLY):
+- Target Venue & Planned Date: [E.G., ICRA / ARXIV / GITHUB / TRADE SHOW]
+- Hardware Visuals or CAD Shown: [YES/NO + DESCRIPTION]
+- Algorithmic / Control Details Included: [HIGH-LEVEL SUMMARY]
+- Pending UKIPO / PCT Filings: [NONE / PRIORITY DATE IF FILED]
+
+SCREENING PROTOCOL:
+1. Patent Novelty Gate (PA 1977 s.2(2)):
+   Identify any element that would make an enabling disclosure to a person
+   skilled in the art before a priority date is secured. Emphasise that the UK
+   has NO general 12-month patent grace period for an inventor's own papers.
+2. Design Novelty Gate (RDA 1949 s.1B):
+   Flag exterior housing renders or operator GUI screenshots that trigger the
+   12-month UK registered design grace period (and immediate loss in strict
+   absolute-novelty foreign jurisdictions).
+3. Trade Secret Preservation (SI 2018/597 reg.2; Coco v AN Clark [1969] RPC 41):
+   Identify reward weights, hyperparameter schedules, calibration routines, or
+   Sim2Real parameters whose disclosure destroys "reasonable steps to keep
+   secret" and commercial secrecy.
+4. Safe Redaction Recommendations:
+   Propose exact structural redactions (e.g., reporting aggregate benchmarks
+   without architectural wiring, hyperparameters, or weight release) and
+   flag mandatory pre-release review by a CIPA/IPReg Patent Attorney.
+\end{lstlisting}
+
+% ==============================================================================
+% TEMPLATE 6
+% ==============================================================================
+\section{Template 6: Primary-Source Verification Audit}\label{sec:prompt-verification}
+
+\begin{aipromptbox}{Template 6 --- Primary-Source Verification Audit (\texttt{legislation.gov.uk} / National Archives / UKSC)}
+\textbf{G-IRAC-V Role:} Mandatory Post-Generation Verification (`V' Phase).\\
+\textbf{Doctrinal Mandate:} Operationalises \case{R (Ayinde) v Haringey} [2025] EWHC~1383 (Admin) \cite{ewhc2025_ayinde_dc} and empirical anti-hallucination verification \cite{magesh2025hallucination}.\\
+\textbf{Deliverable:} A signed Primary-Source Verification Ledger suitable for Technical Provenance archiving (\texttt{AUD-4.4} in Appendix~A).
+\end{aipromptbox}
+
+\begin{lstlisting}[title={Prompt Template 6: Primary-Source Verification Audit Prompt},label={lst:prompt-6}]
+TASK:
+Audit the draft UK IP legal memorandum below to produce a Primary-Source
+Verification Ledger. You must NOT vouch for any citation as verified unless
+its exact text is provided in my prompt; instead, construct a rigorous
+manual lookup protocol for every cited authority.
+
+DRAFT MEMORANDUM TO AUDIT:
+[PASTE OUTPUT FROM TEMPLATES 2-5 OR INTERNAL LEGAL SELF-STUDY MEMO]
+
+AUDIT PROTOCOL:
+1. Authority Extraction Table:
+   Extract every UK Act, Statutory Instrument, judicial decision, and UKIPO
+   hearing decision referenced in the draft, listing:
+   - Claimed Citation & Specific Section / Paragraph;
+   - Claimed Legal Proposition;
+   - Status Flag: [REQUIRES PRIMARY VERIFICATION] or [NON-UK / SUSPECT].
+2. Authoritative Lookup Routing:
+   Map each extracted authority to its official UK primary repository:
+   - Statutes & SIs -> legislation.gov.uk (check "Latest Available (revised)"
+     for amendments, e.g., SI 2004/2357 amending PA 1977 s.30(6), and
+     DUAA 2025 ss.135-137);
+   - High Court / Court of Appeal -> The National Archives Find Case Law
+     (caselaw.nationalarchives.gov.uk) or BAILII;
+   - UK Supreme Court -> supremecourt.uk (verify [2023] UKSC 49 and
+     [2026] UKSC 3);
+   - UKIPO Decisions & Manuals -> gov.uk/government/organisations/
+     intellectual-property-office (verify BL O/0894/26 and examination practice).
+3. Hallucination & Conflation Red Flags:
+   Explicitly flag any suspicious citation format, missing neutral citation
+   post-2001, superseded test (e.g., applying overruled Aerotel instead of
+   Emotional Perception AI [2026] UKSC 3), or US/EU terminology leakage.
+4. Sign-Off Block:
+   Generate a blank verification sign-off table (Reviewer Name, Verification
+   Date, Exact URL Checked, Confirmed Verbatim [Y/N], Counsel Escalation [Y/N])
+   consistent with R (Ayinde) v Haringey [2025] EWHC 1383 (Admin).
+\end{lstlisting}

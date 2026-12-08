@@ -1,0 +1,90 @@
+% ==============================================================================
+% preamble/packages.tex
+% Core packages for PhD-standard modular monograph & legal-technical treatise
+% ==============================================================================
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[british]{babel}
+\usepackage{lmodern}
+\usepackage{microtype}
+
+% Page geometry and spacing
+\usepackage[
+  a4paper,
+  inner=28mm,
+  outer=26mm,
+  top=26mm,
+  bottom=28mm,
+  headheight=15pt
+]{geometry}
+\usepackage{setspace}
+\onehalfspacing
+
+% Headers, footers, section formatting, and ToC inclusion
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage[nottoc]{tocbibind}
+
+% Mathematics and theorem environments
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{amsthm}
+\usepackage{mathtools}
+
+% Tables, lists, and float control
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{longtable}
+\usepackage{multirow}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{pdflscape}
+
+% Graphics, colour, callout boxes, TikZ diagrams, and code/prompt listings
+\usepackage[dvipsnames,table]{xcolor}
+\usepackage[most]{tcolorbox}
+\usepackage{tikz}
+\usetikzlibrary{
+  arrows.meta,
+  positioning,
+  shapes.geometric,
+  shapes.multipart,
+  fit,
+  calc,
+  backgrounds
+}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage{listings}
+
+% Quotations and bibliography (standard biblatex authoryear for TeX Live portability)
+\usepackage{csquotes}
+\usepackage[
+  backend=biber,
+  style=authoryear,
+  sorting=nyt,
+  maxbibnames=6,
+  maxcitenames=2,
+  uniquelist=false,
+  dashed=false,
+  doi=true,
+  url=true,
+  urldate=long
+]{biblatex}
+
+% Hyperlinks, intelligent cross-references, and glossaries/acronyms
+\usepackage[
+  colorlinks=true,
+  linkcolor=oxfordblue,
+  citecolor=slateaccent,
+  urlcolor=oxfordblue,
+  bookmarksnumbered=true,
+  pdfauthor={Ali Ganji},
+  pdftitle={Owning Embodied Intelligence: UK Intellectual Property Law for AI Robotics and Grounded AI-Assisted Legal Self-Education}
+]{hyperref}
+\usepackage[capitalise,noabbrev]{cleveref}
+\usepackage[acronym,toc,nopostdot]{glossaries}

@@ -1,0 +1,64 @@
+% ==============================================================================
+% main.tex
+% Root driver for the modular PhD-standard LaTeX monograph:
+% "Owning Embodied Intelligence: UK Intellectual Property Law for AI Robotics
+%  and Grounded AI-Assisted Legal Self-Education"
+% ==============================================================================
+
+\documentclass[11pt,a4paper,oneside]{book}
+
+\input{preamble/packages}
+\input{preamble/styling}
+\input{preamble/macros}
+\input{preamble/glossary}
+
+\addbibresource{references/bibliography.bib}
+\makeglossaries
+
+\begin{document}
+
+% ------------------------------------------------------------------------------
+% FRONT MATTER
+% ------------------------------------------------------------------------------
+\frontmatter
+\include{frontmatter/titlepage}
+\include{frontmatter/abstract}
+\include{frontmatter/keywords}
+
+\clearpage
+\tableofcontents
+\listoffigures
+\listoftables
+
+\include{frontmatter/tables_of_authorities}
+\include{frontmatter/pedagogy_guide}
+
+% ------------------------------------------------------------------------------
+% MAIN MATTER
+% ------------------------------------------------------------------------------
+\mainmatter
+\include{chapters/ch01_introduction_and_research_design}
+\include{chapters/ch02_ai_robotics_technical_architecture}
+\include{chapters/ch03_uk_copyright_and_ai_authorship}
+\include{chapters/ch04_patents_designs_databases_and_trade_secrets}
+\include{chapters/ch05_ownership_contracts_and_open_source_governance}
+\include{chapters/ch06_ai_assisted_legal_pedagogy_framework}
+\include{chapters/ch07_ownership_playbook_and_conclusions}
+
+% ------------------------------------------------------------------------------
+% APPENDICES
+% ------------------------------------------------------------------------------
+\appendix
+\include{appendices/app_a_ownership_audit_checklist}
+\include{appendices/app_b_ai_learning_prompt_library}
+\include{appendices/app_c_keyword_matrix_and_syllabus}
+
+% ------------------------------------------------------------------------------
+% BACK MATTER
+% ------------------------------------------------------------------------------
+\backmatter
+\printglossary[type=\acronymtype,title={List of Abbreviations and Acronyms}]
+\printglossary[title={Glossary of Robotics, AI, and UK IP Terms}]
+\printbibliography[heading=bibintoc,title={Bibliography}]
+
+\end{document}

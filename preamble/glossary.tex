@@ -1,0 +1,138 @@
+% ==============================================================================
+% preamble/glossary.tex
+% Acronyms and controlled glossary entries for Robotics, AI, IP, and UK Law
+% NOTE: No \cite, fragile commands, or unescaped &, %, _ in printed fields.
+% ==============================================================================
+
+% ------------------------------------------------------------------------------
+% ACRONYMS (26 entries)
+% ------------------------------------------------------------------------------
+\newacronym{ai}{AI}{Artificial Intelligence}
+\newacronym{agi}{AGI}{Artificial General Intelligence}
+\newacronym{ann}{ANN}{Artificial Neural Network}
+\newacronym{cdpa}{CDPA 1988}{Copyright, Designs and Patents Act 1988}
+\newacronym{ukipo}{UKIPO}{United Kingdom Intellectual Property Office}
+\newacronym{epo}{EPO}{European Patent Office}
+\newacronym{ros}{ROS 2}{Robot Operating System 2}
+\newacronym{vla}{VLA}{Vision-Language-Action}
+\newacronym{slam}{SLAM}{Simultaneous Localisation and Mapping}
+\newacronym{sim2real}{Sim2Real}{Simulation-to-Reality Transfer}
+\newacronym{tdm}{TDM}{Text and Data Mining}
+\newacronym{cgw}{CGW}{Computer-Generated Work}
+\newacronym{udr}{UDR}{Unregistered Design Right}
+\newacronym{rda}{RDA 1949}{Registered Designs Act 1949}
+\newacronym{nda}{NDA}{Non-Disclosure Agreement}
+\newacronym{oss}{OSS}{Open-Source Software}
+\newacronym{gpl}{GPL}{GNU General Public License}
+\newacronym{giracv}{G-IRAC-V}{Grounded Issue, Rule, Application, Conclusion, and Verification}
+\newacronym{sra}{SRA}{Solicitors Regulation Authority}
+\newacronym{cipa}{CIPA}{Chartered Institute of Patent Attorneys}
+\newacronym{duaa}{DUAA 2025}{Data (Use and Access) Act 2025}
+\newacronym{llm}{LLM}{Large Language Model}
+\newacronym{rag}{RAG}{Retrieval-Augmented Generation}
+\newacronym{cla}{CLA}{Contributor Licence Agreement}
+\newacronym{ipreg}{IPReg}{Intellectual Property Regulation Board}
+\newacronym{rtos}{RTOS}{Real-Time Operating System}
+
+% ------------------------------------------------------------------------------
+% GLOSSARY ENTRIES (20 entries)
+% ------------------------------------------------------------------------------
+\newglossaryentry{embodied_ai}{
+  name={Embodied Artificial Intelligence},
+  description={An artificial intelligence system integrated into physical mechatronic hardware—such as sensors, actuators, and kinematic manipulators—that perceives, reasons, and acts within a real-world environment.}
+}
+
+\newglossaryentry{model_weights}{
+  name={Model Weights},
+  description={The learned numerical parameters and bias matrices stored within a trained artificial neural network. Under UK High Court authority, model weights that encode statistical patterns rather than compressed reproductions of training works do not constitute infringing copies under sections 22 and 23 of the Copyright, Designs and Patents Act 1988.}
+}
+
+\newglossaryentry{originality}{
+  name={Originality (Intellectual Creation)},
+  description={The threshold criterion for copyright subsistence in literary, dramatic, musical, and artistic works under UK law. Following retained European jurisprudence confirmed by the Court of Appeal, a work is original if it constitutes the author's own intellectual creation reflecting free and creative choices.}
+}
+
+\newglossaryentry{inventive_step}{
+  name={Inventive Step},
+  description={The requirement under section 1(1)(b) and section 3 of the Patents Act 1977 that an invention must not be obvious to a person skilled in the art having regard to the state of the art, assessed in the UK via the structured Pozzoli approach.}
+}
+
+\newglossaryentry{technical_contribution}{
+  name={Technical Contribution},
+  description={The substantive technical advance provided by an invention over the prior art that solves a technical problem using technical means. Following the UK Supreme Court's alignment with EPO G 1/19, only features contributing to technical character count towards inventive step.}
+}
+
+\newglossaryentry{any_hardware}{
+  name={Any Hardware Threshold},
+  description={The low threshold test adopted by the UK Supreme Court in Emotional Perception AI (overruling Aerotel) whereby a claim involving any physical hardware or technical means clears the initial statutory exclusion for computer programs as such, shifting the substantive filter to intermediate technical-contribution analysis.}
+}
+
+\newglossaryentry{secondary_infringement}{
+  name={Secondary Infringement},
+  description={Liability under sections 22 to 26 of the Copyright, Designs and Patents Act 1988 for importing, possessing, or dealing commercially with an infringing copy of a copyright work in the course of a business with actual or constructive knowledge.}
+}
+
+\newglossaryentry{sui_generis_db}{
+  name={Sui Generis Database Right},
+  description={An intellectual property right under the Copyright and Rights in Databases Regulations 1997 protecting a database in which there has been a substantial investment in obtaining, verifying, or presenting the contents against unauthorised extraction or re-utilisation.}
+}
+
+\newglossaryentry{trade_secret}{
+  name={Trade Secret},
+  description={Undisclosed technical or commercial information—such as curated model weights, reward functions, or calibration datasets—that derives commercial value from being secret and is subject to reasonable steps to keep it confidential under the Trade Secrets (Enforcement, etc.) Regulations 2018 and the equitable doctrine of breach of confidence.}
+}
+
+\newglossaryentry{chain_of_title}{
+  name={Chain of Title},
+  description={The unbroken documentary and statutory sequence of ownership rights establishing that an entity holds valid legal or equitable title to every hardware, software, model, and data asset in a robotics stack.}
+}
+
+\newglossaryentry{assignment}{
+  name={Assignment},
+  description={A formal transfer of legal ownership in an intellectual property right. Under section 90(3) of the Copyright, Designs and Patents Act 1988 and section 30(6) of the Patents Act 1977, a valid legal assignment must be in writing and signed by or on behalf of the assignor.}
+}
+
+\newglossaryentry{copyleft}{
+  name={Copyleft},
+  description={A reciprocal open-source software licensing mechanism, exemplified by the GNU General Public License, which requires derivative or combined works distributed to third parties to be licensed under the same open-source terms and accompanied by corresponding source code.}
+}
+
+\newglossaryentry{constructive_alignment}{
+  name={Constructive Alignment},
+  description={A pedagogical design framework in which intended learning outcomes, learning activities, and verification assessments are systematically aligned so that learners construct verified domain competence rather than passively consuming outputs.}
+}
+
+\newglossaryentry{hallucination}{
+  name={Hallucination (Legal-AI)},
+  description={The generation by a large language model of plausible-sounding but fabricated, misquoted, jurisdictionally conflated, or superseded statutory provisions, case citations, or legal rules.}
+}
+
+\newglossaryentry{novelty_destruction}{
+  name={Novelty Destruction},
+  description={The irreversible loss of patentability under section 2(2) of the Patents Act 1977 caused by making an invention available to the public—including through academic preprints, open-source repositories, or unredacted prompts to external cloud AI services—prior to the patent filing date.}
+}
+
+\newglossaryentry{reserved_activity}{
+  name={Reserved Legal Activity},
+  description={One of six statutory legal activities defined in section 12 and Schedule 2 of the Legal Services Act 2007—including the exercise of a right of audience, the conduct of litigation, and reserved instrument activities—which may only be carried on by persons authorised by an approved regulator such as the SRA or IPReg.}
+}
+
+\newglossaryentry{joint_authorship}{
+  name={Joint Authorship},
+  description={Collaboration under section 10(1) of the Copyright, Designs and Patents Act 1988 in which a work is produced by two or more authors whose respective contributions are not distinct from one another, creating shared ownership rules that require unanimous consent for licensing or assignment.}
+}
+
+\newglossaryentry{moral_rights}{
+  name={Moral Rights},
+  description={Personal, non-assignable statutory rights conferred on human authors under Chapter IV of the Copyright, Designs and Patents Act 1988, including the right to be identified as author (paternity) and the right to object to derogatory treatment of a work (integrity), subject to statutory exceptions for computer programs and employees.}
+}
+
+\newglossaryentry{equitable_assignment}{
+  name={Equitable Assignment},
+  description={A beneficial transfer of future or existing intellectual property rights recognised in equity—typically arising from a valid contract to assign for valuable consideration—which obliges the legal owner to execute a formal legal assignment upon request, though providing weaker enforcement standing than legal title.}
+}
+
+\newglossaryentry{domain_randomisation}{
+  name={Domain Randomisation},
+  description={A simulation-to-reality training technique in which physical, visual, and sensor parameters—such as friction, lighting, mass, and actuator latency—are stochastically varied inside a physics simulator so that learned robotic control policies generalise reliably to real-world hardware.}
+}

@@ -1,0 +1,110 @@
+% ==============================================================================
+% figures/fig_robotics_ip_stack.tex
+% Five-layer AI-robotics technical stack mapped to UK IP & contractual regimes
+% ==============================================================================
+\begin{figure}[htbp]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[
+  stacknode/.style={archbox, text width=5.6cm, minimum height=1.85cm, align=left},
+  rightnode/.style={ipbadge, text width=7.6cm, minimum height=1.85cm, align=left},
+  colhdr/.style={font=\small\bfseries\sffamily, color=oxfordblue, align=center},
+  crossbar/.style={
+    rectangle, rounded corners=3pt, draw=slateaccent, thick, fill=softbg,
+    text width=15.6cm, minimum height=1.15cm, align=center, inner sep=7pt, font=\footnotesize
+  }
+]
+
+% Column headers
+\node[colhdr] (hdrL) at (0, 12.9) {Technical Stack Layers ($\mathcal{R}$)};
+\node[colhdr] (hdrR) at (9.2, 12.9) {Applicable UK IP \& Contractual Regimes};
+
+% Left column: 5 technical layers
+\node[stacknode] (L1) at (0, 11.2) {%
+  \textbf{\color{oxfordblue}Layer 1 ($\mathcal{H}$): Mechatronic Hardware}\\[2pt]
+  \footnotesize Actuators, force/tactile sensors, chassis kinematics, custom PCBs, and end-effectors.
+};
+
+\node[stacknode] (L2) at (0, 8.4) {%
+  \textbf{\color{oxfordblue}Layer 2 ($\mathcal{S}$): Embedded Systems \& Middleware}\\[2pt]
+  \footnotesize Hard RTOS firmware, FPGA bitstreams, ROS~2 nodes, DDS transport, and safety supervisors.
+};
+
+\node[stacknode] (L3) at (0, 5.6) {%
+  \textbf{\color{oxfordblue}Layer 3 ($\mathcal{M}$): AI Models \& Learned Weights}\\[2pt]
+  \footnotesize Neural architectures, VLA policies, RL reward functions, checkpoints, and quantised weights.
+};
+
+\node[stacknode] (L4) at (0, 2.8) {%
+  \textbf{\color{oxfordblue}Layer 4 ($\mathcal{D}$): Datasets \& Sim2Real Pipelines}\\[2pt]
+  \footnotesize Curated telemetry, teleoperation logs, domain-randomised physics scenes, and synthetic corpora.
+};
+
+\node[stacknode] (L5) at (0, 0.0) {%
+  \textbf{\color{oxfordblue}Layer 5 ($\mathcal{B}$): Runtime Behaviours \& Outputs}\\[2pt]
+  \footnotesize Closed-loop trajectories, diagnostic reports, operator GUIs, and autonomous work-cell actions.
+};
+
+% Right column: UK IP & contractual badges
+\node[rightnode] (R1) at (9.2, 11.2) {%
+  \textbf{\color{warmgold}Hardware Monopoly \& Design Protection}\\[2pt]
+  UK Patents (PA 1977 ss.\,1--4); Registered Designs (RDA 1949); Unregistered Design Right (CDPA Pt~III); Semiconductor Topography Rights.
+};
+
+\node[rightnode] (R2) at (9.2, 8.4) {%
+  \textbf{\color{warmgold}Code Copyright, CII Patents \& OSS Hygiene}\\[2pt]
+  Literary Copyright (CDPA s.\,3(1)(b)); Computer-Implemented Inventions (PA 1977 post-\textit{Emotional Perception AI}); Copyleft/Permissive OSS Audits.
+};
+
+\node[rightnode] (R3) at (9.2, 5.6) {%
+  \textbf{\color{warmgold}Trade Secrecy, Weights Status \& Technical Effect}\\[2pt]
+  No Infringing Copy in Weights (\textit{Getty v Stability AI} [2025] EWHC 2863 (Ch)); Trade Secrets (2018 Regs) \& Confidence; Technical-Effect Patents (G~1/19).
+};
+
+\node[rightnode] (R4) at (9.2, 2.8) {%
+  \textbf{\color{warmgold}Database Rights, TDM Limits \& Data Licences}\\[2pt]
+  Database Copyright (CDPA s.\,3A); \textit{Sui Generis} Database Right (1997 Regs); TDM Limits (CDPA s.\,29A \& DUAA 2025); Bilateral Data Licences.
+};
+
+\node[rightnode] (R5) at (9.2, 0.0) {%
+  \textbf{\color{warmgold}Output Originality, CGW Tension \& Title}\\[2pt]
+  Intellectual Creation Originality (\textit{THJ v Sheridan} [2023] EWCA Civ 1354); CDPA s.\,9(3) CGW Tension; Written Assignments (CDPA s.\,90(3)).
+};
+
+% Cross-cutting governance foundation bar
+\node[crossbar] (GOV) at (4.6, -2.0) {%
+  \textbf{\color{oxfordblue}Cross-Cutting Chain of Title \& Governance Foundation:}
+  Statutory Employment Vesting (CDPA s.\,11(2); PA s.\,39) \textbullet\ 
+  Contractor Implied-Licence Trap (\textit{Robin Ray} [1998] FSR~622) \textbullet\ 
+  Human-Inventor Gate (\textit{Thaler} [2023] UKSC~49) \textbullet\ 
+  Technical Provenance Ledger
+};
+
+% Vertical stack coupling arrows on far left
+\draw[flowarrow, dashed, color=slateaccent] (L1.south) -- (L2.north);
+\draw[flowarrow, dashed, color=slateaccent] (L2.south) -- (L3.north);
+\draw[flowarrow, dashed, color=slateaccent] (L3.south) -- (L4.north);
+\draw[flowarrow, dashed, color=slateaccent] (L4.south) -- (L5.north);
+
+% Horizontal layer-to-IP mapping arrows
+\draw[flowarrow] (L1.east) -- node[above, font=\scriptsize\sffamily, color=slateaccent] {maps to} (R1.west);
+\draw[flowarrow] (L2.east) -- node[above, font=\scriptsize\sffamily, color=slateaccent] {maps to} (R2.west);
+\draw[flowarrow] (L3.east) -- node[above, font=\scriptsize\sffamily, color=slateaccent] {maps to} (R3.west);
+\draw[flowarrow] (L4.east) -- node[above, font=\scriptsize\sffamily, color=slateaccent] {maps to} (R4.west);
+\draw[flowarrow] (L5.east) -- node[above, font=\scriptsize\sffamily, color=slateaccent] {maps to} (R5.west);
+
+% Upward governance support arrows
+\draw[flowarrow, color=slateaccent] (GOV.north -| L5.south) -- (L5.south);
+\draw[flowarrow, color=slateaccent] (GOV.north -| R5.south) -- (R5.south);
+
+% Subtle enclosing background panels
+\begin{scope}[on background layer]
+  \node[draw=bordergrey, fill=softbg!45, rounded corners=4pt, fit=(hdrL)(L1)(L5), inner sep=8pt] {};
+  \node[draw=bordergrey, fill=goldbg!45, rounded corners=4pt, fit=(hdrR)(R1)(R5), inner sep=8pt] {};
+\end{scope}
+
+\end{tikzpicture}%
+}
+\caption{Five-layer AI-robotics technical architecture ($\mathcal{R} = (\mathcal{H}, \mathcal{S}, \mathcal{M}, \mathcal{D}, \mathcal{B})$) mapped to governing United Kingdom intellectual property regimes, statutory exclusions, and cross-cutting chain-of-title controls.}
+\label{fig:robotics-ip-stack}
+\end{figure}

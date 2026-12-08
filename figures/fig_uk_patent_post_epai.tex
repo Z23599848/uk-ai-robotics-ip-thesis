@@ -1,0 +1,92 @@
+% ==============================================================================
+% figures/fig_uk_patent_post_epai.tex
+% Post-Emotional Perception AI [2026] UKSC 3 UK patentability decision flow
+% ==============================================================================
+\begin{figure}[htbp]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[
+  lbl/.style={font=\scriptsize\bfseries\sffamily, fill=white, inner sep=2pt}
+]
+
+% Entry node
+\node[archbox, text width=5.8cm] (START) at (0, 14.6) {%
+  \textbf{\color{oxfordblue}AI-Robotics Invention Disclosure ($\mathcal{H}, \mathcal{S}, \mathcal{M}$)}\\[2pt]
+  \footnotesize Pre-filing patentability assessment under Patents Act 1977 (UK)
+};
+
+% Gate 0a: Thaler human-inventor gate
+\node[decision, text width=3.9cm, aspect=2.25] (G1) at (0, 11.7) {%
+  \textit{Thaler} Human-Inventor Gate\\
+  {\normalfont\scriptsize PA 1977 ss.\,7 \& 13(2): Human deviser named?}
+};
+\node[outcomewarn, text width=4.6cm] (W1) at (7.4, 11.7) {%
+  \textbf{\color{alertred}Treated as Withdrawn}\\[2pt]
+  \footnotesize \textit{Thaler} [2023] UKSC~49: AI is not a natural person and cannot confer patent derivation by ownership.
+};
+
+% Gate 0b: PA 1977 s.2(2) novelty gate
+\node[decision, text width=3.9cm, aspect=2.25] (G2) at (0, 8.1) {%
+  PA 1977 s.\,2(2) Novelty Gate\\
+  {\normalfont\scriptsize Publicly disclosed prior to filing?}
+};
+\node[outcomewarn, text width=4.6cm] (W2) at (7.4, 8.1) {%
+  \textbf{\color{alertred}Novelty Destroyed}\\[2pt]
+  \footnotesize Preprints, public GitHub weights, or unredacted external AI prompts invalidate s.\,2(2) novelty.
+};
+
+% Step 1: Any Hardware threshold
+\node[decision, text width=4.2cm, aspect=2.25] (S1) at (0, 4.3) {%
+  Step 1: ``Any Hardware'' Gate\\
+  {\normalfont\scriptsize [2026] UKSC~3 (\textit{Aerotel} overruled; G~1/19 adopted): Technical means?}
+};
+\node[outcomewarn, text width=4.6cm] (W3) at (7.4, 4.3) {%
+  \textbf{\color{alertred}Excluded \textit{as such}}\\[2pt]
+  \footnotesize Barred under PA 1977 s.\,1(2)(c) as a purely abstract mathematical method or mental act.
+};
+
+% Step 2: Intermediate filtering & Pozzoli
+\node[archbox, text width=6.4cm] (S2) at (0, 0.9) {%
+  \textbf{\color{oxfordblue}Step 2: COMVIK Intermediate Filter \& \textit{Pozzoli} Inventive Step}\\[2pt]
+  \footnotesize Discard features lacking technical character (EPO G~1/19); assess whether remaining technical features solve a technical problem non-obviously under UK \textit{Pozzoli} test.
+};
+
+% Step 2 decision
+\node[decision, text width=3.9cm, aspect=2.25] (S2D) at (0, -2.2) {%
+  Technical Contribution?\\
+  {\normalfont\scriptsize Physical effect beyond normal program execution?}
+};
+
+% Terminal outcomes
+\node[outcomewarn, text width=5.4cm] (W4) at (-5.2, -5.6) {%
+  \textbf{\color{alertred}Disembodied Semantic Output (Likely Refused)}\\[2pt]
+  \footnotesize Pure media/sentiment recommendation or abstract text scoring without physical effect fails inventive step (as on UKIPO remittal in \textit{Emotional Perception AI}).
+};
+
+\node[outcomeok, text width=5.4cm] (OK) at (5.2, -5.6) {%
+  \textbf{\color{safeemerald}Embodied Robotic Control (Eligible \& Patentable)}\\[2pt]
+  \footnotesize Closed-loop actuator torque control, tactile sensor fusion, or hardware-coupled SLAM kinematics supplies technical character; patentable under PA 1977 s.\,1(1).
+};
+
+% Vertical & horizontal connectors
+\draw[flowarrow] (START.south) -- (G1.north);
+
+\draw[noarrow] (G1.east) -- node[lbl, above, color=alertred] {No} (W1.west);
+\draw[yesarrow] (G1.south) -- node[lbl, right, color=safeemerald] {Yes} (G2.north);
+
+\draw[noarrow] (G2.east) -- node[lbl, above, color=alertred] {Yes (Disclosed)} (W2.west);
+\draw[yesarrow] (G2.south) -- node[lbl, right, color=safeemerald] {No (Secret)} (S1.north);
+
+\draw[noarrow] (S1.east) -- node[lbl, above, color=alertred] {No} (W3.west);
+\draw[yesarrow] (S1.south) -- node[lbl, right, color=safeemerald] {Yes} (S2.north);
+
+\draw[flowarrow] (S2.south) -- (S2D.north);
+
+\draw[noarrow] (S2D.west) -| node[lbl, pos=0.22, above, color=alertred] {No (Non-Technical)} (W4.north);
+\draw[yesarrow] (S2D.east) -| node[lbl, pos=0.22, above, color=safeemerald] {Yes (Technical Effect)} (OK.north);
+
+\end{tikzpicture}%
+}
+\caption{Post-\textit{Emotional Perception AI} [2026] UKSC~3 patentability decision pathway for AI-robotics inventions, integrating the \textit{Thaler} human-inventor gate, Patents Act 1977 s.\,2(2) novelty check, the EPO G~1/19 ``any hardware'' threshold, and the COMVIK/\textit{Pozzoli} technical-contribution filter.}
+\label{fig:uk-patent-post-epai}
+\end{figure}

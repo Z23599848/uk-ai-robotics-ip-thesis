@@ -1,0 +1,67 @@
+% ==============================================================================
+% frontmatter/pedagogy_guide.tex
+% Reader's and Self-Teaching Guide
+% ==============================================================================
+
+\chapter*{How to Read and Teach Yourself with This Monograph}
+\addcontentsline{toc}{chapter}{Reader's and Self-Teaching Guide}
+\markboth{Reader's and Self-Teaching Guide}{Reader's and Self-Teaching Guide}
+
+This monograph is engineered simultaneously as a doctrinal reference treatise on United Kingdom intellectual property law for embodied artificial intelligence and as a structured self-directed learning curriculum. Because readers arrive from heterogeneous backgrounds—robotics engineers seeking to protect hardware-software prototypes, machine learning researchers auditing dataset provenance, spin-out founders preparing due-diligence data rooms, or legal scholars examining post-2025 doctrinal shifts—the text supports two distinct but interlocking reading trajectories.
+
+\section*{Dual Reading Paths}
+
+\begin{description}[style=nextline,leftmargin=1.4em]
+  \item[\textbf{\color{oxfordblue}Path I: Legal-Technical Ownership Architecture (Asset-Protection Track)}]
+  Designed for founders, principal robotics architects, and IP managers who require a rigorous blueprint for identifying, securing, and commercially licensing every layer of an embodied AI platform. Readers following Path~I should progress sequentially through \cref{chap:introduction} (Research Design), \cref{chap:architecture} (Technical Decomposition of $\robottuple$), \cref{chap:copyright} (Copyright, TDM, and Model Weights), \cref{chap:beyond-copyright} (Patents, Designs, Databases, and Trade Secrets), \cref{chap:ownership} (Chain of Title, Contracts, and Open-Source Governance), and \cref{chap:conclusions} (Actionable Ownership Playbook), operationalising the findings immediately via the audit instrument in \cref{app:audit-checklist}.
+
+  \item[\textbf{\color{safeemerald}Path II: Grounded AI-Tutoring Curriculum (Self-Education Track)}]
+  Designed for engineers and independent researchers who wish to master UK IP reasoning systematically using generative AI tools as Socratic tutors without absorbing fabricated legal rules. Readers following Path~II should read \cref{chap:introduction} to grasp the dual imperative and controlled vocabulary, move directly to \cref{chap:ai-pedagogy} to internalise the \gls{giracv} verification architecture and its statutory boundaries under the \statute{Legal Services Act 2007}, and then work iteratively through \cref{chap:copyright,chap:beyond-copyright,chap:ownership} alongside the verified prompt templates in \cref{app:prompt-library} and the twelve-week competency matrix in \cref{app:syllabus}, concluding with \cref{chap:conclusions}.
+\end{description}
+
+\section*{Constructive Alignment and Bloom's Taxonomy Progression}
+
+In accordance with Biggs's theory of \gls{constructive_alignment} \parencite{biggs2022teaching} and the revised cognitive taxonomy of \textcite{anderson2001taxonomy}, each chapter intentionally elevates the reader's analytical autonomy. Rather than presenting static legal summaries for passive memorisation, the monograph sequences cognitive demands across four ascending tiers:
+
+\begin{enumerate}
+  \item \textbf{Remember \& Understand (\cref{chap:introduction,chap:architecture}):} The learner masters the controlled four-pillar vocabulary and decomposes an arbitrary robotic platform into the formal five-layer stack $\robottuple$, distinguishing physical artefacts, executable middleware, parameter weights, training corpora, and emergent behaviours.
+  \item \textbf{Apply \& Analyse (\cref{chap:copyright,chap:beyond-copyright}):} The learner applies statutory subsistence criteria, exclusion filters, and appellate tests—including \case{THJ Systems} originality, \case{Getty Images v Stability AI} weight-reproduction analysis, \case{Thaler} inventorship, and post-\case{Emotional Perception AI} technical-contribution patentability—to isolate where rights subsist and where gaps arise.
+  \item \textbf{Evaluate (\cref{chap:ownership,chap:ai-pedagogy}):} The learner audits contractual chains of title, evaluates open-source copyleft contamination and contractor implied-licence risks, and critiques AI-generated legal explanations against primary statutory and judicial sources using the \gls{giracv} verification protocol.
+  \item \textbf{Create \& Synthesise (\cref{chap:conclusions} and \cref{app:audit-checklist,app:prompt-library,app:syllabus}):} The learner synthesises a bespoke, investor-defensible IP protection strategy, executes a layer-by-layer ownership audit, and identifies precise escalation gates requiring regulated SRA or IPReg professional instruction.
+\end{enumerate}
+
+\section*{Semantic Visual Signposting Legend}
+
+Throughout the main chapters, five colour-coded semantic callout environments signal distinct epistemic functions. \cref{tab:semantic-box-legend} summarises their visual coding and intended scholarly use.
+
+\begin{table}[htbp]
+\centering
+\caption{Semantic Callout Box Legend for Doctrinal Reference and Self-Directed Study.}
+\label{tab:semantic-box-legend}
+\renewcommand{\arraystretch}{1.28}
+\begin{tabularx}{\textwidth}{@{}L{3.6cm} L{2.8cm} Y@{}}
+\toprule
+\textbf{Environment} & \textbf{Visual Coding} & \textbf{Doctrinal \& Pedagogical Function} \\
+\midrule
+\texttt{learningobjectives} & Slate Blue Frame \newline Soft Grey Tint & Opens every chapter with measurable Bloom-aligned learning outcomes and controlled glossary keywords. \\
+\addlinespace[3pt]
+\texttt{legalrule} & Oxford Blue Frame \newline Soft Grey Tint & Distils binding UK statutory sections, secondary regulations, and appellate legal rules verbatim or in tight doctrinal synthesis. \\
+\addlinespace[3pt]
+\texttt{casestudy} & Warm Gold Frame \newline Ivory Gold Tint & Provides structured judicial case briefs (facts, ratio, and robotics-stack implications) for landmark UKSC, EWCA, EWHC, and EPO authorities. \\
+\addlinespace[3pt]
+\texttt{cautionbox} & Alert Red Frame \newline Soft Rose Tint & Flags irreversible commercial traps—including pre-filing novelty destruction, contractor title gaps, copyleft contamination, and hallucination sanctions. \\
+\addlinespace[3pt]
+\texttt{aipromptbox} & Emerald Frame \newline Mint Tint & Supplies retrieval-grounded G-IRAC-V tutoring prompts, verification checklists, and error-trapping exercises for safe AI-assisted study. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section*{Safe Usage of Appendices A--C}
+
+The three appendices operationalise the theoretical frameworks of Chapters~1--7, but they are governed by strict epistemic and regulatory guardrails:
+
+\begin{itemize}
+  \item \textbf{\cref{app:audit-checklist} (Layer-by-Layer IP \& Chain-of-Title Audit Checklist):} Use this instrument for internal technical housekeeping, pre-publication clearance, and preparing structured briefs for external patent attorneys or commercial solicitors. Do not treat a completed internal audit as a formal freedom-to-operate opinion or a substitute for statutory assignment drafting.
+  \item \textbf{\cref{app:prompt-library} (Grounded AI Legal-Learning Prompt Library):} Every prompt template assumes that the user supplies verified primary statutory text or neutral-cited judgment extracts in the context window or local retrieval store. Never paste confidential invention disclosures, unfiled source code, or proprietary training recipes into unencrypted, third-party cloud chatbots that retain prompts or lack enterprise zero-data-retention guarantees, as doing so risks \gls{novelty_destruction} under section~2(2) of the \statute{Patents Act 1977} \parencite{pa1977} and destroys trade secret confidentiality \parencite{si2018_597}.
+  \item \textbf{\cref{app:syllabus} (Four-Pillar Keyword Matrix \& 12-Week Self-Study Syllabus):} Follow the weekly cadence sequentially, completing each primary-source verification checkpoint before advancing. Whenever a self-study query crosses from doctrinal comprehension into live patentability drafting, contentious infringement assessment, or transaction execution, immediately trigger the \statute{Legal Services Act 2007} escalation boundary \parencite{lsa2007} and engage an IPReg-registered patent attorney or SRA-regulated solicitor.
+\end{itemize}
