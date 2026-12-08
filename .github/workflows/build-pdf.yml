@@ -39,9 +39,7 @@ jobs:
           mkdir -p dist
           cp main.pdf dist/UK_AI_Robotics_IP_Report.pdf
           ls -lh dist/UK_AI_Robotics_IP_Report.pdf
-          if command -v pdfinfo >/dev/null 2>&1; then
-            pdfinfo dist/UK_AI_Robotics_IP_Report.pdf | grep -E "Pages|File size|Title" || true
-          fi
+          grep -E "Output written on main\.pdf" main.log || true
           echo "=== Checking main.log for undefined references/citations ==="
           if grep -E "LaTeX Warning: (Reference|Citation).*undefined|There were undefined references|There were undefined citations" main.log; then
             echo "ERROR: Undefined references or citations found in main.log"
